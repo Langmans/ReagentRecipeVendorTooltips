@@ -23,6 +23,7 @@ ns.Locales.frFR = {
         PIN_LINE = "  %s : %s %s",
         ROUTE_NO_ITEM = "Survolez d'abord un composant ; on ira vers ses vendeurs de recettes.",
         ROUTE_NO_RECIPE = "Cet objet n'a aucun vendeur de recettes où aller.",
+        ROUTE_ALL_KNOWN = "Ce personnage connaît déjà toutes les recettes de cet objet vendues par des marchands.",
         ROUTE_FAILED = "MoveFast n'a trouvé aucun itinéraire (%s) ; voici les repères de carte à la place.",
         BINDING_ROUTE = "Itinéraire vers un vendeur de recettes du composant sous la souris",
 

@@ -23,6 +23,7 @@ ns.Locales.esES = {
         PIN_LINE = "  %s: %s %s",
         ROUTE_NO_ITEM = "Pasa primero el ratón por un componente; se irá a sus vendedores de recetas.",
         ROUTE_NO_RECIPE = "Ese objeto no tiene vendedor de recetas al que ir.",
+        ROUTE_ALL_KNOWN = "Este personaje ya conoce todas las recetas de ese objeto que venden los vendedores.",
         ROUTE_FAILED = "MoveFast no encontró ruta (%s); aquí tienes los marcadores del mapa.",
         BINDING_ROUTE = "Ruta a un vendedor de recetas del componente bajo el ratón",
 

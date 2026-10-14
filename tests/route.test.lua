@@ -104,14 +104,36 @@ test("/rrvt route starts a MoveFast route to the fastest vendor of the last reag
     eq(BINDING_NAME_REAGENTRECIPEVENDORTOOLTIPS_ROUTE, "Route to a recipe vendor of the reagent under the mouse")
 end)
 
-test("/rrvt route says so when the reagent has no recipe to go to", function()
+test("/rrvt route skips recipes this character knows, and says so when it knows them all", function()
     local client = NewClient({ moveFast = true })
     client.spellbook[100] = true
     client:login()
-    client:slash("known off")
+    client.ns.Data.recipes[101].reagents = { 501 }
     client:hover(501)
     client:slash("route")
+    eq(#client.mfStarted, 1)
+    eq(client.mfStarted[1].dest.name, "Near Vendor", "Fried Fish's vendor, not Fish Stew's")
+    client.spellbook[101] = true
+    client:fire("NEW_RECIPE_LEARNED", 101)
+    client:slash("route")
+    eq(#client.mfStarted, 1, "no new route")
+    ok(client:printedContains("This character already knows every recipe of that item that vendors sell."))
+    client.ns.Route(12345)
     ok(client:printedContains("That item has no recipe vendor to go to."))
+end)
+
+test("map pins leave out known recipes, and only the recipe line carries the addon's name", function()
+    local client = NewClient()
+    client.spellbook[100] = true
+    client:login()
+    client:hover(500)
+    client:slash("pins")
+    ok(not client:printedContains("Fish Stew"))
+    ok(client:printedContains("|cffffd200Reagent Recipe Vendor Tooltips:|r Fried Fish (100)"))
+    ok(client:printedContains("  Near Vendor: "))
+    for _, line in ipairs(client.printed) do
+        if line:find("Near Vendor", 1, true) then startsWith(line, "  Near Vendor") end
+    end
 end)
 
 test("when MoveFast has no route, or fails to start one, the map pins come instead", function()

@@ -23,6 +23,7 @@ ns.Locales.koKR = {
         PIN_LINE = "  %s: %s %s",
         ROUTE_NO_ITEM = "먼저 재료에 마우스를 올리세요. 그 재료의 제조법 상인으로 안내합니다.",
         ROUTE_NO_RECIPE = "그 아이템에는 찾아갈 제조법 상인이 없습니다.",
+        ROUTE_ALL_KNOWN = "이 캐릭터는 상인이 파는 그 아이템의 제조법을 이미 모두 배웠습니다.",
         ROUTE_FAILED = "MoveFast가 경로를 찾지 못했습니다(%s). 대신 지도 표시를 보여 줍니다.",
         BINDING_ROUTE = "마우스 아래 재료의 제조법 상인으로 경로 안내",
 

@@ -23,6 +23,7 @@ ns.Locales.deDE = {
         PIN_LINE = "  %s: %s %s",
         ROUTE_NO_ITEM = "Fahre zuerst mit der Maus über ein Reagenz; zu dessen Rezepthändlern geht es dann.",
         ROUTE_NO_RECIPE = "Für diesen Gegenstand gibt es keinen Rezepthändler.",
+        ROUTE_ALL_KNOWN = "Dieser Charakter kennt schon jedes bei Händlern erhältliche Rezept dieses Gegenstands.",
         ROUTE_FAILED = "MoveFast hat keine Route gefunden (%s); hier stattdessen die Kartenmarkierungen.",
         BINDING_ROUTE = "Route zu einem Rezepthändler des Reagenz unter der Maus",
 

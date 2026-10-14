@@ -39,6 +39,7 @@ ns.Locales.enUS = {
         PIN_LINE = "  %s: %s %s",
         ROUTE_NO_ITEM = "Hover over a reagent first; its recipe vendors are where this goes.",
         ROUTE_NO_RECIPE = "That item has no recipe vendor to go to.",
+        ROUTE_ALL_KNOWN = "This character already knows every recipe of that item that vendors sell.",
         -- MoveFast's own reason, in English.
         ROUTE_FAILED = "MoveFast found no route (%s); here are the map pins instead.",
         BINDING_ROUTE = "Route to a recipe vendor of the reagent under the mouse",

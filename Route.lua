@@ -129,7 +129,8 @@ function ns.MapPinLink(mapID, x, y)
     )
 end
 
----Prints, per recipe, its nearest vendors with a map pin link each.
+---Prints, per recipe, its nearest vendors with a map pin link each. Only the recipe's line carries
+---the addon's name; the vendors under it go plain, so a link fits on its line.
 ---@param recipeIDs number[]
 local function PrintPins(recipeIDs)
     local player = ns.PlayerPoint()
@@ -141,7 +142,7 @@ local function PrintPins(recipeIDs)
         for _, vendor in ipairs(ns.VendorsFor(recipeID, player, false)) do
             if vendor.mapID and vendor.mapX and vendor.mapY and shown < PIN_VENDORS then
                 shown = shown + 1
-                Print(
+                print(
                     ns.Format(
                         "PIN_LINE",
                         vendor.name,
@@ -151,13 +152,14 @@ local function PrintPins(recipeIDs)
                 )
             end
         end
-        if shown == 0 then Print("  " .. L.NO_VENDOR) end
+        if shown == 0 then print("  " .. L.NO_VENDOR) end
     end
 end
 
 ---Gets the player to a recipe vendor of an item (the last one a tooltip showed a block for, when no
 ---item is given): a MoveFast route to the fastest one, or with `pinsOnly`, or without MoveFast, map
----pin links in chat. Uses the recipes the tooltip lists with Shift held.
+---pin links in chat. Only recipes this character does not know yet count: a vendor of a known
+---recipe has nothing to sell it. The visibility settings play no part; they are about the tooltip.
 ---@param itemID number?
 ---@param pinsOnly boolean?
 function ns.Route(itemID, pinsOnly)
@@ -166,9 +168,14 @@ function ns.Route(itemID, pinsOnly)
         Print(L.ROUTE_NO_ITEM)
         return
     end
-    local recipeIDs = ns.VisibleRecipes(itemID, true)
+    local all = ns.RecipesForItem(itemID)
+    ---@type number[]
+    local recipeIDs = {}
+    for _, recipeID in ipairs(all) do
+        if not ns.KnowsSelf(recipeID) then recipeIDs[#recipeIDs + 1] = recipeID end
+    end
     if #recipeIDs == 0 then
-        Print(L.ROUTE_NO_RECIPE)
+        Print(#all == 0 and L.ROUTE_NO_RECIPE or L.ROUTE_ALL_KNOWN)
         return
     end
     local mf = not pinsOnly and ns.MoveFast()
