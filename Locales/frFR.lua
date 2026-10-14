@@ -38,7 +38,8 @@ ns.Locales.frFR = {
         ROW_ALT_FACTION = "Vendeurs de la faction de vos autres personnages",
         ROW_OTHER_FACTION = "Vendeurs de toute autre faction",
 
-        STATUS = "%s. Avec Maj jusqu'à %d vendeurs par recette ; sur les recettes %s. Commandes : %s",
+        STATUS = "Avec Maj jusqu'à %d vendeurs par recette ; sur les recettes %s.",
+        COMMANDS = "Commandes :",
         STATUS_ON = "activé",
         STATUS_OFF = "désactivé",
         VISIBILITY_SET = "%s : %s.",

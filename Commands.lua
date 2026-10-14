@@ -2,7 +2,7 @@ local _, ns = ...
 
 -- /rrvt and its subcommands. Commands: one function per subcommand, named after it (lower case)
 -- and called with what was typed after it; the slash handler only splits the message and looks
--- the subcommand up. Anything it does not know shows the status line with the list of commands.
+-- the subcommand up. Anything it does not know shows the status with the list of commands.
 -- Settings are read from ns.db, which exists once the addon has loaded (before anyone can type).
 --
 -- Globals this file writes, besides the slash command: the key binding's function and the names
@@ -10,16 +10,19 @@ local _, ns = ...
 
 local L, Print = ns.L, ns.Print
 
-local COMMAND_LIST = table.concat({
+-- The commands, one per line in the status. Chat reads "|" as the start of an escape sequence
+-- ("|t" a texture, "|a" an atlas icon), which eats the letter after it, so a "|" meant as text is
+-- written "||".
+local COMMAND_LIST = {
     "/rrvt route",
     "/rrvt pins",
-    "/rrvt known|altknown|knownby|canlearn|time|altfaction|faction always|shift|off",
+    "/rrvt known||altknown||knownby||canlearn||time||altfaction||faction always||shift||off",
     "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
-    "/rrvt recipes on|off",
+    "/rrvt recipes on||off",
     "/rrvt chars",
     "/rrvt forget <name>",
     "/rrvt config",
-}, ", ") .. "."
+}
 
 ---The first word of what was typed after the subcommand, lower case.
 ---@param rest string
@@ -45,24 +48,19 @@ local SETTING_NAMES = {
     otherFaction = L.ROW_OTHER_FACTION,
 }
 
----The current settings and the list of commands.
+---The current settings and the list of commands: the first line with the addon's name, then a line
+---per visibility setting and per command, indented and plain.
 local function status()
     local db = ns.db
-    ---@type string[]
-    local parts = {}
+    Print(ns.Format("STATUS", db.max, db.recipeItems and L.STATUS_ON or L.STATUS_OFF))
     for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
         local key = setting.key
-        parts[#parts + 1] = SETTING_NAMES[key] .. ": " .. VISIBILITY_NAMES[db[key]]
+        print("  " .. SETTING_NAMES[key] .. ": " .. VISIBILITY_NAMES[db[key]])
     end
-    Print(
-        ns.Format(
-            "STATUS",
-            table.concat(parts, "; "),
-            db.max,
-            db.recipeItems and L.STATUS_ON or L.STATUS_OFF,
-            COMMAND_LIST
-        )
-    )
+    print(L.COMMANDS)
+    for _, command in ipairs(COMMAND_LIST) do
+        print("  " .. command)
+    end
 end
 
 ---@type table<string, fun(rest: string)>

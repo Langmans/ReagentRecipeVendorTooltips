@@ -38,7 +38,8 @@ ns.Locales.esES = {
         ROW_ALT_FACTION = "Vendedores de la facción de tus otros personajes",
         ROW_OTHER_FACTION = "Vendedores de cualquier otra facción",
 
-        STATUS = "%s. Con Mayús hasta %d vendedores por receta; en recetas %s. Comandos: %s",
+        STATUS = "Con Mayús hasta %d vendedores por receta; en recetas %s.",
+        COMMANDS = "Comandos:",
         STATUS_ON = "activado",
         STATUS_OFF = "desactivado",
         VISIBILITY_SET = "%s: %s.",

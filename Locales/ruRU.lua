@@ -38,7 +38,8 @@ ns.Locales.ruRU = {
         ROW_ALT_FACTION = "Продавцы фракции ваших других персонажей",
         ROW_OTHER_FACTION = "Продавцы любой другой фракции",
 
-        STATUS = "%s. С Shift до %d продавцов на рецепт; на рецептах %s. Команды: %s",
+        STATUS = "С Shift до %d продавцов на рецепт; на рецептах %s.",
+        COMMANDS = "Команды:",
         STATUS_ON = "вкл.",
         STATUS_OFF = "выкл.",
         VISIBILITY_SET = "%s: %s.",

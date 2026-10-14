@@ -38,7 +38,8 @@ ns.Locales.koKR = {
         ROW_ALT_FACTION = "다른 캐릭터 진영의 상인",
         ROW_OTHER_FACTION = "다른 모든 진영의 상인",
 
-        STATUS = "%s. Shift로 제조법마다 상인 최대 %d명; 제조법 툴팁 %s. 명령어: %s",
+        STATUS = "Shift로 제조법마다 상인 최대 %d명; 제조법 툴팁 %s.",
+        COMMANDS = "명령어:",
         STATUS_ON = "켜짐",
         STATUS_OFF = "꺼짐",
         VISIBILITY_SET = "%s: %s.",

@@ -57,9 +57,10 @@ ns.Locales.enUS = {
         ROW_ALT_FACTION = "Vendors of your other characters' faction",
         ROW_OTHER_FACTION = "Vendors of any other faction",
 
-        -- /rrvt. STATUS: the visibility settings ("Who knows it: With Shift; ..."), vendors per
-        -- recipe with Shift, recipe item tooltips on/off, the command list.
-        STATUS = "%s. With Shift up to %d vendors per recipe; on recipe tooltips %s. Commands: %s",
+        -- /rrvt. STATUS: vendors per recipe with Shift, recipe item tooltips on/off; the matrix rows
+        -- follow on lines of their own, then COMMANDS and the commands.
+        STATUS = "With Shift up to %d vendors per recipe; on recipe tooltips %s.",
+        COMMANDS = "Commands:",
         STATUS_ON = "on",
         STATUS_OFF = "off",
         -- A matrix row's name and its new visibility.

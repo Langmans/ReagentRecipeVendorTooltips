@@ -38,7 +38,8 @@ ns.Locales.deDE = {
         ROW_ALT_FACTION = "Händler der Fraktion deiner anderen Charaktere",
         ROW_OTHER_FACTION = "Händler jeder anderen Fraktion",
 
-        STATUS = "%s. Mit Umschalt bis zu %d Händler pro Rezept; bei Rezepten %s. Befehle: %s",
+        STATUS = "Mit Umschalt bis zu %d Händler pro Rezept; bei Rezepten %s.",
+        COMMANDS = "Befehle:",
         STATUS_ON = "an",
         STATUS_OFF = "aus",
         VISIBILITY_SET = "%s: %s.",

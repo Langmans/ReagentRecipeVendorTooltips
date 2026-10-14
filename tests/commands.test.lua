@@ -1,16 +1,25 @@
 -- /rrvt and its subcommands.
 
-test("/rrvt alone, or anything it does not know, shows the settings and the commands", function()
+test("/rrvt alone, or anything it does not know, shows the settings and the commands, a line each", function()
     local client = NewClient():login()
     client:slash("")
-    ok(client:printedContains("Recipes this character knows: With Shift; Recipes only another character knows: Always"))
-    ok(client:printedContains("With Shift up to 10 vendors per recipe; on recipe tooltips on."))
-    ok(client:printedContains("/rrvt forget <name>"))
-    local count = #client.printed
+    local lines = client.printed
+    eq(
+        lines[1],
+        "|cffffd200Reagent Recipe Vendor Tooltips:|r With Shift up to 10 vendors per recipe; on recipe tooltips on."
+    )
+    eq(lines[2], "  Recipes this character knows: With Shift")
+    eq(lines[3], "  Recipes only another character knows: Always")
+    contains(lines, "Commands:")
+    contains(lines, "  /rrvt forget <name>")
+    -- A "|" meant as text is doubled: chat reads "|t", "|a" and the like as escape sequences.
+    contains(lines, "  /rrvt recipes on||off")
+    contains(lines, "  /rrvt known||altknown||knownby||canlearn||time||altfaction||faction always||shift||off")
+    local count = #lines
     client:slash("dance")
-    eq(#client.printed, count + 1)
+    eq(#client.printed, 2 * count)
     SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS(nil)
-    eq(#client.printed, count + 2)
+    eq(#client.printed, 3 * count)
 end)
 
 test("every visibility setting has a command taking always, shift or off", function()
