@@ -1,0 +1,187 @@
+# Reagent Recipe Vendor Tooltips
+
+Hover over a reagent, say Raw Bristle Whisker Catfish, and its tooltip tells
+you which recipes use it and where the nearest vendor sells each recipe:
+
+> **Recipe vendors**
+> Bristle Whisker Catfish (100)
+> &nbsp;&nbsp;Can learn: Mirabel (85/100)
+> &nbsp;&nbsp;Lindea Rabonne — Hillsbrad Foothills 50.4, 61.0, 320 yd
+> Hold Shift for more
+
+Hold Shift for every vendor of every recipe (up to 10 each, nearest first),
+and for the parts you set to show only with Shift.
+
+- **Distance** is as the crow flies, in yards, from where you stand to the
+  vendor's nearest spawn point. Vendors on another continent, or anywhere while
+  you are in an instance, are listed after those, by zone, without a distance.
+- **Coordinates** are as the world map shows them: the zone and x, y of that
+  spawn point.
+- **Your faction first.** Vendors who only sell to the other faction are left
+  out, unless one of your other characters belongs to it (with Shift) or you
+  ask for them; they are listed in red after your own.
+- **Limited stock** is marked: "(limited)".
+- **Recipes you already know** hide until you hold Shift, then show as
+  "known". Recipes only another of your characters knows show as normal.
+- **Your other characters.** "Known by" names those who know the recipe;
+  "Can learn" names those with the profession who do not, with their skill
+  when it is still too low (85/100). The addon remembers this across your
+  account: open the profession window once on each character to fill it in.
+- A recipe item's own tooltip (Recipe: Bristle Whisker Catfish) lists where it
+  is sold too.
+
+Made for WoW: Forever (1.60). For now it knows the Cooking recipes that
+vendors sell: 72 recipes from 93 vendors.
+
+## Settings
+
+Open the panel with `/rrvt config`, or through Esc > Options > AddOns >
+Reagent Recipe Vendor Tooltips. Most settings are a matrix: for each part of
+the tooltip, choose **Always**, **With Shift** or **Never**.
+
+| Row | Default | Command |
+| --- | --- | --- |
+| Recipes this character knows | With Shift | `/rrvt known` |
+| Recipes only another character knows | Always | `/rrvt altknown` |
+| Who knows it | With Shift | `/rrvt knownby` |
+| Who could learn it | Always | `/rrvt canlearn` |
+| Vendors of your other characters' faction | With Shift | `/rrvt altfaction` |
+| Vendors of any other faction | Never | `/rrvt faction` |
+
+Each command takes `always`, `shift` or `off`. Besides those:
+
+- **Vendors on recipe tooltips** (`/rrvt recipes on|off`, default on).
+- **With Shift: up to N vendors per recipe** (`/rrvt max <1-20>`, default 10).
+  Also caps how many recipes Shift lists.
+- `/rrvt chars` lists the characters the addon remembers, with their
+  professions and how many recipes each knows.
+- `/rrvt forget <name>` drops one (a deleted or transferred character). The
+  first name is enough.
+- `/rrvt` alone shows the settings and the commands; `/recipevendors` works
+  as well.
+
+The settings and the characters are saved for the whole account.
+
+## Languages
+
+The tooltip, the panel and the chat messages follow your game's language:
+English, German, French, Spanish, Korean and Russian. Recipe, zone and
+profession names come from the game itself. Vendor names come from Wowhead
+and stay English.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+---
+
+## Technical documentation
+
+The rest of this file is for people who want to change the addon.
+
+### Files
+
+In `.toc` order; all share the addon namespace `ns`.
+
+- `Locales\*.lua` — one file per locale with its `strings`. `enUS.lua` loads
+  first and creates `ns.Locales`.
+- `Locale.lua` — picks the client's locale; `ns.L`, `ns.Format`.
+- `Core.lua` — the saved settings (`ns.DEFAULTS`, `ns.db`, `ns.LoadSettings`,
+  `ns.StripDefaults`), the visibilities (`ns.VISIBILITIES`,
+  `ns.VISIBILITY_SETTINGS`, `ns.Visible`), `ns.Print`, `ns.SpellName`.
+- `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {} }`.
+- `Data\Cooking.lua` — generated, see below. One file per profession.
+- `Characters.lua` — what each character knows (`ns.LoadCharacter`,
+  `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
+  `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,
+  `ns.OtherCharacters`, `ns.KnownByOther`, `ns.AltFactions`,
+  `ns.CharacterName`, `ns.FindCharacter`).
+- `Vendors.lua` — item to recipes (`ns.RecipesForItem`, an index built on
+  first use), the player's position (`ns.PlayerPoint`) and a recipe's vendors
+  sorted (`ns.VendorsFor`).
+- `Tooltip.lua` — the tooltip block (`ns.AddVendorLines`), the hooks
+  (`ns.HookTooltips`) and the event frame, one method per event.
+- `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
+  table; anything unknown shows the status line.
+- `Options.lua` — the panel (`ns.OpenOptions`): version, author, license and
+  website from the .toc, the recipe checkbox, the matrix and the slider.
+- `annotations\` — editor-only types (`---@meta`). Not in the `.toc`;
+  `.wowluarc.json` gives the folder to WoW Lua LS as a library, and `.pkgmeta`
+  leaves it out of the zip.
+
+`ReagentRecipeVendorTooltipsDB` holds the settings (only those that differ
+from their default; `ns.db` reads the rest through a metatable) and
+`characters`, keyed `"Name-Realm"`.
+
+### The data
+
+`Data\<Profession>.lua` is generated from Wowhead's Forever database by a
+local parser, which is not part of this repository, and is not edited by
+hand. Per profession it reads:
+
+1. the profession's spell listing (`/forever/spells/secondary-skills/cooking`):
+   reagents, the item each recipe creates and the skill it is learned at;
+2. the recipe item listing (`/forever/items/recipes/cooking`);
+3. each recipe item's page: its `sold-by` vendors (faction reaction, stock)
+   and what it `creates`, which links it to its spell;
+4. each vendor's page: its spawn points from `g_mapperData`.
+
+That is about 165 pages for Cooking. The parser treats Wowhead with care: it
+waits 4 seconds between requests, backs off for minutes when Wowhead answers
+that it is rate-limiting, and caches every page for a week, so a rerun asks
+Wowhead for nothing it already has.
+
+Each recipe: `name`, `skill` (skill line), `learnedAt`, `item` (the recipe
+item), `reagents` (item IDs) and `vendors` (`{ npc = id, limited = true? }`).
+Each NPC: `name`, `side` (`"Alliance"` or `"Horde"` when only that faction can
+buy; absent for both) and `spawns` (`{ uiMapID, x, y }` in percent).
+
+### How it works
+
+- **Item to recipes.** On first use `Vendors.lua` indexes every recipe by its
+  reagents and by its recipe item, each list sorted by `learnedAt`, then name.
+- **Hooks.** `TooltipDataProcessor.AddTooltipPostCall` for item tooltips,
+  which Forever has (it is defined in Lua, in Blizzard_SharedXMLGame);
+  without it, `OnTooltipSetItem` on GameTooltip and ItemRefTooltip.
+- **Shift.** `MODIFIER_STATE_CHANGED` for either Shift key calls
+  `RefreshData` on every shown tooltip that carries the block, or would
+  carry one with Shift. Without `RefreshData` the tooltip stays as it is
+  until it is shown again.
+- **Distance.** `C_Map.GetBestMapForUnit` and `C_Map.GetPlayerMapPosition`
+  for the player, `C_Map.GetWorldPosFromMapPos` for both the player and each
+  spawn point, which gives a continent and world yards. Spawn points are
+  converted once per NPC and zone names (`C_Map.GetMapInfo`) once per map;
+  everything else is cheap enough to do on every tooltip (at most 20 recipes
+  times 20 vendors).
+- **Faction.** `UnitFactionGroup("player")` against the NPC's `side`.
+  `ns.AltFactions` gives the factions of your other characters that have the
+  recipe's profession.
+- **What a character knows.** Three sources, none complete on its own:
+  `C_SpellBook.IsSpellKnown` at login (only a true is stored; a false proves
+  nothing), `C_TradeSkillUI.GetRecipeInfo(id).learned` for every recipe of the
+  profession the profession window shows (`TRADE_SKILL_SHOW`,
+  `TRADE_SKILL_LIST_UPDATE`; not for a linked, guild or NPC window, and not
+  before `IsTradeSkillReady`), and `NEW_RECIPE_LEARNED`. Professions and skill
+  come from `GetProfessions` and `GetProfessionInfo` at login and on
+  `SKILL_LINES_CHANGED`.
+- **Names.** Forever characters have a first name and a surname:
+  `UnitName("player")` returns the surname as its second value. The addon
+  joins them with `Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR`
+  (a space), as `NameUtil.GetUnitFullName` does, so two characters with the
+  same first name stay apart.
+
+### Development
+
+Needs Node.js. `npm install` once, then:
+
+- `npm test` — runs `tests/*.test.lua` against a simulated WoW client
+  (`tests/wow.lua`) in fengari and prints line coverage per file.
+  `npm test tooltip` runs only the files whose name contains `tooltip`.
+  The tests run on a small fixture (`Fixture` in `tests/wow.lua`); only
+  `data.test.lua` loads the generated data.
+- `npm run lint` — StyLua formatting check, then WoW Lua LS diagnostics.
+- `npm run format` — formats all Lua with StyLua.
+- `npm run check` — lint, then tests.
+
+Both coverages are held at 100%: a full `npm test` fails below 100% line
+coverage, and `npm run lint` fails below 100% WoW Lua LS type coverage.

@@ -1,0 +1,509 @@
+-- A simulated WoW client: just the API this addon touches, with every value a
+-- test may want to vary exposed on the client object. NewClient() resets all
+-- globals and loads the addon files in .toc order into a fresh namespace, so
+-- tests never share state.
+
+-- The maps the simulated client knows: uiMapID -> continent, world origin and name. A map is
+-- 1000 by 1000 yards, so x 0.5 on a map at origin 0 is 500 yards into the world.
+local MAPS = {
+    [1429] = { continent = 0, x = 0, y = 0, name = "Elwynn Forest" },
+    [1424] = { continent = 0, x = 0, y = 3000, name = "Hillsbrad Foothills" },
+    [1456] = { continent = 1, x = 0, y = 0, name = "Thunder Bluff" },
+}
+
+-- Recipe names per locale; recipe 103 has none, so the data's own name shows.
+local SPELLS = {
+    enUS = { [100] = "Fish Stew", [101] = "Fried Fish", [102] = "Old Recipe" },
+    deDE = { [100] = "Fischeintopf", [101] = "Gebratener Fisch", [102] = "Altes Rezept" },
+}
+
+-- The data the tests run on, in place of the generated files (opts.realData keeps those):
+-- 500 is a reagent of four recipes, 501 of one; 900 to 903 are their recipe items.
+local function Fixture()
+    return {
+        recipes = {
+            [100] = {
+                name = "Fish Stew",
+                skill = 185,
+                learnedAt = 50,
+                item = 900,
+                reagents = { 500, 501 },
+                vendors = { { npc = 1 }, { npc = 2 }, { npc = 3, limited = true }, { npc = 4 }, { npc = 7 } },
+            },
+            [101] = {
+                name = "Fried Fish",
+                skill = 185,
+                learnedAt = 100,
+                item = 901,
+                reagents = { 500 },
+                vendors = { { npc = 1 } },
+            },
+            [102] = {
+                name = "Old Recipe",
+                skill = 185,
+                learnedAt = 10,
+                item = 902,
+                reagents = { 500 },
+                vendors = { { npc = 5 } },
+            },
+            [103] = {
+                name = "Fourth Dish",
+                skill = 185,
+                learnedAt = 150,
+                item = 903,
+                reagents = { 500 },
+                vendors = { { npc = 6 } },
+            },
+        },
+        npcs = {
+            [1] = { name = "Near Vendor", side = "Alliance", spawns = { { 1429, 50, 50 } } },
+            [2] = { name = "Far Vendor", spawns = { { 1424, 50, 50 }, { 1424, 10, 10 } } },
+            [3] = { name = "Kalimdor Vendor", spawns = { { 1456, 50, 50 } } },
+            [4] = { name = "Horde Vendor", side = "Horde", spawns = { { 1429, 60, 50 } } },
+            [5] = { name = "Horde Only", side = "Horde", spawns = { { 1456, 20, 20 } } },
+            [6] = { name = "Nowhere", spawns = {} },
+            [7] = { name = "Unmapped", spawns = { { 9999, 1, 1 } } },
+        },
+    }
+end
+
+---@param opts table?
+function NewClient(opts)
+    opts = opts or {}
+    -- opts.locale: the client's language. Recipe names exist for enUS and deDE; any other locale
+    -- reads the English ones.
+    local locale = opts.locale or "enUS"
+    local spells = SPELLS[locale] or SPELLS.enUS
+    function GetLocale()
+        return locale
+    end
+    local client = {
+        frames = {},
+        printed = {},
+        -- Where the player stands: a map and a position on it (0-1), or no position (nil pos:
+        -- inside an instance).
+        map = 1429,
+        pos = { 0.5, 0.4 },
+        shift = false,
+        name = opts.name or "Kaldor",
+        realm = "Camelot",
+        class = opts.class or "HUNTER",
+        faction = opts.faction or "Alliance",
+        -- This character's professions: { skillLine, rank, max } per GetProfessions slot.
+        professions = opts.professions or { { 185, 120, 150 } },
+        -- Recipe spell IDs the spellbook knows.
+        spellbook = {},
+        -- The profession window: what it shows (nil when closed) and `learned` per recipe.
+        tradeSkill = nil,
+        inCombat = false,
+    }
+
+    function print(text)
+        client.printed[#client.printed + 1] = text
+    end
+    -- client.surname: Forever's second name, returned by UnitName as its second value; nil on
+    -- a character without one. opts.separatorConst puts the client's separator constant in
+    -- place, which the addon then uses instead of a plain space.
+    client.surname = opts.surname
+    function UnitName(unit)
+        assert(unit == "player")
+        return client.name, client.surname
+    end
+    Constants = opts.separatorConst
+            and { CharacterNameSeparatorConsts = { CHARACTERNAME_SURNAME_SEPARATOR = opts.separatorConst } }
+        or nil
+    function GetRealmName()
+        return client.realm
+    end
+    function UnitClass()
+        return client.class, client.class
+    end
+    function UnitFactionGroup()
+        return client.faction, client.faction
+    end
+    function IsShiftKeyDown()
+        return client.shift
+    end
+    RAID_CLASS_COLORS = { HUNTER = { colorStr = "ffaad372" }, MAGE = {} }
+
+    -- Spell names: C_Spell on newer clients, GetSpellInfo with opts.oldSpellAPI, neither with
+    -- opts.noSpellAPI.
+    C_Spell, GetSpellInfo = nil, nil
+    if opts.oldSpellAPI then
+        function GetSpellInfo(id)
+            return spells[id]
+        end
+    elseif not opts.noSpellAPI then
+        C_Spell = {
+            GetSpellName = function(id)
+                return spells[id]
+            end,
+        }
+    end
+
+    -- The maps. CreateVector2D's vectors answer GetXY, as Vector2DMixin does.
+    local function vector(x, y)
+        return {
+            x = x,
+            y = y,
+            GetXY = function(self)
+                return self.x, self.y
+            end,
+        }
+    end
+    CreateVector2D = vector
+    C_Map = {
+        GetBestMapForUnit = function(unit)
+            assert(unit == "player")
+            return client.map
+        end,
+        GetPlayerMapPosition = function(mapID, unit)
+            assert(unit == "player" and mapID == client.map)
+            return client.pos and vector(client.pos[1], client.pos[2])
+        end,
+        GetWorldPosFromMapPos = function(mapID, position)
+            local map = MAPS[mapID]
+            if not map then return nil end
+            return map.continent, vector(map.x + position.x * 1000, map.y + position.y * 1000)
+        end,
+        GetMapInfo = function(mapID)
+            local map = MAPS[mapID]
+            return map and { mapID = mapID, name = map.name }
+        end,
+    }
+
+    -- The professions and recipes. GetProfessions returns a slot per profession, with gaps
+    -- (nil) like the client's; opts.noProfessionAPI leaves both globals out.
+    if opts.noProfessionAPI then
+        GetProfessions, GetProfessionInfo = nil, nil
+    else
+        function GetProfessions()
+            local slots = {}
+            for i, profession in ipairs(client.professions) do
+                slots[i == 1 and 5 or i] = i
+            end
+            return slots[1], slots[2], slots[3], slots[4], slots[5], slots[6], slots[7]
+        end
+        function GetProfessionInfo(index)
+            local p = client.professions[index]
+            return "Cooking", 133971, p[2], p[3], 0, 0, p[1]
+        end
+    end
+    C_SpellBook, IsSpellKnown = nil, nil
+    local function isKnown(id)
+        return client.spellbook[id] == true
+    end
+    if opts.oldSpellbookAPI then
+        IsSpellKnown = isKnown
+    elseif not opts.noSpellbookAPI then
+        C_SpellBook = { IsSpellKnown = isKnown }
+    end
+    -- client.tradeSkill: { professionID, parentProfessionID, ready, linked, npc, learned = {id = bool} }.
+    if opts.noTradeSkillAPI then
+        C_TradeSkillUI = nil
+    else
+        C_TradeSkillUI = {
+            GetBaseProfessionInfo = function()
+                local t = client.tradeSkill
+                return t and { professionID = t.professionID, parentProfessionID = t.parentProfessionID }
+            end,
+            GetRecipeInfo = function(id)
+                local learned = client.tradeSkill and client.tradeSkill.learned[id]
+                if learned == nil then return nil end
+                return { recipeID = id, learned = learned }
+            end,
+            IsTradeSkillReady = function()
+                return client.tradeSkill ~= nil and client.tradeSkill.ready ~= false
+            end,
+            IsTradeSkillLinked = function()
+                return client.tradeSkill ~= nil and client.tradeSkill.linked == true
+            end,
+            IsNPCCrafting = function()
+                return client.tradeSkill ~= nil and client.tradeSkill.npc == true
+            end,
+            GetProfessionInfoBySkillLineID = function(skill)
+                if skill == 185 then return { professionName = "Cooking" } end
+                return { professionName = "" }
+            end,
+        }
+        if opts.noTradeSkillReady then C_TradeSkillUI.IsTradeSkillReady = nil end
+    end
+
+    -- Layout calls only matter to the real UI; they do nothing here. A region keeps what tests
+    -- read back: text, shown state, points and checked state.
+    local function noop() end
+    local Region = {}
+    local OPTIONAL = { Text = true, text = true, Low = true, High = true, SetObeyStepOnDrag = true, RefreshData = true }
+    Region.__index = function(_, key)
+        if OPTIONAL[key] then return Region[key] end
+        return Region[key] or noop
+    end
+    function Region:SetText(text)
+        self.text = text
+    end
+    function Region:GetText()
+        return self.text
+    end
+    function Region:Show()
+        self.shown = true
+    end
+    function Region:Hide()
+        self.shown = false
+    end
+    function Region:IsShown()
+        return self.shown
+    end
+    function Region:SetPoint(...)
+        self.points[#self.points + 1] = { ... }
+    end
+    local function newRegion(fields)
+        fields = fields or { shown = true }
+        fields.points = {}
+        return setmetatable(fields, Region)
+    end
+    function Region:CreateFontString()
+        return newRegion()
+    end
+    function Region:RegisterEvent(event)
+        self.events[event] = true
+    end
+    function Region:UnregisterEvent(event)
+        self.events[event] = nil
+    end
+    function Region:SetScript(script, handler)
+        self.scripts[script] = handler
+    end
+    function Region:HookScript(script, handler)
+        local hooks = self.hooks[script] or {}
+        self.hooks[script] = hooks
+        hooks[#hooks + 1] = handler
+    end
+    function Region:HighlightText(from, to)
+        self.highlight = { from, to }
+    end
+
+    function CreateFrame(kind, name, parent)
+        local frame = newRegion({ kind = kind, parent = parent, events = {}, scripts = {}, hooks = {}, shown = true })
+        client.frames[#client.frames + 1] = frame
+        if name then _G[name] = frame end
+        -- Like UICheckButtonTemplate: a checked state and its label as the Text parentKey, or as
+        -- `text` on older clients (opts.oldCheckButton).
+        if kind == "CheckButton" then
+            local label = newRegion()
+            if opts.oldCheckButton then
+                frame.text = label
+            else
+                frame.Text = label
+            end
+            function frame:SetChecked(checked)
+                self.checked = checked and true or false
+            end
+            -- Some clients answer 1/nil rather than true/false.
+            function frame:GetChecked()
+                return self.checked and 1 or nil
+            end
+        end
+        -- Like OptionsSliderTemplate: its labels as parentKeys, or with opts.oldSlider only as
+        -- global names ($parentText, ...) and without SetObeyStepOnDrag. SetValue reports a
+        -- change through OnValueChanged, as the client does.
+        if kind == "Slider" then
+            local text, low, high = newRegion(), newRegion(), newRegion()
+            if opts.oldSlider then
+                _G[name .. "Text"], _G[name .. "Low"], _G[name .. "High"] = text, low, high
+            else
+                frame.Text, frame.Low, frame.High = text, low, high
+                function frame:SetObeyStepOnDrag(obey)
+                    self.obeyStep = obey
+                end
+            end
+            function frame:SetValue(value)
+                if value == self.value then return end
+                self.value = value
+                if self.scripts.OnValueChanged then self.scripts.OnValueChanged(self, value) end
+            end
+        end
+        return frame
+    end
+    UIParent = newRegion()
+
+    -- The tooltips. A tooltip keeps its lines as { left, right, r, g, b }; hover() shows an item
+    -- in one the way the client does: cleared (OnTooltipCleared), then the item's own lines, then
+    -- the post-calls (TooltipDataProcessor) or OnTooltipSetItem (opts.oldTooltips).
+    -- RefreshData (absent with opts.noRefresh) rebuilds what it shows.
+    local postCalls = {}
+    local function runHooks(tooltip, script, ...)
+        for _, hook in ipairs(tooltip.hooks[script] or {}) do
+            hook(tooltip, ...)
+        end
+    end
+    local function newTooltip()
+        local tooltip = newRegion({ kind = "GameTooltip", events = {}, scripts = {}, hooks = {}, shown = false })
+        tooltip.lines = {}
+        function tooltip:AddLine(text, r, g, b)
+            self.lines[#self.lines + 1] = { text, nil, r, g, b }
+        end
+        function tooltip:AddDoubleLine(left, right, r, g, b)
+            self.lines[#self.lines + 1] = { left, right, r, g, b }
+        end
+        function tooltip:GetItem()
+            if not self.itemID then return nil, nil end
+            return "Item " .. self.itemID, "|cffffffff|Hitem:" .. self.itemID .. "::::::::60:::::|h[Item]|h|r"
+        end
+        function tooltip:ClearLines()
+            self.lines = {}
+            runHooks(self, "OnTooltipCleared")
+        end
+        function tooltip:SetItem(itemID)
+            self:ClearLines()
+            self.itemID = itemID
+            self.shown = true
+            self:AddLine("Item " .. tostring(itemID))
+            if opts.oldTooltips then
+                runHooks(self, "OnTooltipSetItem")
+            else
+                for _, fn in ipairs(postCalls) do
+                    fn(self, itemID and { id = itemID, type = 0 } or nil)
+                end
+            end
+        end
+        if not opts.noRefresh then
+            function tooltip:RefreshData()
+                self:SetItem(self.itemID)
+            end
+        end
+        ---The tooltip's lines as text, left and right joined by " | ".
+        function tooltip:texts()
+            local out = {}
+            for _, line in ipairs(self.lines) do
+                out[#out + 1] = line[2] and (line[1] .. " | " .. line[2]) or line[1]
+            end
+            return out
+        end
+        return tooltip
+    end
+    GameTooltip, ItemRefTooltip = newTooltip(), newTooltip()
+    Enum = { TooltipDataType = { Item = 0, Spell = 1 } }
+    if opts.oldTooltips then
+        TooltipDataProcessor = nil
+    else
+        TooltipDataProcessor = {
+            AddTooltipPostCall = function(kind, fn)
+                assert(kind == Enum.TooltipDataType.Item, "only item tooltips are hooked")
+                postCalls[#postCalls + 1] = fn
+            end,
+        }
+    end
+
+    -- The .toc's "## Key: value" lines (handed over by run.mjs), plus opts.metadata on top:
+    -- through C_AddOns, or the global on older clients (opts.noAddOnsAPI).
+    local function getMetadata(name, key)
+        if name ~= "ReagentRecipeVendorTooltips" then return nil end
+        if opts.metadata and opts.metadata[key] ~= nil then return opts.metadata[key] or nil end
+        return TOC_METADATA[key]
+    end
+    if opts.noAddOnsAPI then
+        C_AddOns, GetAddOnMetadata = nil, getMetadata
+    else
+        C_AddOns, GetAddOnMetadata = { GetAddOnMetadata = getMetadata }, nil
+    end
+
+    function InCombatLockdown()
+        return client.inCombat == true
+    end
+    -- The settings window: client.categories holds what was registered, client.opened the IDs
+    -- of the categories opened.
+    client.categories, client.opened = {}, {}
+    Settings = {
+        RegisterCanvasLayoutCategory = function(frame, name)
+            local category = { frame = frame, name = name }
+            function category:GetID()
+                return self.name
+            end
+            return category
+        end,
+        RegisterAddOnCategory = function(category)
+            client.categories[#client.categories + 1] = category
+        end,
+        OpenToCategory = function(id)
+            client.opened[#client.opened + 1] = id
+        end,
+    }
+
+    SlashCmdList = {}
+    ReagentRecipeVendorTooltipsDB = opts.savedDB
+
+    local ns = {}
+    for _, file in ipairs(TOC_FILES) do
+        local chunk = assert(loadfile(ROOT .. "/" .. file))
+        chunk("ReagentRecipeVendorTooltips", ns)
+    end
+    if not opts.realData then
+        local fixture = Fixture()
+        ns.Data.recipes, ns.Data.npcs = fixture.recipes, fixture.npcs
+    end
+    client.ns = ns
+
+    ---Delivers an event to every frame registered for it.
+    function client:fire(event, ...)
+        for _, frame in ipairs(self.frames) do
+            if frame.events[event] and frame.scripts.OnEvent then frame.scripts.OnEvent(frame, event, ...) end
+        end
+        return self
+    end
+
+    ---What the client does at login: ADDON_LOADED for each addon, then PLAYER_LOGIN.
+    function client:login()
+        self:fire("ADDON_LOADED", "SomeOtherAddon")
+        self:fire("ADDON_LOADED", "ReagentRecipeVendorTooltips")
+        return self:fire("PLAYER_LOGIN")
+    end
+
+    ---Shows an item in GameTooltip (or `tooltip`) and returns that tooltip's lines as text.
+    function client:hover(itemID, tooltip)
+        tooltip = tooltip or GameTooltip
+        tooltip:SetItem(itemID)
+        return tooltip:texts()
+    end
+
+    ---Presses (true) or lets go of (false) the left Shift key.
+    function client:setShift(down)
+        self.shift = down
+        return self:fire("MODIFIER_STATE_CHANGED", "LSHIFT", down and 1 or 0)
+    end
+
+    function client:slash(message)
+        SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS(message)
+        return self
+    end
+
+    function client:printedContains(text)
+        for _, line in ipairs(self.printed) do
+            if line:find(text, 1, true) then return true end
+        end
+        return false
+    end
+
+    return client
+end
+
+function Saved()
+    return ReagentRecipeVendorTooltipsDB
+end
+
+---Whether a list of tooltip lines has one containing `text`.
+function HasLine(lines, text)
+    for _, line in ipairs(lines) do
+        if line:find(text, 1, true) then return true end
+    end
+    return false
+end
+
+---A saved character, as another login would have left it.
+function Alt(name, fields)
+    local character =
+        { name = name, realm = "Camelot", class = "MAGE", faction = "Alliance", professions = {}, known = {} }
+    for key, value in pairs(fields or {}) do
+        character[key] = value
+    end
+    return character
+end

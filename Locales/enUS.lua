@@ -1,0 +1,78 @@
+local _, ns = ...
+
+-- The fallback locale: every other locale falls back to these strings (see Locale.lua). This file
+-- loads first, so it also creates the table the other locale files add themselves to.
+-- Slash commands stay English in every locale. Recipe, zone and profession names come from the
+-- client; vendor names come from Wowhead's English data and stay English.
+ns.Locales = {}
+ns.Locales.enUS = {
+    strings = {
+        CHAT_PREFIX = "Reagent Recipe Vendor Tooltips:",
+
+        -- The tooltip block (Tooltip.lua). RECIPE: the recipe's name and the skill it is learned at.
+        HEADER = "Recipe vendors",
+        RECIPE = "%s (%d)",
+        RECIPE_KNOWN = "%s (%d), known",
+        -- Lists of the player's other characters.
+        KNOWN_BY = "Known by: %s",
+        CAN_LEARN = "Can learn: %s",
+        -- A character whose skill is still too low: its name, its skill, the skill needed.
+        LEARNER_LOW = "%s (%d/%d)",
+        -- A vendor's zone with its x and y on the zone map, as the map shows them.
+        PLACE = "%s %.1f, %.1f",
+        -- That place and the distance in yards.
+        PLACE_DISTANCE = "%s, %d yd",
+        UNKNOWN_PLACE = "location unknown",
+        -- A vendor's name, for a recipe it has only a few of.
+        LIMITED = "%s (limited)",
+        NO_VENDOR = "no vendor of your faction",
+        SHIFT_HINT = "Hold Shift for more",
+        MORE_RECIPES = "%d more recipes",
+
+        -- The visibilities, as matrix columns and in chat.
+        VISIBILITY_ALWAYS = "Always",
+        VISIBILITY_SHIFT = "With Shift",
+        VISIBILITY_OFF = "Never",
+        -- The visibility settings, as matrix rows and in chat.
+        ROW_KNOWN_SELF = "Recipes this character knows",
+        ROW_KNOWN_ALT = "Recipes only another character knows",
+        ROW_KNOWN_BY = "Who knows it",
+        ROW_CAN_LEARN = "Who could learn it",
+        ROW_ALT_FACTION = "Vendors of your other characters' faction",
+        ROW_OTHER_FACTION = "Vendors of any other faction",
+
+        -- /rrvt. STATUS: the visibility settings ("Who knows it: With Shift; ..."), vendors per
+        -- recipe with Shift, recipe item tooltips on/off, the command list.
+        STATUS = "%s. With Shift up to %d vendors per recipe; on recipe tooltips %s. Commands: %s",
+        STATUS_ON = "on",
+        STATUS_OFF = "off",
+        -- A matrix row's name and its new visibility.
+        VISIBILITY_SET = "%s: %s.",
+        MAX_SET = "With Shift: up to %d vendors per recipe.",
+        RECIPES_ON = "A recipe's own tooltip lists its vendors too.",
+        RECIPES_OFF = "Only reagents list recipe vendors.",
+        -- /rrvt chars: the character's key, its professions with their skill, how many recipes
+        -- it knows.
+        CHARACTER_LINE = "%s: %s; %d recipes known.",
+        FORGET_UNKNOWN = "No character called %s.",
+        FORGET_SELF = "That is the character you are on; it would be saved again at once.",
+        FORGOTTEN = "Forgot %s.",
+        OPTIONS_AFTER_COMBAT = "In combat: the options open when combat ends.",
+
+        -- The options panel (Options.lua).
+        OPTIONS_TITLE = "Reagent Recipe Vendor Tooltips",
+        -- Version, author and license from the .toc.
+        OPTION_ABOUT = "Version %s by %s, %s license.",
+        OPTION_WEBSITE = "Website (Ctrl+C to copy):",
+        OPTION_DESCRIPTION = "A reagent's tooltip shows the recipes that use it and the nearest vendor "
+            .. "selling each recipe, with the distance as the crow flies. Hold Shift for more.\n\n"
+            .. "Which of your characters know a recipe is remembered across your account; open a "
+            .. "profession window once on each character to fill it in. Type /rrvt for the commands.",
+        OPTION_SETTINGS = "Settings",
+        OPTION_RECIPES = "Vendors on recipe tooltips",
+        OPTION_RECIPES_NOTE = "A recipe item's tooltip lists where it is sold too. Same as /rrvt recipes on and off.",
+        OPTION_MATRIX = "Show in the tooltip",
+        -- Slider title: a whole number.
+        OPTION_MAX = "With Shift: up to %d vendors per recipe",
+    },
+}

@@ -1,0 +1,154 @@
+local _, ns = ...
+
+-- /rrvt and its subcommands. Commands: one function per subcommand, named after it (lower case)
+-- and called with what was typed after it; the slash handler only splits the message and looks
+-- the subcommand up. Anything it does not know shows the status line with the list of commands.
+-- Settings are read from ns.db, which exists once the addon has loaded (before anyone can type).
+
+local L, Print = ns.L, ns.Print
+
+local COMMAND_LIST = table.concat({
+    "/rrvt known|altknown|knownby|canlearn|altfaction|faction always|shift|off",
+    "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
+    "/rrvt recipes on|off",
+    "/rrvt chars",
+    "/rrvt forget <name>",
+    "/rrvt config",
+}, ", ") .. "."
+
+---The first word of what was typed after the subcommand, lower case.
+---@param rest string
+---@return string
+local function firstWord(rest)
+    local lowered = rest:lower()
+    return lowered:match("^%S*") or ""
+end
+
+-- How each visibility is named in chat.
+---@type table<ReagentRecipeVendorTooltipsVisibility, string>
+local VISIBILITY_NAMES = { always = L.VISIBILITY_ALWAYS, shift = L.VISIBILITY_SHIFT, off = L.VISIBILITY_OFF }
+
+-- The name of each visibility setting in chat, the same as its row in the options panel.
+---@type table<string, string>
+local SETTING_NAMES = {
+    knownSelf = L.ROW_KNOWN_SELF,
+    knownAlt = L.ROW_KNOWN_ALT,
+    knownBy = L.ROW_KNOWN_BY,
+    canLearn = L.ROW_CAN_LEARN,
+    altFaction = L.ROW_ALT_FACTION,
+    otherFaction = L.ROW_OTHER_FACTION,
+}
+
+---The current settings and the list of commands.
+local function status()
+    local db = ns.db
+    ---@type string[]
+    local parts = {}
+    for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
+        local key = setting.key
+        parts[#parts + 1] = SETTING_NAMES[key] .. ": " .. VISIBILITY_NAMES[db[key]]
+    end
+    Print(
+        ns.Format(
+            "STATUS",
+            table.concat(parts, "; "),
+            db.max,
+            db.recipeItems and L.STATUS_ON or L.STATUS_OFF,
+            COMMAND_LIST
+        )
+    )
+end
+
+---@type table<string, fun(rest: string)>
+local Commands = {}
+
+---The command for one visibility setting: /rrvt known always|shift|off, and so on.
+---@param key string the setting
+---@return fun(rest: string)
+local function VisibilityCommand(key)
+    ---@param rest string
+    local function command(rest)
+        local visibility = firstWord(rest)
+        if not ns.VISIBILITIES[visibility] then return status() end
+        local db = ns.db
+        db[key] = visibility
+        Print(ns.Format("VISIBILITY_SET", SETTING_NAMES[key], VISIBILITY_NAMES[visibility]))
+    end
+    return command
+end
+for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
+    Commands[setting.command] = VisibilityCommand(setting.key)
+end
+
+---/rrvt recipes on|off: list vendors on a recipe item's own tooltip as well.
+function Commands.recipes(rest)
+    local word = firstWord(rest)
+    if word ~= "on" and word ~= "off" then return status() end
+    local db = ns.db
+    db.recipeItems = word == "on"
+    Print(db.recipeItems and L.RECIPES_ON or L.RECIPES_OFF)
+end
+
+---/rrvt max <1-20>: how many vendors (and recipes) a tooltip lists with Shift held.
+function Commands.max(rest)
+    local value = tonumber(firstWord(rest))
+    if not value then return status() end
+    local db = ns.db
+    db.max = ns.ClampMax(value)
+    Print(ns.Format("MAX_SET", db.max))
+end
+
+---/rrvt chars: the characters the addon knows, with their professions' skill.
+function Commands.chars()
+    ---@type string[]
+    local keys = {}
+    local characters = ns.Characters()
+    for key in pairs(characters) do
+        keys[#keys + 1] = key
+    end
+    table.sort(keys)
+    for _, key in ipairs(keys) do
+        local character = characters[key]
+        ---@type string[]
+        local skills = {}
+        for skill, profession in pairs(character.professions) do
+            skills[#skills + 1] = (ns.ProfessionName(skill) or tostring(skill)) .. " " .. tostring(profession.rank)
+        end
+        table.sort(skills)
+        local known = 0
+        for _, learned in pairs(character.known) do
+            if learned == true then known = known + 1 end
+        end
+        Print(ns.Format("CHARACTER_LINE", key, table.concat(skills, ", "), known))
+    end
+end
+
+---/rrvt forget <name>: drops a character the addon remembers (one deleted or transferred). Not the
+---one the player is on: it would be saved again at once.
+function Commands.forget(rest)
+    local key = ns.FindCharacter(rest)
+    if not key then return Print(ns.Format("FORGET_UNKNOWN", rest)) end
+    if key == ns.meKey then return Print(L.FORGET_SELF) end
+    ns.Characters()[key] = nil
+    Print(ns.Format("FORGOTTEN", key))
+end
+
+function Commands.config()
+    ns.OpenOptions()
+end
+Commands.options = Commands.config
+
+SLASH_REAGENTRECIPEVENDORTOOLTIPS1 = "/rrvt"
+SLASH_REAGENTRECIPEVENDORTOOLTIPS2 = "/recipevendors"
+---@param message string? what was typed after /rrvt
+SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS = function(message)
+    local typed = message or ""
+    local name, rest = typed:match("^%s*(%S*)%s*(.-)%s*$")
+    local key = name or ""
+    local command = Commands[key:lower()]
+    if command then
+        command(rest or "")
+    else
+        status()
+    end
+end

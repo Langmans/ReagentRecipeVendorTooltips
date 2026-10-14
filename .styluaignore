@@ -1,0 +1,4 @@
+node_modules/
+coverage/
+# Generated one entry per line, so a regenerated file diffs line by line.
+Data/

@@ -1,0 +1,25 @@
+## Interface: 16001
+## Title: Reagent Recipe Vendor Tooltips
+## Category: Professions
+## Notes: A reagent's tooltip shows the nearest vendor of each recipe that uses it; hold Shift for more vendors.
+## Author: Langmans
+## Version: 1.0.0
+## SavedVariables: ReagentRecipeVendorTooltipsDB
+## IconTexture: Interface\Icons\INV_Misc_Food_15
+## X-License: MIT
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\koKR.lua
+Locales\ruRU.lua
+Locale.lua
+Core.lua
+Data.lua
+Data\Cooking.lua
+Characters.lua
+Vendors.lua
+Tooltip.lua
+Commands.lua
+Options.lua

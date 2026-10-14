@@ -1,0 +1,58 @@
+local _, ns = ...
+
+ns.Locales.esES = {
+    strings = {
+        HEADER = "Vendedores de recetas",
+        RECIPE = "%s (%d)",
+        RECIPE_KNOWN = "%s (%d), conocida",
+        KNOWN_BY = "La conoce: %s",
+        CAN_LEARN = "Puede aprenderla: %s",
+        LEARNER_LOW = "%s (%d/%d)",
+        PLACE = "%s %.1f, %.1f",
+        PLACE_DISTANCE = "%s, %d m",
+        UNKNOWN_PLACE = "ubicación desconocida",
+        LIMITED = "%s (limitado)",
+        NO_VENDOR = "ningún vendedor de tu facción",
+        SHIFT_HINT = "Mantén Mayús para ver más",
+        MORE_RECIPES = "%d recetas más",
+
+        VISIBILITY_ALWAYS = "Siempre",
+        VISIBILITY_SHIFT = "Con Mayús",
+        VISIBILITY_OFF = "Nunca",
+        ROW_KNOWN_SELF = "Recetas que conoce este personaje",
+        ROW_KNOWN_ALT = "Recetas que solo conoce otro personaje",
+        ROW_KNOWN_BY = "Quién la conoce",
+        ROW_CAN_LEARN = "Quién podría aprenderla",
+        ROW_ALT_FACTION = "Vendedores de la facción de tus otros personajes",
+        ROW_OTHER_FACTION = "Vendedores de cualquier otra facción",
+
+        STATUS = "%s. Con Mayús hasta %d vendedores por receta; en recetas %s. Comandos: %s",
+        STATUS_ON = "activado",
+        STATUS_OFF = "desactivado",
+        VISIBILITY_SET = "%s: %s.",
+        MAX_SET = "Con Mayús: hasta %d vendedores por receta.",
+        RECIPES_ON = "La descripción de una receta también muestra sus vendedores.",
+        RECIPES_OFF = "Solo los componentes muestran vendedores de recetas.",
+        CHARACTER_LINE = "%s: %s; %d recetas conocidas.",
+        FORGET_UNKNOWN = "Ningún personaje llamado %s.",
+        FORGET_SELF = "Es el personaje con el que juegas; se guardaría de nuevo enseguida.",
+        FORGOTTEN = "%s olvidado.",
+        OPTIONS_AFTER_COMBAT = "En combate: las opciones se abrirán cuando termine el combate.",
+
+        OPTION_ABOUT = "Versión %s de %s, licencia %s.",
+        OPTION_WEBSITE = "Sitio web (Ctrl+C para copiar):",
+        OPTION_DESCRIPTION = "La descripción de un componente muestra las recetas que lo usan y el "
+            .. "vendedor más cercano de cada receta, con la distancia en línea recta. Mantén Mayús para "
+            .. "ver más.\n\nQué personajes conocen una receta se guarda para toda la cuenta; abre una vez "
+            .. "la ventana de profesión en cada personaje para rellenarlo. Escribe /rrvt para ver los "
+            .. "comandos.",
+        OPTION_SETTINGS = "Ajustes",
+        OPTION_RECIPES = "Vendedores en las recetas",
+        OPTION_RECIPES_NOTE = "La descripción de una receta también muestra dónde se vende. "
+            .. "Igual que /rrvt recipes on y off.",
+        OPTION_MATRIX = "Mostrar en la descripción",
+        OPTION_MAX = "Con Mayús: hasta %d vendedores por receta",
+    },
+}
+
+ns.Locales.esMX = ns.Locales.esES

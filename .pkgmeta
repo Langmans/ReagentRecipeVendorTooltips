@@ -1,0 +1,18 @@
+package-as: ReagentRecipeVendorTooltips
+
+# Release notes come from this file instead of the commit log, so commit
+# bodies and trailers stay out of the CurseForge page.
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+# Files starting with a dot are left out by the packager already.
+ignore:
+  - annotations
+  - coverage
+  - node_modules
+  - tests
+  - package.json
+  - package-lock.json
+  - stylua.toml
+  - TODO.md

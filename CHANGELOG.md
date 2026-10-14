@@ -1,0 +1,17 @@
+# Changelog
+
+## 1.0.0 - not released yet
+
+- A reagent's tooltip lists the recipes that use it, each with its nearest
+  vendor: zone, map coordinates and the distance as the crow flies. Hold
+  Shift for up to 10 vendors per recipe (`/rrvt max`).
+- A recipe item's own tooltip lists its vendors too (`/rrvt recipes`).
+- Remembers what each of your characters knows. Recipes you know hide until
+  Shift; "Known by" and "Can learn" lines name your other characters, with
+  their skill when it is still too low.
+- Vendors of the other faction when one of your characters belongs to it, or
+  always if you like; your own faction's come first.
+- A matrix in the options panel: each part of the tooltip always, with Shift,
+  or never.
+- Cooking: 72 recipes from 93 vendors, from Wowhead's Forever database.
+- English, German, French, Spanish, Korean and Russian.
