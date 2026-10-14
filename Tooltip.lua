@@ -148,9 +148,11 @@ end
 ---@param itemID number
 ---@return boolean
 function ns.AddVendorLines(tooltip, itemID)
-    if #ns.RecipesForItem(itemID) == 0 then return false end
-    -- What /rrvt route and the key binding go to.
+    local recipes = ns.RecipesForItem(itemID)
+    if #recipes == 0 then return false end
+    -- What /rrvt route and the key binding go to; their recipe items loaded for its chat links.
     ns.lastItemID = itemID
+    ns.LoadRecipeItems(recipes)
     local expanded = IsShiftKeyDown() and true or false
     local max = ns.db.max
     -- `more`: whether Shift would show something that is not shown now, for the hint.

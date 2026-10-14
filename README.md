@@ -213,10 +213,12 @@ summoned one, `summonedBy` (an item ID).
   route stop. AzerothGPS's own API (version 17) only draws on its map and has
   no route length to ask for.
 - **Recipe links.** `C_Item.GetItemInfo` (or the global `GetItemInfo`) gives
-  the client's own link to a recipe item once it is loaded. Until then
-  `ns.RecipeLink` writes `|Hitem:<id>|h[<recipe name>]|h` in white and asks
-  for the item (`C_Item.RequestLoadItemDataByID`), so the next one is the
-  client's; both open the right item.
+  the client's own link to a recipe item once it is loaded. A tooltip with a
+  block asks for the recipe items of its reagent that are not loaded yet
+  (`ns.LoadRecipeItems`, `C_Item.RequestLoadItemDataByID`, once per item), so
+  they are there by the time `/rrvt pins` prints. Still not loaded,
+  `ns.RecipeLink` writes `|Hitem:<id>|h[<recipe name>]|h` in white; both open
+  the right item.
 - **Names.** Forever characters have a first name and a surname:
   `UnitName("player")` returns the surname as its second value. The addon
   joins them with `Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR`

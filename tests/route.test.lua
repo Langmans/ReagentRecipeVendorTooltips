@@ -186,11 +186,23 @@ test("map pins list at most max recipes", function()
     ok(not client:printedContains("Fish Stew"))
 end)
 
+test("a tooltip asks for the recipe items of its reagent that are not loaded, once each", function()
+    local client = NewClient():login()
+    client.items[901] = "Recipe: Fried Fish"
+    client:hover(500)
+    eq(table.concat(client.itemRequests, ","), "902,900,903", "all four recipes but the loaded one")
+    client:hover(500)
+    eq(#client.itemRequests, 3, "not again")
+    NewClient({ oldItemAPI = true }):login():hover(500)
+end)
+
 test("a recipe's line links its recipe item: the client's own link once loaded, else one made here", function()
     local client = NewClient():login()
     local ns = client.ns
     eq(ns.RecipeLink(100), "|cffffffff|Hitem:900|h[Fish Stew]|h|r", "not loaded: white, the recipe's name")
     eq(client.itemRequests[1], 900, "and the item is asked for")
+    ns.RecipeLink(100)
+    eq(#client.itemRequests, 1, "once")
     client.items[900] = "Recipe: Fish Stew"
     eq(ns.RecipeLink(100), "|cff1eff00|Hitem:900::::::::60:::::|h[Recipe: Fish Stew]|h|r", "the client's own")
     eq(ns.RecipeLink(103), "|cffffffff|Hitem:903|h[Fourth Dish]|h|r", "no spell name: the data's")
