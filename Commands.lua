@@ -4,11 +4,16 @@ local _, ns = ...
 -- and called with what was typed after it; the slash handler only splits the message and looks
 -- the subcommand up. Anything it does not know shows the status line with the list of commands.
 -- Settings are read from ns.db, which exists once the addon has loaded (before anyone can type).
+--
+-- Globals this file writes, besides the slash command: the key binding's function and the names
+-- Esc > Options > Keybindings shows for it (Bindings.xml).
 
 local L, Print = ns.L, ns.Print
 
 local COMMAND_LIST = table.concat({
-    "/rrvt known|altknown|knownby|canlearn|altfaction|faction always|shift|off",
+    "/rrvt route",
+    "/rrvt pins",
+    "/rrvt known|altknown|knownby|canlearn|time|altfaction|faction always|shift|off",
     "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
     "/rrvt recipes on|off",
     "/rrvt chars",
@@ -35,6 +40,7 @@ local SETTING_NAMES = {
     knownAlt = L.ROW_KNOWN_ALT,
     knownBy = L.ROW_KNOWN_BY,
     canLearn = L.ROW_CAN_LEARN,
+    travelTime = L.ROW_TRAVEL_TIME,
     altFaction = L.ROW_ALT_FACTION,
     otherFaction = L.ROW_OTHER_FACTION,
 }
@@ -72,6 +78,8 @@ local function VisibilityCommand(key)
         if not ns.VISIBILITIES[visibility] then return status() end
         local db = ns.db
         db[key] = visibility
+        -- Which vendors count can change, and with them the travel times.
+        ns.ClearTravelCache()
         Print(ns.Format("VISIBILITY_SET", SETTING_NAMES[key], VISIBILITY_NAMES[visibility]))
     end
     return command
@@ -133,6 +141,17 @@ function Commands.forget(rest)
     Print(ns.Format("FORGOTTEN", key))
 end
 
+---/rrvt route: to a recipe vendor of the last reagent a tooltip showed, through MoveFast when it is
+---there, else as map pin links in chat.
+function Commands.route()
+    ns.Route(nil, false)
+end
+
+---/rrvt pins: the map pin links, with MoveFast or without.
+function Commands.pins()
+    ns.Route(nil, true)
+end
+
 function Commands.config()
     ns.OpenOptions()
 end
@@ -151,4 +170,11 @@ SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS = function(message)
     else
         status()
     end
+end
+
+-- The key binding: like /rrvt route, for the reagent under the mouse (the last tooltip with a block).
+BINDING_HEADER_REAGENTRECIPEVENDORTOOLTIPS = L.OPTIONS_TITLE
+BINDING_NAME_REAGENTRECIPEVENDORTOOLTIPS_ROUTE = L.BINDING_ROUTE
+function ReagentRecipeVendorTooltips_Route()
+    Commands.route()
 end

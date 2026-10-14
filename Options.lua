@@ -4,7 +4,7 @@ local ADDON_NAME, ns = ...
 --   - the version, author and license from the .toc, and the website in a box to copy it from (a
 --     link in the game cannot open a browser) when the .toc names one, and what the addon does;
 --   - the settings: a checkbox for /rrvt recipes; a matrix with a row per visibility setting
---     (/rrvt known, altknown, knownby, canlearn, altfaction, faction) and a column per
+--     (/rrvt known, altknown, knownby, canlearn, time, altfaction, faction) and a column per
 --     visibility (always, with Shift, never); a slider for /rrvt max.
 -- Everything is filled from ns.db every time the panel is shown, so a change made with /rrvt in
 -- the meantime shows up; a click writes straight to ns.db.
@@ -164,6 +164,7 @@ local ROW_LABELS = {
     knownAlt = L.ROW_KNOWN_ALT,
     knownBy = L.ROW_KNOWN_BY,
     canLearn = L.ROW_CAN_LEARN,
+    travelTime = L.ROW_TRAVEL_TIME,
     altFaction = L.ROW_ALT_FACTION,
     otherFaction = L.ROW_OTHER_FACTION,
 }
@@ -200,6 +201,7 @@ for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
         radio:SetScript("OnClick", function()
             local db = ns.db
             db[key] = visibility
+            ns.ClearTravelCache()
             for other, button in pairs(buttons) do
                 button:SetChecked(other == visibility)
             end

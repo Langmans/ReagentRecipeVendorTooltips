@@ -28,6 +28,7 @@
 ---@field knownAlt ReagentRecipeVendorTooltipsVisibility recipes only another character knows (/rrvt altknown)
 ---@field knownBy ReagentRecipeVendorTooltipsVisibility the "Known by" line (/rrvt knownby)
 ---@field canLearn ReagentRecipeVendorTooltipsVisibility the "Can learn" line (/rrvt canlearn)
+---@field travelTime ReagentRecipeVendorTooltipsVisibility MoveFast's travel time (/rrvt time)
 ---@field altFaction ReagentRecipeVendorTooltipsVisibility vendors of another character's faction (/rrvt altfaction)
 ---@field otherFaction ReagentRecipeVendorTooltipsVisibility vendors of any other faction (/rrvt faction)
 ---@field characters table<string, ReagentRecipeVendorTooltipsCharacter>? by "Name-Realm" (Characters.lua)
@@ -96,11 +97,49 @@
 ---@field npcID number
 ---@field name string
 ---@field zone string?
+---@field mapID number? the map of its nearest spawn point
 ---@field mapX number? x of its nearest spawn point on the zone map, in percent
 ---@field mapY number? y of its nearest spawn point on the zone map, in percent
 ---@field distance number? yards from the player, when on the same continent
 ---@field limited boolean
 ---@field otherFaction boolean does not sell to this character's faction
+
+---The parts of MoveFast (the global MoveFast) that Route.lua uses; MoveFast documents no API, so
+---this is what its own code calls.
+---@class MoveFastAddon
+---@field Router MoveFastRouter
+---@field Map MoveFastMap
+---@field Tracker MoveFastTracker
+---@field Recorder MoveFastRecorder?
+
+---@class MoveFastRouter
+---@field nodes table? filled at PLAYER_LOGIN
+---@field Route fun(self: MoveFastRouter, start: table?, dest: MoveFastDestination, opts: table?): MoveFastRoute?, string?
+
+---@class MoveFastMap
+---@field Point fun(self: MoveFastMap, mapID: number, x: number, y: number): MoveFastPoint?
+
+---@class MoveFastTracker
+---@field Start fun(self: MoveFastTracker, route: MoveFastRoute)
+
+---@class MoveFastRecorder
+---@field ScanKnown fun(self: MoveFastRecorder, force: boolean?)
+
+---A point MoveFast's Map:Point builds; label names it when the router picks it.
+---@class MoveFastPoint
+---@field label string?
+
+---A destination for MoveFast's router: the fastest-reached of its points.
+---@class MoveFastDestination
+---@field kind "point"
+---@field name string?
+---@field points MoveFastPoint[]
+---@field radius number yards from a point that count as arrived
+
+---What MoveFast's router returns.
+---@class MoveFastRoute
+---@field total number seconds
+---@field dest {name: string?}
 
 ---One entry of ns.Locales, from a file in Locales\.
 ---@class ReagentRecipeVendorTooltipsLocale

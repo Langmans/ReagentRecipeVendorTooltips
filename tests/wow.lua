@@ -410,6 +410,54 @@ function NewClient(opts)
     function InCombatLockdown()
         return client.inCombat == true
     end
+    client.time = 100
+    function GetTime()
+        return client.time
+    end
+    MAP_PIN_HYPERLINK = opts.mapPinText
+
+    -- MoveFast (opts.moveFast): the parts the addon uses. Its router plans to the dest point
+    -- nearest the player on the same continent, at 7 yards a second plus 30 seconds; nil and a
+    -- reason without a position or a point on this continent; it errors with client.mfFail.
+    -- client.mfPlans counts plans, client.mfScans flight path scans, client.mfStarted the routes
+    -- started (Tracker:Start errors with client.mfStartFails).
+    MoveFast = nil
+    if opts.moveFast then
+        client.mfPlans, client.mfScans, client.mfStarted = 0, 0, {}
+        local mf = { Router = { nodes = {} }, Map = {}, Tracker = {}, Recorder = {} }
+        function mf.Map:Point(mapID, x, y)
+            local map = MAPS[mapID]
+            if not map then return nil end
+            return { map = mapID, cont = map.continent, wx = map.x + x * 10, wy = map.y + y * 10 }
+        end
+        function mf.Router:Route(start, dest, routeOpts)
+            assert(start == nil, "from the player")
+            client.mfPlans = client.mfPlans + 1
+            if client.mfFail then error("MoveFast broke") end
+            if not client.pos then return nil, "Can't read your position here." end
+            local here = MAPS[client.map]
+            local px, py = here.x + client.pos[1] * 1000, here.y + client.pos[2] * 1000
+            local best, bestDistance
+            for _, point in ipairs(dest.points) do
+                if point.cont == here.continent then
+                    local d = math.sqrt((point.wx - px) ^ 2 + (point.wy - py) ^ 2)
+                    if not bestDistance or d < bestDistance then
+                        best, bestDistance = point, d
+                    end
+                end
+            end
+            if not best then return nil, "No route found." end
+            return { total = bestDistance / 7 + 30, dest = { name = best.label }, steps = {}, opts = routeOpts }
+        end
+        function mf.Tracker:Start(route)
+            if client.mfStartFails then error("tracker broke") end
+            client.mfStarted[#client.mfStarted + 1] = route
+        end
+        function mf.Recorder:ScanKnown()
+            client.mfScans = client.mfScans + 1
+        end
+        MoveFast = mf
+    end
     -- The settings window: client.categories holds what was registered, client.opened the IDs
     -- of the categories opened.
     client.categories, client.opened = {}, {}

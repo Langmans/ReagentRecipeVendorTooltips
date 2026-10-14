@@ -6,7 +6,10 @@
         "write": [
             "ReagentRecipeVendorTooltipsDB",
             "SLASH_REAGENTRECIPEVENDORTOOLTIPS1",
-            "SLASH_REAGENTRECIPEVENDORTOOLTIPS2"
+            "SLASH_REAGENTRECIPEVENDORTOOLTIPS2",
+            "BINDING_HEADER_REAGENTRECIPEVENDORTOOLTIPS",
+            "BINDING_NAME_REAGENTRECIPEVENDORTOOLTIPS_ROUTE",
+            "ReagentRecipeVendorTooltips_Route"
         ]
     },
     "diagnostics": {

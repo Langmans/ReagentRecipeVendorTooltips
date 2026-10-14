@@ -30,6 +30,21 @@ and for the parts you set to show only with Shift.
 - A recipe item's own tooltip (Recipe: Bristle Whisker Catfish) lists where it
   is sold too.
 
+## Getting there
+
+Bind **Route to a recipe vendor of the reagent under the mouse** (Esc >
+Options > Keybindings > AddOns), or type `/rrvt route` for the last reagent
+you hovered:
+
+- With [Move Fast](https://www.curseforge.com/wow/addons/move-fast) installed,
+  it plans a route to whichever vendor you reach fastest, by flight paths,
+  boats, hearth and teleports you have, and Move Fast guides you there. The
+  tooltip then also shows that travel time on the recipe line: "~4 min".
+- Without it, your chat gets a **[Map Pin Location]** link for the nearest
+  three vendors of each recipe. Click one to set the game's waypoint; with
+  AzerothGPS it becomes a stop on your route. `/rrvt pins` gives these links
+  with Move Fast too.
+
 Made for WoW: Forever (1.60). For now it knows the Cooking recipes that
 vendors sell: 72 recipes from 93 vendors.
 
@@ -45,6 +60,7 @@ the tooltip, choose **Always**, **With Shift** or **Never**.
 | Recipes only another character knows | Always | `/rrvt altknown` |
 | Who knows it | With Shift | `/rrvt knownby` |
 | Who could learn it | Always | `/rrvt canlearn` |
+| Travel time (MoveFast) | Always | `/rrvt time` |
 | Vendors of your other characters' faction | With Shift | `/rrvt altfaction` |
 | Vendors of any other faction | Never | `/rrvt faction` |
 
@@ -99,10 +115,16 @@ In `.toc` order; all share the addon namespace `ns`.
 - `Vendors.lua` — item to recipes (`ns.RecipesForItem`, an index built on
   first use), the player's position (`ns.PlayerPoint`) and a recipe's vendors
   sorted (`ns.VendorsFor`).
-- `Tooltip.lua` — the tooltip block (`ns.AddVendorLines`), the hooks
-  (`ns.HookTooltips`) and the event frame, one method per event.
+- `Tooltip.lua` — the tooltip block (`ns.AddVendorLines`, `ns.VisibleRecipes`,
+  `ns.Place`), the hooks (`ns.HookTooltips`) and the event frame, one method
+  per event.
+- `Route.lua` — getting there: Move Fast (`ns.MoveFast`, `ns.TravelTime`,
+  `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`) and `ns.Route`.
 - `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
-  table; anything unknown shows the status line.
+  table; anything unknown shows the status line. Also the key binding's
+  function and names.
+- `Bindings.xml` — the route key binding. The client loads it from the addon
+  folder by itself; it is not in the `.toc`.
 - `Options.lua` — the panel (`ns.OpenOptions`): version, author, license and
   website from the .toc, the recipe checkbox, the matrix and the slider.
 - `annotations\` — editor-only types (`---@meta`). Not in the `.toc`;
@@ -164,6 +186,23 @@ buy; absent for both) and `spawns` (`{ uiMapID, x, y }` in percent).
   before `IsTradeSkillReady`), and `NEW_RECIPE_LEARNED`. Professions and skill
   come from `GetProfessions` and `GetProfessionInfo` at login and on
   `SKILL_LINES_CHANGED`.
+- **Move Fast** (an `## OptionalDeps`, MIT) has no documented API for other
+  addons, so `Route.lua` uses what its own code calls on the global
+  `MoveFast`: `Map:Point(uiMapID, x, y)` for each vendor spawn point (with a
+  `label`), `Router:Route(nil, dest, opts)`, which plans from the player to
+  the fastest-reached of `dest.points` and returns `total` seconds and the
+  chosen label, `Tracker:Start(route)` and `Recorder:ScanKnown()` (known
+  flight paths, before a route is started). Each is checked before use and
+  called in `pcall`; when anything is missing the addon behaves as without
+  Move Fast. A travel time is planned once per recipe and kept for 60 seconds
+  while the player stays in the same zone (`C_Map.GetBestMapForUnit`); a
+  visibility setting changed clears them all.
+- **Map pins.** `|Hworldmap:<uiMapID>:<x>:<y>|h`, x and y in hundredths of a
+  percent, the link the game's own map pins use (`LinkTypes.WorldMapWaypoint`
+  in LinkUtil); the text is `MAP_PIN_HYPERLINK` where the client has it. The
+  game's handler sets its waypoint; AzerothGPS hooks the same click to add a
+  route stop. AzerothGPS's own API (version 17) only draws on its map and has
+  no route length to ask for.
 - **Names.** Forever characters have a first name and a surname:
   `UnitName("player")` returns the surname as its second value. The addon
   joins them with `Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR`

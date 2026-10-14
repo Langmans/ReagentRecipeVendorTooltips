@@ -5,6 +5,7 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: ReagentRecipeVendorTooltipsDB
+## OptionalDeps: MoveFast
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
 
@@ -21,5 +22,6 @@ Data\Cooking.lua
 Characters.lua
 Vendors.lua
 Tooltip.lua
+Route.lua
 Commands.lua
 Options.lua

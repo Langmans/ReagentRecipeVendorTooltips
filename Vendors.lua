@@ -212,6 +212,7 @@ function ns.VendorsFor(recipeID, player, expanded)
                 npcID = sale.npc,
                 name = npc.name,
                 zone = spawn and ZoneName(spawn.mapID),
+                mapID = spawn and spawn.mapID,
                 mapX = spawn and spawn.mapX,
                 mapY = spawn and spawn.mapY,
                 distance = distance,

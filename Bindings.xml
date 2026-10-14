@@ -1,0 +1,6 @@
+<Bindings>
+    <!-- Esc > Options > Keybindings > AddOns. The names shown there are set in Commands.lua. -->
+    <Binding name="REAGENTRECIPEVENDORTOOLTIPS_ROUTE" header="REAGENTRECIPEVENDORTOOLTIPS" category="ADDONS">
+        ReagentRecipeVendorTooltips_Route()
+    </Binding>
+</Bindings>

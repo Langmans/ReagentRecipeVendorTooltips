@@ -21,6 +21,10 @@ local ADDON_NAME, ns = ...
 
 local L = ns.L
 
+---The last item a tooltip found recipes for: where /rrvt route and the key binding go (Route.lua).
+---@type number?
+ns.lastItemID = nil
+
 ---Recipes shown without Shift, one vendor each.
 local COLLAPSED_RECIPES = 3
 
@@ -43,7 +47,7 @@ local showing = {}
 ---distance when it is known.
 ---@param vendor ReagentRecipeVendorTooltipsVendor
 ---@return string
-local function Place(vendor)
+function ns.Place(vendor)
     if not vendor.zone or not vendor.mapX or not vendor.mapY then return L.UNKNOWN_PLACE end
     local place = ns.Format("PLACE", vendor.zone, vendor.mapX, vendor.mapY)
     if not vendor.distance then return place end
@@ -98,20 +102,17 @@ local function AddCharacterLines(tooltip, recipeID, expanded)
     return AddCharacterLine(tooltip, ns.db.canLearn, expanded, "CAN_LEARN", learnerNames) or more
 end
 
----Adds the vendor block for `itemID` to `tooltip`, if it has one. Returns whether it did.
----@param tooltip GameTooltip
+---The recipes of an item the tooltip lists, with Shift held or not, by the known-recipe settings;
+---and whether Shift would list more.
 ---@param itemID number
----@return boolean
-function ns.AddVendorLines(tooltip, itemID)
-    local recipes = ns.RecipesForItem(itemID)
-    if #recipes == 0 then return false end
-    local expanded = IsShiftKeyDown() and true or false
-    local max = ns.db.max
-    -- `more`: whether Shift would show something that is not shown now, for the hint.
-    local more = false
+---@param expanded boolean
+---@return number[] shown
+---@return boolean more
+function ns.VisibleRecipes(itemID, expanded)
     ---@type number[]
     local shown = {}
-    for _, recipeID in ipairs(recipes) do
+    local more = false
+    for _, recipeID in ipairs(ns.RecipesForItem(itemID)) do
         local visibility = RecipeVisibility(recipeID)
         if ns.Visible(visibility, expanded) then
             shown[#shown + 1] = recipeID
@@ -119,6 +120,36 @@ function ns.AddVendorLines(tooltip, itemID)
             more = true
         end
     end
+    return shown, more
+end
+
+---"~4 min": MoveFast's travel time to a recipe's fastest vendor, when it shows and MoveFast has
+---one. Also whether Shift would show it while it does not show now.
+---@param recipeID number
+---@param expanded boolean
+---@return string?
+---@return boolean more
+local function TravelText(recipeID, expanded)
+    local visibility = ns.db.travelTime
+    if not ns.Visible(visibility, true) or not ns.MoveFast() then return nil, false end
+    if not ns.Visible(visibility, expanded) then return nil, true end
+    local seconds = ns.TravelTime(recipeID)
+    if not seconds then return nil, false end
+    return ns.Format("TRAVEL_TIME", math.max(1, math.ceil(seconds / 60))), false
+end
+
+---Adds the vendor block for `itemID` to `tooltip`, if it has one. Returns whether it did.
+---@param tooltip GameTooltip
+---@param itemID number
+---@return boolean
+function ns.AddVendorLines(tooltip, itemID)
+    if #ns.RecipesForItem(itemID) == 0 then return false end
+    -- What /rrvt route and the key binding go to.
+    ns.lastItemID = itemID
+    local expanded = IsShiftKeyDown() and true or false
+    local max = ns.db.max
+    -- `more`: whether Shift would show something that is not shown now, for the hint.
+    local shown, more = ns.VisibleRecipes(itemID, expanded)
     -- Watched for Shift even with nothing shown, when Shift would show something.
     if more then showing[tooltip] = itemID end
     if #shown == 0 then return false end
@@ -134,12 +165,23 @@ function ns.AddVendorLines(tooltip, itemID)
         local name = ns.SpellName(recipeID) or recipe.name
         local known = ns.KnowsSelf(recipeID)
         local color = known and KNOWN_COLOR or RECIPE_COLOR
-        tooltip:AddLine(
-            ns.Format(known and "RECIPE_KNOWN" or "RECIPE", name, recipe.learnedAt),
-            color[1],
-            color[2],
-            color[3]
-        )
+        local recipeText = ns.Format(known and "RECIPE_KNOWN" or "RECIPE", name, recipe.learnedAt)
+        local travel, travelMore = TravelText(recipeID, expanded)
+        if travelMore then more = true end
+        if travel then
+            tooltip:AddDoubleLine(
+                recipeText,
+                travel,
+                color[1],
+                color[2],
+                color[3],
+                PLACE_COLOR[1],
+                PLACE_COLOR[2],
+                PLACE_COLOR[3]
+            )
+        else
+            tooltip:AddLine(recipeText, color[1], color[2], color[3])
+        end
         if AddCharacterLines(tooltip, recipeID, expanded) then more = true end
         local vendors = ns.VendorsFor(recipeID, player, expanded)
         if not expanded and (#vendors > vendorCount or #ns.VendorsFor(recipeID, player, true) > #vendors) then
@@ -152,7 +194,7 @@ function ns.AddVendorLines(tooltip, itemID)
             local label = vendor.limited and ns.Format("LIMITED", vendor.name) or vendor.name
             tooltip:AddDoubleLine(
                 "  " .. label,
-                Place(vendor),
+                ns.Place(vendor),
                 color[1],
                 color[2],
                 color[3],

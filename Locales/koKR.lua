@@ -15,6 +15,14 @@ ns.Locales.koKR = {
         NO_VENDOR = "같은 진영의 상인 없음",
         SHIFT_HINT = "Shift를 누르면 더 표시합니다",
         MORE_RECIPES = "제조법 %d개 더",
+        TRAVEL_TIME = "약 %d분",
+
+        MAP_PIN = "지도 표시 위치",
+        PIN_LINE = "  %s: %s %s",
+        ROUTE_NO_ITEM = "먼저 재료에 마우스를 올리세요. 그 재료의 제조법 상인으로 안내합니다.",
+        ROUTE_NO_RECIPE = "그 아이템에는 찾아갈 제조법 상인이 없습니다.",
+        ROUTE_FAILED = "MoveFast가 경로를 찾지 못했습니다(%s). 대신 지도 표시를 보여 줍니다.",
+        BINDING_ROUTE = "마우스 아래 재료의 제조법 상인으로 경로 안내",
 
         VISIBILITY_ALWAYS = "항상",
         VISIBILITY_SHIFT = "Shift",
@@ -23,6 +31,7 @@ ns.Locales.koKR = {
         ROW_KNOWN_ALT = "다른 캐릭터만 배운 제조법",
         ROW_KNOWN_BY = "배운 캐릭터",
         ROW_CAN_LEARN = "배울 수 있는 캐릭터",
+        ROW_TRAVEL_TIME = "이동 시간 (MoveFast)",
         ROW_ALT_FACTION = "다른 캐릭터 진영의 상인",
         ROW_OTHER_FACTION = "다른 모든 진영의 상인",
 
@@ -44,7 +53,10 @@ ns.Locales.koKR = {
         OPTION_DESCRIPTION = "재료의 툴팁에 그 재료를 쓰는 제조법과 각 제조법을 파는 가장 가까운 "
             .. "상인을 직선 거리와 함께 표시합니다. Shift를 누르면 더 표시합니다.\n\n"
             .. "어떤 캐릭터가 제조법을 배웠는지는 계정 전체에 저장됩니다. 각 캐릭터에서 전문 기술 창을 "
-            .. "한 번 열어 채우세요. /rrvt 를 입력하면 명령어가 나옵니다.",
+            .. "한 번 열어 채우세요.\n\n"
+            .. "/rrvt route (또는 단축키)는 상인으로 안내합니다. MoveFast가 있으면 가장 빠른 상인까지 경로와 "
+            .. "툴팁의 이동 시간을, 없으면 채팅에 지도 표시 링크를 보여 주며 AzerothGPS는 이를 경로 정류장으로 "
+            .. "만듭니다. /rrvt 를 입력하면 명령어가 나옵니다.",
         OPTION_SETTINGS = "설정",
         OPTION_RECIPES = "제조법 툴팁에 상인 표시",
         OPTION_RECIPES_NOTE = "제조법 아이템의 툴팁에도 판매처를 표시합니다. /rrvt recipes on, off 와 같습니다.",

@@ -15,6 +15,14 @@ ns.Locales.deDE = {
         NO_VENDOR = "kein Händler deiner Fraktion",
         SHIFT_HINT = "Umschalt halten für mehr",
         MORE_RECIPES = "%d weitere Rezepte",
+        TRAVEL_TIME = "~%d Min.",
+
+        MAP_PIN = "Kartenmarkierung",
+        PIN_LINE = "  %s: %s %s",
+        ROUTE_NO_ITEM = "Fahre zuerst mit der Maus über ein Reagenz; zu dessen Rezepthändlern geht es dann.",
+        ROUTE_NO_RECIPE = "Für diesen Gegenstand gibt es keinen Rezepthändler.",
+        ROUTE_FAILED = "MoveFast hat keine Route gefunden (%s); hier stattdessen die Kartenmarkierungen.",
+        BINDING_ROUTE = "Route zu einem Rezepthändler des Reagenz unter der Maus",
 
         VISIBILITY_ALWAYS = "Immer",
         VISIBILITY_SHIFT = "Mit Umschalt",
@@ -23,6 +31,7 @@ ns.Locales.deDE = {
         ROW_KNOWN_ALT = "Rezepte, die nur ein anderer Charakter kennt",
         ROW_KNOWN_BY = "Wer es kennt",
         ROW_CAN_LEARN = "Wer es lernen könnte",
+        ROW_TRAVEL_TIME = "Reisezeit (MoveFast)",
         ROW_ALT_FACTION = "Händler der Fraktion deiner anderen Charaktere",
         ROW_OTHER_FACTION = "Händler jeder anderen Fraktion",
 
@@ -44,7 +53,10 @@ ns.Locales.deDE = {
         OPTION_DESCRIPTION = "Der Tooltip eines Reagenz zeigt die Rezepte, die es verwenden, und den "
             .. "nächsten Händler für jedes Rezept, mit der Entfernung in Luftlinie. Umschalt halten für "
             .. "mehr.\n\nWelche deiner Charaktere ein Rezept kennen, wird accountweit gespeichert; öffne "
-            .. "auf jedem Charakter einmal das Berufsfenster, um es zu füllen. /rrvt zeigt die Befehle.",
+            .. "auf jedem Charakter einmal das Berufsfenster, um es zu füllen.\n\n"
+            .. "/rrvt route (oder seine Tastenbelegung) führt zu einem Händler: mit MoveFast eine Route zum "
+            .. "schnellsten und seine Reisezeit im Tooltip; ohne MoveFast Kartenmarkierungen im Chat, die "
+            .. "AzerothGPS zu einem Routenhalt macht. /rrvt zeigt die Befehle.",
         OPTION_SETTINGS = "Einstellungen",
         OPTION_RECIPES = "Händler bei Rezept-Tooltips",
         OPTION_RECIPES_NOTE = "Der Tooltip eines Rezepts zeigt auch, wo es verkauft wird. "
