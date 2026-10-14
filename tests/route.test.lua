@@ -129,7 +129,11 @@ test("map pins leave out known recipes, and only the recipe line carries the add
     client:hover(500)
     client:slash("pins")
     ok(not client:printedContains("Fish Stew"))
-    ok(client:printedContains("|cffffd200Reagent Recipe Vendor Tooltips:|r Fried Fish (100)"))
+    ok(
+        client:printedContains(
+            "|cffffd200Reagent Recipe Vendor Tooltips:|r |cffffffff|Hitem:901|h[Fried Fish]|h|r (100)"
+        )
+    )
     ok(client:printedContains("  Near Vendor: "))
     for _, line in ipairs(client.printed) do
         if line:find("Near Vendor", 1, true) then startsWith(line, "  Near Vendor") end
@@ -154,7 +158,7 @@ test("/rrvt pins (and /rrvt route without MoveFast) prints the nearest vendors a
     local client = NewClient():login()
     client:hover(500)
     client:slash("route")
-    ok(client:printedContains("Old Recipe (10)"))
+    ok(client:printedContains("[Old Recipe]|h|r (10)"))
     ok(client:printedContains("  no vendor of your faction"))
     ok(
         client:printedContains(
@@ -164,7 +168,7 @@ test("/rrvt pins (and /rrvt route without MoveFast) prints the nearest vendors a
     ok(client:printedContains("  Far Vendor: |cffffff00|Hworldmap:1424:1000:1000|h"))
     ok(client:printedContains("  Kalimdor Vendor: "))
     ok(not client:printedContains("Unmapped"), "three vendors per recipe")
-    ok(client:printedContains("Fourth Dish (150)"))
+    ok(client:printedContains("[Fourth Dish]|h|r (150)"))
     local withMoveFast = NewClient({ moveFast = true, mapPinText = "Map Pin" }):login()
     withMoveFast:hover(501)
     withMoveFast:slash("pins")
@@ -178,6 +182,25 @@ test("map pins list at most max recipes", function()
     client:hover(500)
     client.printed = {}
     client:slash("pins")
-    ok(client:printedContains("Old Recipe (10)"))
+    ok(client:printedContains("[Old Recipe]|h|r (10)"))
     ok(not client:printedContains("Fish Stew"))
+end)
+
+test("a recipe's line links its recipe item: the client's own link once loaded, else one made here", function()
+    local client = NewClient():login()
+    local ns = client.ns
+    eq(ns.RecipeLink(100), "|cffffffff|Hitem:900|h[Fish Stew]|h|r", "not loaded: white, the recipe's name")
+    eq(client.itemRequests[1], 900, "and the item is asked for")
+    client.items[900] = "Recipe: Fish Stew"
+    eq(ns.RecipeLink(100), "|cff1eff00|Hitem:900::::::::60:::::|h[Recipe: Fish Stew]|h|r", "the client's own")
+    eq(ns.RecipeLink(103), "|cffffffff|Hitem:903|h[Fourth Dish]|h|r", "no spell name: the data's")
+    local old = NewClient({ oldItemAPI = true }):login()
+    old.items[901] = "Recipe: Fried Fish"
+    eq(
+        old.ns.RecipeLink(101),
+        "|cff1eff00|Hitem:901::::::::60:::::|h[Recipe: Fried Fish]|h|r",
+        "the global GetItemInfo"
+    )
+    eq(old.ns.RecipeLink(100), "|cffffffff|Hitem:900|h[Fish Stew]|h|r", "nothing to ask the item with")
+    eq(NewClient({ noItemAPI = true }):login().ns.RecipeLink(100), "|cffffffff|Hitem:900|h[Fish Stew]|h|r")
 end)

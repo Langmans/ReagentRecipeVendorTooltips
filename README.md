@@ -45,7 +45,8 @@ you hovered:
   boats, hearth and teleports you have, and Move Fast guides you there. The
   tooltip then also shows that travel time on the recipe line: "~4 min".
 - Without it, your chat gets a **[Map Pin Location]** link for the nearest
-  three vendors of each recipe. Click one to set the game's waypoint; with
+  three vendors of each recipe, under a link to the recipe itself (hover over
+  it, or Shift-click it into chat). Click one to set the game's waypoint; with
   AzerothGPS it becomes a stop on your route. `/rrvt pins` gives these links
   with Move Fast too.
 
@@ -123,7 +124,8 @@ In `.toc` order; all share the addon namespace `ns`.
   `ns.Place`), the hooks (`ns.HookTooltips`) and the event frame, one method
   per event.
 - `Route.lua` — getting there: Move Fast (`ns.MoveFast`, `ns.TravelTime`,
-  `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`) and `ns.Route`.
+  `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`), recipe item links
+  (`ns.RecipeLink`) and `ns.Route`.
 - `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
   table; anything unknown shows the status line. Also the key binding's
   function and names.
@@ -210,6 +212,11 @@ summoned one, `summonedBy` (an item ID).
   game's handler sets its waypoint; AzerothGPS hooks the same click to add a
   route stop. AzerothGPS's own API (version 17) only draws on its map and has
   no route length to ask for.
+- **Recipe links.** `C_Item.GetItemInfo` (or the global `GetItemInfo`) gives
+  the client's own link to a recipe item once it is loaded. Until then
+  `ns.RecipeLink` writes `|Hitem:<id>|h[<recipe name>]|h` in white and asks
+  for the item (`C_Item.RequestLoadItemDataByID`), so the next one is the
+  client's; both open the right item.
 - **Names.** Forever characters have a first name and a surname:
   `UnitName("player")` returns the surname as its second value. The addon
   joins them with `Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR`

@@ -129,6 +129,27 @@ function ns.MapPinLink(mapID, x, y)
     )
 end
 
+---A chat link to a recipe's recipe item ("[Recipe: Bristle Whisker Catfish]"), to hover over or
+---Shift-click on. The client's own link when it has the item loaded, with its name and quality
+---colour; otherwise one made here from the item ID and the recipe's name, in white, and the item is
+---asked for, so the next link is the client's own. Either opens the right item.
+---@param recipeID number
+---@return string
+function ns.RecipeLink(recipeID)
+    local recipe = ns.Data.recipes[recipeID]
+    local api = C_Item
+    -- C_Item's on newer clients, the global on older ones: the name, then the link.
+    ---@type (fun(item: number): string?, string?)?
+    local getInfo = api and api.GetItemInfo or GetItemInfo
+    if getInfo then
+        local _, link = getInfo(recipe.item)
+        if link then return link end
+    end
+    if api and api.RequestLoadItemDataByID then api.RequestLoadItemDataByID(recipe.item) end
+    local name = ns.SpellName(recipeID) or recipe.name
+    return string.format("|cffffffff|Hitem:%d|h[%s]|h|r", recipe.item, name)
+end
+
 ---Prints, per recipe, its nearest vendors with a map pin link each. Only the recipe's line carries
 ---the addon's name; the vendors under it go plain, so a link fits on its line.
 ---@param recipeIDs number[]
@@ -137,7 +158,7 @@ local function PrintPins(recipeIDs)
     for i = 1, math.min(#recipeIDs, ns.db.max) do
         local recipeID = recipeIDs[i]
         local recipe = ns.Data.recipes[recipeID]
-        Print(ns.Format("RECIPE", ns.SpellName(recipeID) or recipe.name, recipe.learnedAt))
+        Print(ns.Format("RECIPE", ns.RecipeLink(recipeID), recipe.learnedAt))
         local shown = 0
         for _, vendor in ipairs(ns.VendorsFor(recipeID, player, false)) do
             if vendor.mapID and vendor.mapX and vendor.mapY and shown < PIN_VENDORS then

@@ -416,15 +416,30 @@ function NewClient(opts)
     function GetTime()
         return client.time
     end
-    -- client.bags: item ID -> count; C_Item absent with opts.noItemAPI.
-    client.bags = {}
-    C_Item = not opts.noItemAPI
-            and {
-                GetItemCount = function(itemID)
-                    return client.bags[itemID] or 0
-                end,
-            }
-        or nil
+    -- client.bags: item ID -> count. client.items: the items the client has loaded, item ID ->
+    -- name (their links come out green, as an uncommon item's); client.itemRequests: the item IDs
+    -- asked for. C_Item absent with opts.noItemAPI; with opts.oldItemAPI only the global
+    -- GetItemInfo.
+    client.bags, client.items, client.itemRequests = {}, {}, {}
+    local function getItemInfo(itemID)
+        local name = client.items[itemID]
+        if not name then return nil end
+        return name, "|cff1eff00|Hitem:" .. itemID .. "::::::::60:::::|h[" .. name .. "]|h|r"
+    end
+    C_Item, GetItemInfo = nil, nil
+    if opts.oldItemAPI then
+        GetItemInfo = getItemInfo
+    elseif not opts.noItemAPI then
+        C_Item = {
+            GetItemCount = function(itemID)
+                return client.bags[itemID] or 0
+            end,
+            GetItemInfo = getItemInfo,
+            RequestLoadItemDataByID = function(itemID)
+                client.itemRequests[#client.itemRequests + 1] = itemID
+            end,
+        }
+    end
     MAP_PIN_HYPERLINK = opts.mapPinText
 
     -- MoveFast (opts.moveFast): the parts the addon uses. Its router plans to the dest point
