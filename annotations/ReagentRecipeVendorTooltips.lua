@@ -76,6 +76,7 @@
 ---@field name string English, from Wowhead
 ---@field side string? "Alliance" or "Horde" when only that faction can buy; nil for both
 ---@field spawns number[][] { map ID, x, y } per spawn point, x and y in percent
+---@field summonedBy number? the item a player summons it with; such a vendor has no spawn points
 
 ---A point in world coordinates (Vendors.lua).
 ---@class ReagentRecipeVendorTooltipsPoint
@@ -103,6 +104,7 @@
 ---@field distance number? yards from the player, when on the same continent
 ---@field limited boolean
 ---@field otherFaction boolean does not sell to this character's faction
+---@field summonedBy number? the item that summons it, for a vendor without a place
 
 ---The parts of MoveFast (the global MoveFast) that Route.lua uses; MoveFast documents no API, so
 ---this is what its own code calls.

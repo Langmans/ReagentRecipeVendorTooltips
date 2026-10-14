@@ -21,6 +21,10 @@ and for the parts you set to show only with Shift.
   out, unless one of your other characters belongs to it (with Shift) or you
   ask for them; they are listed in red after your own.
 - **Limited stock** is marked: "(limited)".
+- **Summoned vendors** (Forever's Reagent Bot and Repair Bot, which a player
+  calls up with an item) have no place of their own: they come last, as
+  "summoned with an item", or "summoned: you have one" when the item is in
+  your bags.
 - **Recipes you already know** hide until you hold Shift, then show as
   "known". Recipes only another of your characters knows show as normal.
 - **Your other characters.** "Known by" names those who know the recipe;
@@ -146,7 +150,9 @@ hand. Per profession it reads:
 2. the recipe item listing (`/forever/items/recipes/cooking`);
 3. each recipe item's page: its `sold-by` vendors (faction reaction, stock)
    and what it `creates`, which links it to its spell;
-4. each vendor's page: its spawn points from `g_mapperData`.
+4. each vendor's page: its spawn points from `g_mapperData`, or, when its
+   `summoned-by` tab names an item, that item (`summonedBy`) and no spawn
+   points: the map then shows where players summoned it, not where it is.
 
 That is about 165 pages for Cooking. The parser treats Wowhead with care: it
 waits 4 seconds between requests, backs off for minutes when Wowhead answers
@@ -156,7 +162,8 @@ Wowhead for nothing it already has.
 Each recipe: `name`, `skill` (skill line), `learnedAt`, `item` (the recipe
 item), `reagents` (item IDs) and `vendors` (`{ npc = id, limited = true? }`).
 Each NPC: `name`, `side` (`"Alliance"` or `"Horde"` when only that faction can
-buy; absent for both) and `spawns` (`{ uiMapID, x, y }` in percent).
+buy; absent for both), `spawns` (`{ uiMapID, x, y }` in percent) and, for a
+summoned one, `summonedBy` (an item ID).
 
 ### How it works
 

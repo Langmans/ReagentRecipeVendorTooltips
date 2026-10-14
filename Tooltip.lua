@@ -44,10 +44,15 @@ local HINT_COLOR = { 0.5, 0.5, 0.5 }
 local showing = {}
 
 ---"Hillsbrad Foothills 50.4, 61.0, 320 yd": where a vendor stands, as on the map, with the
----distance when it is known.
+---distance when it is known; for a vendor summoned with an item, whether the bags hold one.
 ---@param vendor ReagentRecipeVendorTooltipsVendor
 ---@return string
 function ns.Place(vendor)
+    -- A summoned vendor is wherever its item is used; whether that item is in the bags matters more.
+    if vendor.summonedBy then
+        local count = C_Item and C_Item.GetItemCount and C_Item.GetItemCount(vendor.summonedBy) or 0
+        return count > 0 and L.SUMMONED_HAVE or L.SUMMONED
+    end
     if not vendor.zone or not vendor.mapX or not vendor.mapY then return L.UNKNOWN_PLACE end
     local place = ns.Format("PLACE", vendor.zone, vendor.mapX, vendor.mapY)
     if not vendor.distance then return place end

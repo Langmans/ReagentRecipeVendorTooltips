@@ -102,6 +102,34 @@ test("without a position (in an instance) every vendor sorts by zone", function(
     eq(ns.PlayerPoint(), nil, "a map the client cannot place")
 end)
 
+test("a vendor summoned with an item goes last, saying whether the bags hold the item", function()
+    local client = NewClient():login()
+    local ns = client.ns
+    table.insert(ns.Data.recipes[100].vendors, 1, { npc = 8 })
+    local vendors = ns.VendorsFor(100, ns.PlayerPoint(), false)
+    eq(vendors[#vendors].name, "Summoned Bot")
+    eq(vendors[#vendors].summonedBy, 990)
+    client.shift = true
+    local lines = client:hover(501)
+    ok(HasLine(lines, "  Summoned Bot | summoned with an item"))
+    client.bags[990] = 1
+    ok(HasLine(client:hover(501), "  Summoned Bot | summoned: you have one"))
+    local bare = NewClient({ noItemAPI = true }):login()
+    table.insert(bare.ns.Data.recipes[100].vendors, { npc = 8 })
+    bare.shift = true
+    ok(HasLine(bare:hover(501), "  Summoned Bot | summoned with an item"), "a client without C_Item")
+end)
+
+test("a summoned vendor is no route target and gets no map pin", function()
+    local client = NewClient({ moveFast = true }):login()
+    client.ns.Data.recipes[100].vendors = { { npc = 8 } }
+    eq(client.ns.TravelTime(100), nil)
+    client:hover(501)
+    client:slash("pins")
+    ok(not client:printedContains("Summoned Bot"))
+    ok(client:printedContains("  no vendor of your faction"))
+end)
+
 test("a vendor without spawn points has no zone", function()
     local ns = NewClient():login().ns
     local vendors = ns.VendorsFor(103, ns.PlayerPoint(), false)

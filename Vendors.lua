@@ -176,12 +176,13 @@ local function SellsTo(side, faction)
 end
 
 ---Your own faction's vendors first; within that, nearest first, then by zone and name, so the
----order holds still between tooltips.
+---order holds still between tooltips. Vendors summoned with an item have no place and go last.
 ---@param a ReagentRecipeVendorTooltipsVendor
 ---@param b ReagentRecipeVendorTooltipsVendor
 ---@return boolean
 local function ByDistance(a, b)
     if a.otherFaction ~= b.otherFaction then return b.otherFaction end
+    if (a.summonedBy == nil) ~= (b.summonedBy == nil) then return a.summonedBy == nil end
     if a.distance and b.distance then return a.distance < b.distance end
     if a.distance or b.distance then return a.distance ~= nil end
     if (a.zone or "~") ~= (b.zone or "~") then return (a.zone or "~") < (b.zone or "~") end
@@ -218,6 +219,7 @@ function ns.VendorsFor(recipeID, player, expanded)
                 distance = distance,
                 limited = sale.limited == true,
                 otherFaction = not own,
+                summonedBy = npc.summonedBy,
             }
         end
     end

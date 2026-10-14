@@ -23,6 +23,9 @@ ns.Locales.enUS = {
         -- That place and the distance in yards.
         PLACE_DISTANCE = "%s, %d yd",
         UNKNOWN_PLACE = "location unknown",
+        -- In place of where a vendor stands, for one a player summons with an item.
+        SUMMONED = "summoned with an item",
+        SUMMONED_HAVE = "summoned: you have one",
         -- A vendor's name, for a recipe it has only a few of.
         LIMITED = "%s (limited)",
         NO_VENDOR = "no vendor of your faction",

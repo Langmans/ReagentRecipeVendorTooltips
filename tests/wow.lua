@@ -63,6 +63,8 @@ local function Fixture()
             [5] = { name = "Horde Only", side = "Horde", spawns = { { 1456, 20, 20 } } },
             [6] = { name = "Nowhere", spawns = {} },
             [7] = { name = "Unmapped", spawns = { { 9999, 1, 1 } } },
+            -- Summoned with item 990 (Forever's Reagent Bot); in no recipe until a test adds it.
+            [8] = { name = "Summoned Bot", spawns = {}, summonedBy = 990 },
         },
     }
 end
@@ -414,6 +416,15 @@ function NewClient(opts)
     function GetTime()
         return client.time
     end
+    -- client.bags: item ID -> count; C_Item absent with opts.noItemAPI.
+    client.bags = {}
+    C_Item = not opts.noItemAPI
+            and {
+                GetItemCount = function(itemID)
+                    return client.bags[itemID] or 0
+                end,
+            }
+        or nil
     MAP_PIN_HYPERLINK = opts.mapPinText
 
     -- MoveFast (opts.moveFast): the parts the addon uses. Its router plans to the dest point
