@@ -38,7 +38,8 @@ ns.Locales.deDE = {
         ROW_ALT_FACTION = "Händler der Fraktion deiner anderen Charaktere",
         ROW_OTHER_FACTION = "Händler jeder anderen Fraktion",
 
-        STATUS = "Mit Umschalt bis zu %d Händler pro Rezept; bei Rezepten %s.",
+        STATUS = "Mit Umschalt bis zu %d Händler pro Rezept; bei Rezepten %s; "
+            .. "Reisezeit bei bekannten Rezepten %s.",
         COMMANDS = "Befehle:",
         STATUS_ON = "an",
         STATUS_OFF = "aus",
@@ -46,6 +47,8 @@ ns.Locales.deDE = {
         MAX_SET = "Mit Umschalt: bis zu %d Händler pro Rezept.",
         RECIPES_ON = "Der Tooltip eines Rezepts zeigt auch seine Händler.",
         RECIPES_OFF = "Nur Reagenzien zeigen Rezepthändler.",
+        TRAVEL_KNOWN_ON = "Auch bekannte Rezepte zeigen ihre Reisezeit.",
+        TRAVEL_KNOWN_OFF = "Nur Rezepte, die du noch nicht kennst, zeigen eine Reisezeit.",
         CHARACTER_LINE = "%s: %s; %d Rezepte bekannt.",
         FORGET_UNKNOWN = "Kein Charakter namens %s.",
         FORGET_SELF = "Das ist der Charakter, auf dem du bist; er würde sofort wieder gespeichert.",
@@ -65,6 +68,9 @@ ns.Locales.deDE = {
         OPTION_RECIPES = "Händler bei Rezept-Tooltips",
         OPTION_RECIPES_NOTE = "Der Tooltip eines Rezepts zeigt auch, wo es verkauft wird. "
             .. "Wie /rrvt recipes on und off.",
+        OPTION_TRAVEL_KNOWN = "Reisezeit bei bekannten Rezepten",
+        OPTION_TRAVEL_KNOWN_NOTE = "Die Reisezeit von MoveFast auch bei Rezepten, die dieser Charakter schon "
+            .. "kennt. Wie /rrvt knowntime on und off.",
         OPTION_MATRIX = "Im Tooltip zeigen",
         OPTION_MAX = "Mit Umschalt: bis zu %d Händler pro Rezept",
     },

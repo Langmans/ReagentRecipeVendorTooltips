@@ -24,6 +24,7 @@
 ---@class ReagentRecipeVendorTooltipsSettings
 ---@field max number vendors (and recipes) a tooltip lists with Shift held, 1 to 20 (/rrvt max)
 ---@field recipeItems boolean a recipe item's own tooltip lists its vendors too (/rrvt recipes)
+---@field travelKnown boolean travel time on recipes this character knows too (/rrvt knowntime)
 ---@field knownSelf ReagentRecipeVendorTooltipsVisibility recipes this character knows (/rrvt known)
 ---@field knownAlt ReagentRecipeVendorTooltipsVisibility recipes only another character knows (/rrvt altknown)
 ---@field knownBy ReagentRecipeVendorTooltipsVisibility the "Known by" line (/rrvt knownby)

@@ -43,7 +43,9 @@ you hovered:
 - With [Move Fast](https://www.curseforge.com/wow/addons/move-fast) installed,
   it plans a route to whichever vendor you reach fastest, by flight paths,
   boats, hearth and teleports you have, and Move Fast guides you there. The
-  tooltip then also shows that travel time on the recipe line: "~4 min".
+  tooltip then also shows that travel time on the recipe line: "~4 min";
+  for recipes you already know only when you ask for it (**Travel time on
+  recipes you know**, `/rrvt knowntime on`).
 - Without it, your chat gets a **[Map Pin Location]** link for the nearest
   three vendors of each recipe, under a link to the recipe itself (hover over
   it, or Shift-click it into chat). Click one to set the game's waypoint; with
@@ -72,6 +74,7 @@ the tooltip, choose **Always**, **With Shift** or **Never**.
 Each command takes `always`, `shift` or `off`. Besides those:
 
 - **Vendors on recipe tooltips** (`/rrvt recipes on|off`, default on).
+- **Travel time on recipes you know** (`/rrvt knowntime on|off`, default off).
 - **With Shift: up to N vendors per recipe** (`/rrvt max <1-20>`, default 10).
   Also caps how many recipes Shift lists.
 - `/rrvt chars` lists the characters the addon remembers, with their

@@ -38,7 +38,8 @@ ns.Locales.frFR = {
         ROW_ALT_FACTION = "Vendeurs de la faction de vos autres personnages",
         ROW_OTHER_FACTION = "Vendeurs de toute autre faction",
 
-        STATUS = "Avec Maj jusqu'à %d vendeurs par recette ; sur les recettes %s.",
+        STATUS = "Avec Maj jusqu'à %d vendeurs par recette ; sur les recettes %s ; "
+            .. "temps de trajet sur les recettes connues %s.",
         COMMANDS = "Commandes :",
         STATUS_ON = "activé",
         STATUS_OFF = "désactivé",
@@ -46,6 +47,8 @@ ns.Locales.frFR = {
         MAX_SET = "Avec Maj : jusqu'à %d vendeurs par recette.",
         RECIPES_ON = "L'infobulle d'une recette affiche aussi ses vendeurs.",
         RECIPES_OFF = "Seuls les composants affichent les vendeurs de recettes.",
+        TRAVEL_KNOWN_ON = "Les recettes que vous connaissez déjà affichent aussi leur temps de trajet.",
+        TRAVEL_KNOWN_OFF = "Seules les recettes que vous ne connaissez pas encore affichent un temps de trajet.",
         CHARACTER_LINE = "%s : %s ; %d recettes connues.",
         FORGET_UNKNOWN = "Aucun personnage nommé %s.",
         FORGET_SELF = "C'est le personnage que vous jouez ; il serait aussitôt enregistré de nouveau.",
@@ -65,6 +68,9 @@ ns.Locales.frFR = {
         OPTION_RECIPES = "Vendeurs sur les recettes",
         OPTION_RECIPES_NOTE = "L'infobulle d'une recette indique aussi où elle est vendue. "
             .. "Comme /rrvt recipes on et off.",
+        OPTION_TRAVEL_KNOWN = "Temps de trajet sur les recettes connues",
+        OPTION_TRAVEL_KNOWN_NOTE = "Le temps de trajet de MoveFast aussi sur les recettes que ce personnage "
+            .. "connaît déjà. Comme /rrvt knowntime on et off.",
         OPTION_MATRIX = "Afficher dans l'infobulle",
         OPTION_MAX = "Avec Maj : jusqu'à %d vendeurs par recette",
     },

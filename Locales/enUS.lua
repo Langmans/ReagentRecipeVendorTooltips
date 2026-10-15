@@ -57,9 +57,11 @@ ns.Locales.enUS = {
         ROW_ALT_FACTION = "Vendors of your other characters' faction",
         ROW_OTHER_FACTION = "Vendors of any other faction",
 
-        -- /rrvt. STATUS: vendors per recipe with Shift, recipe item tooltips on/off; the matrix rows
-        -- follow on lines of their own, then COMMANDS and the commands.
-        STATUS = "With Shift up to %d vendors per recipe; on recipe tooltips %s.",
+        -- /rrvt. STATUS: vendors per recipe with Shift, recipe item tooltips on/off, travel time on
+        -- known recipes on/off; the matrix rows follow on lines of their own, then COMMANDS and the
+        -- commands.
+        STATUS = "With Shift up to %d vendors per recipe; on recipe tooltips %s; "
+            .. "travel time on known recipes %s.",
         COMMANDS = "Commands:",
         STATUS_ON = "on",
         STATUS_OFF = "off",
@@ -68,6 +70,8 @@ ns.Locales.enUS = {
         MAX_SET = "With Shift: up to %d vendors per recipe.",
         RECIPES_ON = "A recipe's own tooltip lists its vendors too.",
         RECIPES_OFF = "Only reagents list recipe vendors.",
+        TRAVEL_KNOWN_ON = "Recipes you already know show their travel time too.",
+        TRAVEL_KNOWN_OFF = "Only recipes you do not know yet show a travel time.",
         -- /rrvt chars: the character's key, its professions with their skill, how many recipes
         -- it knows.
         CHARACTER_LINE = "%s: %s; %d recipes known.",
@@ -91,6 +95,9 @@ ns.Locales.enUS = {
         OPTION_SETTINGS = "Settings",
         OPTION_RECIPES = "Vendors on recipe tooltips",
         OPTION_RECIPES_NOTE = "A recipe item's tooltip lists where it is sold too. Same as /rrvt recipes on and off.",
+        OPTION_TRAVEL_KNOWN = "Travel time on recipes you know",
+        OPTION_TRAVEL_KNOWN_NOTE = "MoveFast's travel time on recipes this character already knows too. "
+            .. "Same as /rrvt knowntime on and off.",
         OPTION_MATRIX = "Show in the tooltip",
         -- Slider title: a whole number.
         OPTION_MAX = "With Shift: up to %d vendors per recipe",

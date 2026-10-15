@@ -3,7 +3,7 @@ local ADDON_NAME, ns = ...
 -- The panel in the game's settings (Esc > Options > AddOns, or /rrvt config). From top to bottom:
 --   - the version, author and license from the .toc, and the website in a box to copy it from (a
 --     link in the game cannot open a browser) when the .toc names one, and what the addon does;
---   - the settings: a checkbox for /rrvt recipes; a matrix with a row per visibility setting
+--   - the settings: checkboxes for /rrvt recipes and /rrvt knowntime; a matrix with a row per visibility setting
 --     (/rrvt known, altknown, knownby, canlearn, time, altfaction, faction) and a column per
 --     visibility (always, with Shift, never); a slider for /rrvt max.
 -- Everything is filled from ns.db every time the panel is shown, so a change made with /rrvt in
@@ -122,7 +122,7 @@ local function LabelOf(button)
 end
 
 ---A checkbox for one boolean setting, with a line of explanation under it.
----@param key "recipeItems"
+---@param key "recipeItems"|"travelKnown"
 ---@param label string
 ---@param note string
 ---@return CheckButton
@@ -151,6 +151,8 @@ end
 
 ---@type CheckButton
 ns.RecipesBox = AddCheckbox("recipeItems", L.OPTION_RECIPES, L.OPTION_RECIPES_NOTE)
+---@type CheckButton
+ns.TravelKnownBox = AddCheckbox("travelKnown", L.OPTION_TRAVEL_KNOWN, L.OPTION_TRAVEL_KNOWN_NOTE)
 
 -- The matrix: one row per visibility setting, one column per visibility, a radio button in each
 -- cell. The labels sit in a fixed-width column so the buttons line up.

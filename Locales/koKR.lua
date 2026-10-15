@@ -38,7 +38,7 @@ ns.Locales.koKR = {
         ROW_ALT_FACTION = "다른 캐릭터 진영의 상인",
         ROW_OTHER_FACTION = "다른 모든 진영의 상인",
 
-        STATUS = "Shift로 제조법마다 상인 최대 %d명; 제조법 툴팁 %s.",
+        STATUS = "Shift로 제조법마다 상인 최대 %d명; 제조법 툴팁 %s; 배운 제조법의 이동 시간 %s.",
         COMMANDS = "명령어:",
         STATUS_ON = "켜짐",
         STATUS_OFF = "꺼짐",
@@ -46,6 +46,8 @@ ns.Locales.koKR = {
         MAX_SET = "Shift: 제조법마다 상인 최대 %d명.",
         RECIPES_ON = "제조법 아이템의 툴팁에도 상인을 표시합니다.",
         RECIPES_OFF = "재료에만 제조법 상인을 표시합니다.",
+        TRAVEL_KNOWN_ON = "이미 배운 제조법에도 이동 시간을 표시합니다.",
+        TRAVEL_KNOWN_OFF = "아직 배우지 않은 제조법에만 이동 시간을 표시합니다.",
         CHARACTER_LINE = "%s: %s; 배운 제조법 %d개.",
         FORGET_UNKNOWN = "%s(이)라는 캐릭터가 없습니다.",
         FORGET_SELF = "지금 접속한 캐릭터입니다. 바로 다시 저장됩니다.",
@@ -64,6 +66,9 @@ ns.Locales.koKR = {
         OPTION_SETTINGS = "설정",
         OPTION_RECIPES = "제조법 툴팁에 상인 표시",
         OPTION_RECIPES_NOTE = "제조법 아이템의 툴팁에도 판매처를 표시합니다. /rrvt recipes on, off 와 같습니다.",
+        OPTION_TRAVEL_KNOWN = "배운 제조법의 이동 시간",
+        OPTION_TRAVEL_KNOWN_NOTE = "이 캐릭터가 이미 배운 제조법에도 MoveFast의 이동 시간을 표시합니다. "
+            .. "/rrvt knowntime on, off 와 같습니다.",
         OPTION_MATRIX = "툴팁에 표시",
         OPTION_MAX = "Shift: 제조법마다 상인 최대 %d명",
     },

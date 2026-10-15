@@ -38,7 +38,8 @@ ns.Locales.esES = {
         ROW_ALT_FACTION = "Vendedores de la facción de tus otros personajes",
         ROW_OTHER_FACTION = "Vendedores de cualquier otra facción",
 
-        STATUS = "Con Mayús hasta %d vendedores por receta; en recetas %s.",
+        STATUS = "Con Mayús hasta %d vendedores por receta; en recetas %s; "
+            .. "tiempo de viaje en recetas conocidas %s.",
         COMMANDS = "Comandos:",
         STATUS_ON = "activado",
         STATUS_OFF = "desactivado",
@@ -46,6 +47,8 @@ ns.Locales.esES = {
         MAX_SET = "Con Mayús: hasta %d vendedores por receta.",
         RECIPES_ON = "La descripción de una receta también muestra sus vendedores.",
         RECIPES_OFF = "Solo los componentes muestran vendedores de recetas.",
+        TRAVEL_KNOWN_ON = "Las recetas que ya conoces también muestran su tiempo de viaje.",
+        TRAVEL_KNOWN_OFF = "Solo las recetas que aún no conoces muestran un tiempo de viaje.",
         CHARACTER_LINE = "%s: %s; %d recetas conocidas.",
         FORGET_UNKNOWN = "Ningún personaje llamado %s.",
         FORGET_SELF = "Es el personaje con el que juegas; se guardaría de nuevo enseguida.",
@@ -65,6 +68,9 @@ ns.Locales.esES = {
         OPTION_RECIPES = "Vendedores en las recetas",
         OPTION_RECIPES_NOTE = "La descripción de una receta también muestra dónde se vende. "
             .. "Igual que /rrvt recipes on y off.",
+        OPTION_TRAVEL_KNOWN = "Tiempo de viaje en recetas conocidas",
+        OPTION_TRAVEL_KNOWN_NOTE = "El tiempo de viaje de MoveFast también en recetas que este personaje ya "
+            .. "conoce. Igual que /rrvt knowntime on y off.",
         OPTION_MATRIX = "Mostrar en la descripción",
         OPTION_MAX = "Con Mayús: hasta %d vendedores por receta",
     },

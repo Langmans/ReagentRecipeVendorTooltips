@@ -6,7 +6,8 @@ test("/rrvt alone, or anything it does not know, shows the settings and the comm
     local lines = client.printed
     eq(
         lines[1],
-        "|cffffd200Reagent Recipe Vendor Tooltips:|r With Shift up to 10 vendors per recipe; on recipe tooltips on."
+        "|cffffd200Reagent Recipe Vendor Tooltips:|r With Shift up to 10 vendors per recipe; on recipe tooltips on; "
+            .. "travel time on known recipes off."
     )
     eq(lines[2], "  Recipes this character knows: With Shift")
     eq(lines[3], "  Recipes only another character knows: Always")
@@ -52,6 +53,16 @@ test("/rrvt recipes on|off", function()
     ok(client:printedContains("A recipe's own tooltip lists its vendors too."))
     client:slash("recipes maybe")
     eq(client.ns.db.recipeItems, true)
+end)
+
+test("/rrvt knowntime on|off", function()
+    local client = NewClient():login()
+    client:slash("knowntime on")
+    eq(client.ns.db.travelKnown, true)
+    ok(client:printedContains("Recipes you already know show their travel time too."))
+    client:slash("knowntime off")
+    eq(client.ns.db.travelKnown, false)
+    ok(client:printedContains("Only recipes you do not know yet show a travel time."))
 end)
 
 test("/rrvt max takes a whole number in range", function()

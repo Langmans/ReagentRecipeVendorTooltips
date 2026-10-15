@@ -37,6 +37,7 @@ ns.VISIBILITY_SETTINGS = {
 ns.DEFAULTS = {
     max = 10, -- /rrvt max <1-20>
     recipeItems = true, -- /rrvt recipes on|off
+    travelKnown = false, -- travel time on recipes this character knows too: /rrvt knowntime on|off
     knownSelf = "shift", -- recipes this character knows: /rrvt known always|shift|off
     knownAlt = "always", -- recipes only another of your characters knows: /rrvt altknown ...
     knownBy = "shift", -- the line naming your characters who know it: /rrvt knownby ...

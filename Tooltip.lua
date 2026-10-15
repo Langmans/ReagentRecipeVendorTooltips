@@ -129,13 +129,17 @@ function ns.VisibleRecipes(itemID, expanded)
 end
 
 ---"~4 min": MoveFast's travel time to a recipe's fastest vendor, when it shows and MoveFast has
----one. Also whether Shift would show it while it does not show now.
+---one. Also whether Shift would show it while it does not show now. A recipe this character knows
+---gets none unless the travelKnown setting says so: there is nothing to go to its vendor for (and
+---/rrvt route leaves it out too).
 ---@param recipeID number
 ---@param expanded boolean
+---@param known boolean whether this character knows the recipe
 ---@return string?
 ---@return boolean more
-local function TravelText(recipeID, expanded)
+local function TravelText(recipeID, expanded, known)
     local visibility = ns.db.travelTime
+    if known and not ns.db.travelKnown then return nil, false end
     if not ns.Visible(visibility, true) or not ns.MoveFast() then return nil, false end
     if not ns.Visible(visibility, expanded) then return nil, true end
     local seconds = ns.TravelTime(recipeID)
@@ -173,7 +177,7 @@ function ns.AddVendorLines(tooltip, itemID)
         local known = ns.KnowsSelf(recipeID)
         local color = known and KNOWN_COLOR or RECIPE_COLOR
         local recipeText = ns.Format(known and "RECIPE_KNOWN" or "RECIPE", name, recipe.learnedAt)
-        local travel, travelMore = TravelText(recipeID, expanded)
+        local travel, travelMore = TravelText(recipeID, expanded, known)
         if travelMore then more = true end
         if travel then
             tooltip:AddDoubleLine(

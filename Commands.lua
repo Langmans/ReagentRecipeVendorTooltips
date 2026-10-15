@@ -19,6 +19,7 @@ local COMMAND_LIST = {
     "/rrvt known||altknown||knownby||canlearn||time||altfaction||faction always||shift||off",
     "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
     "/rrvt recipes on||off",
+    "/rrvt knowntime on||off",
     "/rrvt chars",
     "/rrvt forget <name>",
     "/rrvt config",
@@ -52,7 +53,14 @@ local SETTING_NAMES = {
 ---per visibility setting and per command, indented and plain.
 local function status()
     local db = ns.db
-    Print(ns.Format("STATUS", db.max, db.recipeItems and L.STATUS_ON or L.STATUS_OFF))
+    Print(
+        ns.Format(
+            "STATUS",
+            db.max,
+            db.recipeItems and L.STATUS_ON or L.STATUS_OFF,
+            db.travelKnown and L.STATUS_ON or L.STATUS_OFF
+        )
+    )
     for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
         local key = setting.key
         print("  " .. SETTING_NAMES[key] .. ": " .. VISIBILITY_NAMES[db[key]])
@@ -86,14 +94,28 @@ for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
     Commands[setting.command] = VisibilityCommand(setting.key)
 end
 
----/rrvt recipes on|off: list vendors on a recipe item's own tooltip as well.
-function Commands.recipes(rest)
-    local word = firstWord(rest)
-    if word ~= "on" and word ~= "off" then return status() end
-    local db = ns.db
-    db.recipeItems = word == "on"
-    Print(db.recipeItems and L.RECIPES_ON or L.RECIPES_OFF)
+---The command for an on/off setting: set from "on" or "off", answered with one of two locale
+---entries; any other word shows the status.
+---@param key "recipeItems"|"travelKnown" the setting
+---@param onKey string the locale entry answering "on"
+---@param offKey string the locale entry answering "off"
+---@return fun(rest: string)
+local function SwitchCommand(key, onKey, offKey)
+    ---@param rest string
+    local function command(rest)
+        local word = firstWord(rest)
+        if word ~= "on" and word ~= "off" then return status() end
+        local db = ns.db
+        db[key] = word == "on"
+        Print(L[db[key] and onKey or offKey])
+    end
+    return command
 end
+
+-- /rrvt recipes on|off: list vendors on a recipe item's own tooltip as well.
+Commands.recipes = SwitchCommand("recipeItems", "RECIPES_ON", "RECIPES_OFF")
+-- /rrvt knowntime on|off: MoveFast's travel time on recipes this character knows as well.
+Commands.knowntime = SwitchCommand("travelKnown", "TRAVEL_KNOWN_ON", "TRAVEL_KNOWN_OFF")
 
 ---/rrvt max <1-20>: how many vendors (and recipes) a tooltip lists with Shift held.
 function Commands.max(rest)

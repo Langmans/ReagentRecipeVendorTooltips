@@ -18,6 +18,17 @@ test("with MoveFast the recipe line ends in the time to the fastest vendor", fun
     eq(client.mfStarted[1], nil, "a tooltip plans, it does not start a route")
 end)
 
+test("a recipe this character knows gets no travel time, and MoveFast is not asked", function()
+    local client = NewClient({ moveFast = true })
+    client.spellbook[100] = true
+    client:login()
+    client:slash("known always")
+    eq(client:hover(501)[3], "Fish Stew (50), known")
+    eq(client.mfPlans, 0)
+    client:slash("knowntime on")
+    eq(client:hover(501)[3], "Fish Stew (50), known | ~1 min", "unless the checkbox asks for it")
+end)
+
 test("a recipe without a vendor MoveFast can reach shows no time", function()
     local client = NewClient({ moveFast = true }):login()
     eq(client.ns.TravelTime(102), nil, "its only vendor is Horde")
