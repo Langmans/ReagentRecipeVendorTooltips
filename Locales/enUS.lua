@@ -31,7 +31,7 @@ ns.Locales.enUS = {
         NO_VENDOR = "no vendor of your faction",
         SHIFT_HINT = "Hold Shift for more",
         MORE_RECIPES = "%d more recipes",
-        -- MoveFast's travel time to the fastest vendor, in whole minutes.
+        -- The travel time to the fastest vendor (Shortest Path Forever or MoveFast), in whole minutes.
         TRAVEL_TIME = "~%d min",
 
         -- Getting there (Route.lua). PIN_LINE: a vendor, its map pin link, its place.
@@ -40,8 +40,6 @@ ns.Locales.enUS = {
         ROUTE_NO_ITEM = "Hover over a reagent first; its recipe vendors are where this goes.",
         ROUTE_NO_RECIPE = "That item has no recipe vendor to go to.",
         ROUTE_ALL_KNOWN = "This character already knows every recipe of that item that vendors sell.",
-        -- MoveFast's own reason, in English.
-        ROUTE_FAILED = "MoveFast found no route (%s); here are the map pins instead.",
         BINDING_ROUTE = "Route to a recipe vendor of the reagent under the mouse",
 
         -- The visibilities, as matrix columns and in chat.
@@ -53,7 +51,8 @@ ns.Locales.enUS = {
         ROW_KNOWN_ALT = "Recipes only another character knows",
         ROW_KNOWN_BY = "Who knows it",
         ROW_CAN_LEARN = "Who could learn it",
-        ROW_TRAVEL_TIME = "Travel time (MoveFast)",
+        -- SPF: Shortest Path Forever; both are addon names and stay as they are.
+        ROW_TRAVEL_TIME = "Travel time (SPF/MoveFast)",
         ROW_ALT_FACTION = "Vendors of your other characters' faction",
         ROW_OTHER_FACTION = "Vendors of any other faction",
 
@@ -89,14 +88,14 @@ ns.Locales.enUS = {
             .. "selling each recipe, with the distance as the crow flies. Hold Shift for more.\n\n"
             .. "Which of your characters know a recipe is remembered across your account; open a "
             .. "profession window once on each character to fill it in.\n\n"
-            .. "/rrvt route (or its key binding) goes to a vendor: with MoveFast, a route to the fastest one "
-            .. "and its travel time in the tooltip; without it, map pin links in chat, which AzerothGPS turns "
-            .. "into a route stop. Type /rrvt for the commands.",
+            .. "/rrvt route (or its key binding) goes to a vendor: with SPF/MoveFast, a route to the fastest one "
+            .. "and its travel time in the tooltip (TomTom: an arrow); without them, map pin links in chat, which "
+            .. "AzerothGPS turns into a route stop. Type /rrvt for the commands.",
         OPTION_SETTINGS = "Settings",
         OPTION_RECIPES = "Vendors on recipe tooltips",
         OPTION_RECIPES_NOTE = "A recipe item's tooltip lists where it is sold too. Same as /rrvt recipes on and off.",
         OPTION_TRAVEL_KNOWN = "Travel time on recipes you know",
-        OPTION_TRAVEL_KNOWN_NOTE = "MoveFast's travel time on recipes this character already knows too. "
+        OPTION_TRAVEL_KNOWN_NOTE = "The SPF/MoveFast travel time on recipes this character already knows too. "
             .. "Same as /rrvt knowntime on and off.",
         OPTION_MATRIX = "Show in the tooltip",
         -- Slider title: a whole number.

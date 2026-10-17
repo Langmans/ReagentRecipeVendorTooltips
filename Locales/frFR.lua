@@ -24,7 +24,6 @@ ns.Locales.frFR = {
         ROUTE_NO_ITEM = "Survolez d'abord un composant ; on ira vers ses vendeurs de recettes.",
         ROUTE_NO_RECIPE = "Cet objet n'a aucun vendeur de recettes où aller.",
         ROUTE_ALL_KNOWN = "Ce personnage connaît déjà toutes les recettes de cet objet vendues par des marchands.",
-        ROUTE_FAILED = "MoveFast n'a trouvé aucun itinéraire (%s) ; voici les repères de carte à la place.",
         BINDING_ROUTE = "Itinéraire vers un vendeur de recettes du composant sous la souris",
 
         VISIBILITY_ALWAYS = "Toujours",
@@ -34,7 +33,7 @@ ns.Locales.frFR = {
         ROW_KNOWN_ALT = "Recettes connues seulement d'un autre personnage",
         ROW_KNOWN_BY = "Qui la connaît",
         ROW_CAN_LEARN = "Qui pourrait l'apprendre",
-        ROW_TRAVEL_TIME = "Temps de trajet (MoveFast)",
+        ROW_TRAVEL_TIME = "Temps de trajet (SPF/MoveFast)",
         ROW_ALT_FACTION = "Vendeurs de la faction de vos autres personnages",
         ROW_OTHER_FACTION = "Vendeurs de toute autre faction",
 
@@ -61,15 +60,15 @@ ns.Locales.frFR = {
             .. "vendeur le plus proche de chaque recette, avec la distance à vol d'oiseau. Maintenez Maj "
             .. "pour en voir plus.\n\nLes recettes connues de vos personnages sont retenues pour tout le "
             .. "compte ; ouvrez une fois la fenêtre de métier sur chaque personnage pour les remplir.\n\n"
-            .. "/rrvt route (ou son raccourci) mène à un vendeur : avec MoveFast, un itinéraire vers le plus "
-            .. "rapide et son temps de trajet dans l'infobulle ; sans lui, des repères de carte dans le chat, "
+            .. "/rrvt route (ou son raccourci) mène à un vendeur : avec SPF/MoveFast, un itinéraire vers le plus "
+            .. "rapide et son temps de trajet dans l'infobulle ; sans eux, des repères de carte dans le chat, "
             .. "dont AzerothGPS fait une étape. Tapez /rrvt pour les commandes.",
         OPTION_SETTINGS = "Paramètres",
         OPTION_RECIPES = "Vendeurs sur les recettes",
         OPTION_RECIPES_NOTE = "L'infobulle d'une recette indique aussi où elle est vendue. "
             .. "Comme /rrvt recipes on et off.",
         OPTION_TRAVEL_KNOWN = "Temps de trajet sur les recettes connues",
-        OPTION_TRAVEL_KNOWN_NOTE = "Le temps de trajet de MoveFast aussi sur les recettes que ce personnage "
+        OPTION_TRAVEL_KNOWN_NOTE = "Le temps de trajet de SPF/MoveFast aussi sur les recettes que ce personnage "
             .. "connaît déjà. Comme /rrvt knowntime on et off.",
         OPTION_MATRIX = "Afficher dans l'infobulle",
         OPTION_MAX = "Avec Maj : jusqu'à %d vendeurs par recette",

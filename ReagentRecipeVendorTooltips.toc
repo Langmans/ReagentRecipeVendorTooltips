@@ -5,9 +5,12 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: ReagentRecipeVendorTooltipsDB
-## OptionalDeps: MoveFast
+## OptionalDeps: ShortestPathForever, MoveFast, TomTom
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
+
+Libs\LibStub\LibStub.lua
+Libs\LibGoThere-1.0\lib.xml
 
 Locales\enUS.lua
 Locales\deDE.lua

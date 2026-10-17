@@ -103,6 +103,18 @@ function NewClient(opts)
     function print(text)
         client.printed[#client.printed + 1] = text
     end
+    DEFAULT_CHAT_FRAME = {
+        AddMessage = function(_, text)
+            client.printed[#client.printed + 1] = text
+        end,
+    }
+    -- Errors a library catches and hands on (LibGoThere calls its providers in pcall).
+    client.errors = {}
+    function geterrorhandler()
+        return function(err)
+            client.errors[#client.errors + 1] = tostring(err)
+        end
+    end
     -- client.surname: Forever's second name, returned by UnitName as its second value; nil on
     -- a character without one. opts.separatorConst puts the client's separator constant in
     -- place, which the addon then uses instead of a plain space.
@@ -403,10 +415,15 @@ function NewClient(opts)
         if opts.metadata and opts.metadata[key] ~= nil then return opts.metadata[key] or nil end
         return TOC_METADATA[key]
     end
+    -- Which addons are there and loaded: MoveFast with opts.moveFast.
+    local function present(name)
+        return name == "MoveFast" and opts.moveFast == true
+    end
     if opts.noAddOnsAPI then
         C_AddOns, GetAddOnMetadata = nil, getMetadata
     else
-        C_AddOns, GetAddOnMetadata = { GetAddOnMetadata = getMetadata }, nil
+        C_AddOns, GetAddOnMetadata =
+            { GetAddOnMetadata = getMetadata, DoesAddOnExist = present, IsAddOnLoaded = present }, nil
     end
 
     function InCombatLockdown()

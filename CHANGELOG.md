@@ -13,9 +13,10 @@
   always if you like; your own faction's come first.
 - A matrix in the options panel: each part of the tooltip always, with Shift,
   or never.
-- Getting there: a key binding and `/rrvt route` start a Move Fast route to
-  the fastest vendor, and the tooltip shows Move Fast's travel time. Without
-  Move Fast, `[Map Pin Location]` links in chat set the game's waypoint or an
-  AzerothGPS stop (`/rrvt pins`).
+- Getting there: a key binding and `/rrvt route` start a route to the
+  fastest vendor with Shortest Path Forever or Move Fast (an arrow with
+  TomTom), and the tooltip shows the travel time; through LibGoThere-1.0.
+  Without them, `[Map Pin Location]` links in chat set the game's waypoint or
+  an AzerothGPS stop (`/rrvt pins`).
 - Cooking: 72 recipes from 93 vendors, from Wowhead's Forever database.
 - English, German, French, Spanish, Korean and Russian.

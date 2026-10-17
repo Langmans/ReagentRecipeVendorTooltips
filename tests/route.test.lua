@@ -1,10 +1,11 @@
--- Getting to a vendor: MoveFast's travel time and routes, and the map pin links.
--- The fake MoveFast in tests/wow.lua: 7 yards a second plus 30 seconds. Near Vendor is 100 yards
--- away (44 s, "~1 min"), Far Vendor 2729 (420 s, "~7 min").
+-- Getting to a vendor, through LibGoThere-1.0 (Libs\): the travel time and routes from the route
+-- addon the player has (MoveFast here), and the map pin links. The fake MoveFast in tests/wow.lua:
+-- 7 yards a second plus 30 seconds. Near Vendor is 100 yards away (44 s, "~1 min"), Far Vendor
+-- 2729 (420 s, "~7 min").
 
-test("without MoveFast the recipe line has no travel time", function()
+test("without a route addon the recipe line has no travel time", function()
     local client = NewClient():login()
-    eq(client.ns.MoveFast(), nil)
+    eq(client.ns.HasTravelTimes(), false)
     eq(client:hover(501)[3], "Fish Stew (50)")
     eq(client.ns.TravelTime(100), nil)
 end)
@@ -38,6 +39,11 @@ test("a recipe without a vendor MoveFast can reach shows no time", function()
     client.mfFail = true
     client.ns.ClearTravelCache()
     eq(client.ns.TravelTime(100), nil, "MoveFast erroring")
+    ok(client.errors[1]:find("MoveFast broke", 1, true), "the error goes to the error handler")
+    client.mfFail = false
+    client.pos = nil
+    client.ns.ClearTravelCache()
+    eq(client.ns.TravelTime(100), nil, "no position: no time")
 end)
 
 test("travel times are kept per recipe for a minute in the same zone", function()
@@ -75,29 +81,12 @@ test("the travel time follows its matrix row", function()
     eq(client:hover(501)[3], "Fish Stew (50)")
 end)
 
-test("MoveFast is only used when every part this addon calls is there", function()
+test("travel times need a route addon ready to plan", function()
     local client = NewClient({ moveFast = true }):login()
-    local ns = client.ns
-    ok(ns.MoveFast())
+    eq(client.ns.HasTravelTimes(), true)
     MoveFast.Router.nodes = nil
-    eq(ns.MoveFast(), nil, "not initialised yet")
-    MoveFast.Router.nodes = {}
-    MoveFast.Tracker.Start = nil
-    eq(ns.MoveFast(), nil, "no Tracker:Start")
-    MoveFast.Tracker = nil
-    eq(ns.MoveFast(), nil, "no Tracker")
-    MoveFast.Tracker = { Start = function() end }
-    MoveFast.Map = { Point = 5 }
-    eq(ns.MoveFast(), nil, "no Map:Point")
-    MoveFast.Map = nil
-    eq(ns.MoveFast(), nil, "no Map")
-    MoveFast.Map = { Point = function() end }
-    MoveFast.Router = { nodes = {} }
-    eq(ns.MoveFast(), nil, "no Router:Route")
-    MoveFast.Router = nil
-    eq(ns.MoveFast(), nil, "no Router")
-    MoveFast = "MoveFast"
-    eq(ns.MoveFast(), nil, "not a table")
+    eq(client.ns.HasTravelTimes(), false, "MoveFast not initialised yet")
+    eq(client:hover(501)[3], "Fish Stew (50)")
 end)
 
 test("/rrvt route starts a MoveFast route to the fastest vendor of the last reagent hovered", function()
@@ -151,18 +140,20 @@ test("map pins leave out known recipes, and only the recipe line carries the add
     end
 end)
 
-test("when MoveFast has no route, or fails to start one, the map pins come instead", function()
+test("when MoveFast has no route, or fails to start one, LibGoThere's next way takes over", function()
     local client = NewClient({ moveFast = true }):login()
     client:hover(501)
     client.pos = nil
     client:slash("route")
-    ok(client:printedContains("MoveFast found no route (Can't read your position here.)"))
-    ok(client:printedContains("[Map Pin Location]"))
+    eq(#client.mfStarted, 0)
+    -- No TomTom and no waypoint API in the simulated client: a map pin link in chat.
+    ok(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor |cffffff00|Hworldmap:1429:"))
     client.pos = { 0.5, 0.4 }
     client.mfStartFails = true
     client.printed = {}
     client:slash("route")
-    ok(client:printedContains("MoveFast found no route (?)"))
+    ok(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor"), "MoveFast erroring")
+    ok(client.errors[1]:find("tracker broke", 1, true))
 end)
 
 test("/rrvt pins (and /rrvt route without MoveFast) prints the nearest vendors as map pin links", function()

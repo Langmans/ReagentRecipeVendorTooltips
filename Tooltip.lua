@@ -128,8 +128,8 @@ function ns.VisibleRecipes(itemID, expanded)
     return shown, more
 end
 
----"~4 min": MoveFast's travel time to a recipe's fastest vendor, when it shows and MoveFast has
----one. Also whether Shift would show it while it does not show now. A recipe this character knows
+---"~4 min": the travel time to a recipe's fastest vendor, when it shows and a route addon has one
+---(LibGoThere: Shortest Path Forever, MoveFast). Also whether Shift would show it while it does not show now. A recipe this character knows
 ---gets none unless the travelKnown setting says so: there is nothing to go to its vendor for (and
 ---/rrvt route leaves it out too).
 ---@param recipeID number
@@ -140,7 +140,7 @@ end
 local function TravelText(recipeID, expanded, known)
     local visibility = ns.db.travelTime
     if known and not ns.db.travelKnown then return nil, false end
-    if not ns.Visible(visibility, true) or not ns.MoveFast() then return nil, false end
+    if not ns.Visible(visibility, true) or not ns.HasTravelTimes() then return nil, false end
     if not ns.Visible(visibility, expanded) then return nil, true end
     local seconds = ns.TravelTime(recipeID)
     if not seconds then return nil, false end

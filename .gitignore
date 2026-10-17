@@ -7,3 +7,8 @@ TODO.md
 # Test tooling: installed packages and the generated coverage report.
 node_modules/
 coverage/
+
+# The libraries, fetched from the .pkgmeta externals by tests/libs.mjs (into .cache/ first) and
+# by the packager.
+Libs/
+.cache/

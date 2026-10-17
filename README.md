@@ -40,17 +40,19 @@ Bind **Route to a recipe vendor of the reagent under the mouse** (Esc >
 Options > Keybindings > AddOns), or type `/rrvt route` for the last reagent
 you hovered:
 
-- With [Move Fast](https://www.curseforge.com/wow/addons/move-fast) installed,
-  it plans a route to whichever vendor you reach fastest, by flight paths,
-  boats, hearth and teleports you have, and Move Fast guides you there. The
+- With **Shortest Path Forever** or
+  [Move Fast](https://www.curseforge.com/wow/addons/move-fast) installed, it
+  plans a route to whichever vendor you reach fastest, by flight paths,
+  boats, hearth and teleports you have, and that addon guides you there. The
   tooltip then also shows that travel time on the recipe line: "~4 min";
   for recipes you already know only when you ask for it (**Travel time on
-  recipes you know**, `/rrvt knowntime on`).
-- Without it, your chat gets a **[Map Pin Location]** link for the nearest
+  recipes you know**, `/rrvt knowntime on`). With **TomTom** instead, an arrow
+  to the nearest vendor.
+- Without them, your chat gets a **[Map Pin Location]** link for the nearest
   three vendors of each recipe, under a link to the recipe itself (hover over
   it, or Shift-click it into chat). Click one to set the game's waypoint; with
   AzerothGPS it becomes a stop on your route. `/rrvt pins` gives these links
-  with Move Fast too.
+  with a route addon too.
 
 Made for WoW: Forever (1.60). For now it knows the Cooking recipes that
 vendors sell: 72 recipes from 93 vendors.
@@ -67,7 +69,7 @@ the tooltip, choose **Always**, **With Shift** or **Never**.
 | Recipes only another character knows | Always | `/rrvt altknown` |
 | Who knows it | With Shift | `/rrvt knownby` |
 | Who could learn it | Always | `/rrvt canlearn` |
-| Travel time (MoveFast) | Always | `/rrvt time` |
+| Travel time (SPF/MoveFast) | Always | `/rrvt time` |
 | Vendors of your other characters' faction | With Shift | `/rrvt altfaction` |
 | Vendors of any other faction | Never | `/rrvt faction` |
 
@@ -126,9 +128,12 @@ In `.toc` order; all share the addon namespace `ns`.
 - `Tooltip.lua` — the tooltip block (`ns.AddVendorLines`, `ns.VisibleRecipes`,
   `ns.Place`), the hooks (`ns.HookTooltips`) and the event frame, one method
   per event.
-- `Route.lua` — getting there: Move Fast (`ns.MoveFast`, `ns.TravelTime`,
-  `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`), recipe item links
-  (`ns.RecipeLink`) and `ns.Route`.
+- `Route.lua` — getting there, through LibGoThere-1.0 (`ns.HasTravelTimes`,
+  `ns.TravelTime`, `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`),
+  recipe item links (`ns.RecipeLink`) and `ns.Route`.
+- `Libs\` — LibStub and LibGoThere-1.0, fetched from the `.pkgmeta` externals
+  at their pinned commits: by the packager for a release, by
+  `tests/libs.mjs` for the tests and the lint. Not committed.
 - `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
   table; anything unknown shows the status line. Also the key binding's
   function and names.
@@ -198,17 +203,18 @@ summoned one, `summonedBy` (an item ID).
   before `IsTradeSkillReady`), and `NEW_RECIPE_LEARNED`. Professions and skill
   come from `GetProfessions` and `GetProfessionInfo` at login and on
   `SKILL_LINES_CHANGED`.
-- **Move Fast** (an `## OptionalDeps`, MIT) has no documented API for other
-  addons, so `Route.lua` uses what its own code calls on the global
-  `MoveFast`: `Map:Point(uiMapID, x, y)` for each vendor spawn point (with a
-  `label`), `Router:Route(nil, dest, opts)`, which plans from the player to
-  the fastest-reached of `dest.points` and returns `total` seconds and the
-  chosen label, `Tracker:Start(route)` and `Recorder:ScanKnown()` (known
-  flight paths, before a route is started). Each is checked before use and
-  called in `pcall`; when anything is missing the addon behaves as without
-  Move Fast. A travel time is planned once per recipe and kept for 60 seconds
-  while the player stays in the same zone (`C_Map.GetBestMapForUnit`); a
-  visibility setting changed clears them all.
+- **Routes and travel times** go through
+  [LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0), which hands
+  them to the best addon the player has: Shortest Path Forever, Move Fast
+  (both with travel times), TomTom (an arrow), the game's waypoint, a map pin
+  link. `Route.lua` gives it every spawn point of the vendors the tooltip
+  lists (`{ uiMapID, x, y, name }`, 0 to 1): `TravelTimeNearest` for the
+  tooltip's time, `NavigateNearest` for `/rrvt route`, which goes there only
+  through Shortest Path Forever, Move Fast or TomTom (`Providers()` says which
+  it would use); otherwise the map pin links below, which say more than one
+  waypoint. A travel time is kept once per recipe for 60 seconds while the
+  player stays in the same zone (`C_Map.GetBestMapForUnit`); a visibility
+  setting changed clears them all, the library's too (`ForgetTravelTimes`).
 - **Map pins.** `|Hworldmap:<uiMapID>:<x>:<y>|h`, x and y in hundredths of a
   percent, the link the game's own map pins use (`LinkTypes.WorldMapWaypoint`
   in LinkUtil); the text is `MAP_PIN_HYPERLINK` where the client has it. The
@@ -230,10 +236,13 @@ summoned one, `summonedBy` (an item ID).
 
 ### Development
 
-Needs Node.js. `npm install` once, then:
+Needs Node.js and git. `npm install` once, then:
 
-- `npm test` — runs `tests/*.test.lua` against a simulated WoW client
-  (`tests/wow.lua`) in fengari and prints line coverage per file.
+- `npm test` — fetches `Libs\` from the `.pkgmeta` externals when needed
+  (`tests/libs.mjs`, which also unfolds a library's `lib.xml`), runs
+  `tests/*.test.lua` against a simulated WoW client (`tests/wow.lua`) in
+  fengari with the real libraries, and prints line coverage per file of the
+  addon's own files.
   `npm test tooltip` runs only the files whose name contains `tooltip`.
   The tests run on a small fixture (`Fixture` in `tests/wow.lua`); only
   `data.test.lua` loads the generated data.

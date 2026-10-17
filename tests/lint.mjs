@@ -9,9 +9,12 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { color } from "./coverage.mjs";
+import { fetchLibs } from "./libs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let failed = false;
+// WoW Lua LS reads the libraries' types (LibStub, LibGoThere-1.0) from Libs/.
+if (fetchLibs()) console.log("Libs/ fetched from the .pkgmeta externals");
 
 function run(label, command, args) {
     console.log(color.bold(`# ${label}`));

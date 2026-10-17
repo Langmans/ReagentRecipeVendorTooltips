@@ -1,5 +1,18 @@
 package-as: ReagentRecipeVendorTooltips
 
+# The libraries, fetched at package time and never committed, each pinned to a commit:
+# LibStub from an Ace3 release (Release-r1403), and LibGoThere-1.0, which sends the player to a
+# vendor through the route or waypoint addon they have (github.com/Langmans/LibGoThere-1.0).
+# tests/libs.mjs reads this block and fetches the same commits into Libs/ for the tests.
+externals:
+  Libs/LibStub:
+    url: https://github.com/WoWUIDev/Ace3.git
+    commit: d295b12f8b889a30e86e0e901c5494df4b149c49
+    path: LibStub
+  Libs/LibGoThere-1.0:
+    url: https://github.com/Langmans/LibGoThere-1.0.git
+    commit: 0bf12ae9da64829e016ef65f63023c5eba17b71a
+
 # Release notes come from this file instead of the commit log, so commit
 # bodies and trailers stay out of the CurseForge page.
 manual-changelog:

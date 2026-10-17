@@ -1,21 +1,16 @@
 local _, ns = ...
 
--- Getting to a recipe's vendors: MoveFast's travel time for the tooltip, and a route to the
--- fastest vendor. Without MoveFast: map pin links in chat. Clicking one sets the game's own
--- waypoint, and AzerothGPS (option "Map pin links add stops", on by default) makes it a stop on its
--- route.
---
--- MoveFast (MIT) documents no API for other addons; this file uses what its own code calls, through
--- the global MoveFast:
---   - Map:Point(uiMapID, x, y) builds a point from map coordinates in percent;
---   - Router:Route(nil, dest, opts) plans from the player to the fastest-reached of dest.points and
---     returns { total = seconds, dest = { name = the chosen point's label }, ... }, or nil and why;
---   - Tracker:Start(route) follows a route (steps, arrow, map trail);
---   - Recorder:ScanKnown() reads which flight paths the character knows, before a route is planned.
--- Each is checked before use and called in pcall, so a MoveFast that changes them only switches this
--- off, and the map pin links take over.
+-- Getting to a recipe's vendors, through LibGoThere-1.0 (Libs\, from the .pkgmeta): the travel
+-- time to the fastest vendor for the tooltip, from whichever route addon the player has that
+-- knows travel times (Shortest Path Forever, MoveFast), and /rrvt route: with a route or arrow
+-- addon (Shortest Path Forever, MoveFast, TomTom), to the vendor reached first; without one, map
+-- pin links in chat, a few vendors per recipe. Clicking a link sets the game's own waypoint, and
+-- AzerothGPS (option "Map pin links add stops", on by default) makes it a stop on its route.
 
 local L, Print = ns.L, ns.Print
+local GoThere = LibStub("LibGoThere-1.0") --[[@as LibGoThere]]
+
+local OWNER = "ReagentRecipeVendorTooltips"
 
 ---How long a travel time is kept for a recipe while the player stays in the same zone. The time
 ---changes as the player walks, but within a zone by too little to plan again on every tooltip.
@@ -24,57 +19,33 @@ local TRAVEL_CACHE_SECONDS = 60
 ---Vendors per recipe in the map pin links: the nearest ones.
 local PIN_VENDORS = 3
 
----MoveFast, when it is loaded, initialised (its router has nodes after PLAYER_LOGIN) and has every
----function this file uses.
----@return MoveFastAddon?
-function ns.MoveFast()
-    ---@type MoveFastAddon?
-    local mf = _G["MoveFast"]
-    if type(mf) ~= "table" then return nil end
-    local router, map, tracker = mf.Router, mf.Map, mf.Tracker
-    if type(router) ~= "table" or type(router.Route) ~= "function" or type(router.nodes) ~= "table" then return nil end
-    if type(map) ~= "table" or type(map.Point) ~= "function" then return nil end
-    if type(tracker) ~= "table" or type(tracker.Start) ~= "function" then return nil end
-    return mf
+-- The providers /rrvt route goes through; with another (the game's waypoint, a single link) the
+-- map pin links say more.
+---@type table<string, true>
+local ROUTERS = { spf = true, movefast = true, tomtom = true }
+
+---Whether a provider with travel times is there to ask (LibGoThere).
+---@return boolean
+function ns.HasTravelTimes()
+    return GoThere:HasTravelTimes()
 end
 
----A MoveFast destination: every spawn point of every vendor the tooltip would list for these
----recipes without Shift, each labelled with the vendor's name. MoveFast picks the one it reaches
----fastest. nil when no vendor has a point MoveFast can place.
----@param mf MoveFastAddon
+---The spots to go to for these recipes: every spawn point of every vendor the tooltip would list
+---for them without Shift, as LibGoThere takes them ({ uiMapID, x, y, label }, 0 to 1), labelled
+---with the vendor's name. Empty when no vendor has a place.
 ---@param recipeIDs number[]
----@return MoveFastDestination?
-local function Destination(mf, recipeIDs)
-    ---@type MoveFastPoint[]
+---@return LibGoTherePoint[]
+local function Points(recipeIDs)
+    ---@type LibGoTherePoint[]
     local points = {}
     for _, recipeID in ipairs(recipeIDs) do
         for _, vendor in ipairs(ns.VendorsFor(recipeID, nil, false)) do
             for _, spawn in ipairs(ns.Data.npcs[vendor.npcID].spawns) do
-                local ok, point = pcall(mf.Map.Point, mf.Map, spawn[1], spawn[2], spawn[3])
-                if ok and type(point) == "table" then
-                    point.label = vendor.name
-                    points[#points + 1] = point
-                end
+                points[#points + 1] = { spawn[1], spawn[2] / 100, spawn[3] / 100, vendor.name }
             end
         end
     end
-    if #points == 0 then return nil end
-    return { kind = "point", name = points[1].label, points = points, radius = 15 }
-end
-
----Plans a MoveFast route to these recipes' vendors. Returns the route, or nil and MoveFast's reason.
----@param mf MoveFastAddon
----@param recipeIDs number[]
----@param opts table? MoveFast's route options
----@return MoveFastRoute?
----@return string? reason
-local function PlanRoute(mf, recipeIDs, opts)
-    local dest = Destination(mf, recipeIDs)
-    if not dest then return nil, nil end
-    local ok, route, reason = pcall(mf.Router.Route, mf.Router, nil, dest, opts)
-    if not ok then return nil, nil end
-    if not route or type(route.total) ~= "number" then return nil, type(reason) == "string" and reason or nil end
-    return route, nil
+    return points
 end
 
 -- Travel times by recipe: { total = seconds or false (no route), at = GetTime() }, for the zone in
@@ -84,18 +55,20 @@ local travelCache = {}
 ---@type number?
 local cachedZone
 
----Forgets every travel time, after something that changes them (a setting, a flight path learned).
+---Forgets every travel time, here and in the route addons, after something that changes them (a
+---setting, a flight path learned).
 function ns.ClearTravelCache()
     travelCache = {}
+    GoThere:ForgetTravelTimes()
 end
 
----MoveFast's travel time to the fastest-reached vendor of a recipe, in seconds; nil without MoveFast
----or without a route. Kept for TRAVEL_CACHE_SECONDS while the player stays in the zone.
+---The travel time to the fastest-reached vendor of a recipe, in seconds; nil without a route addon
+---that has travel times, or without a route. Kept for TRAVEL_CACHE_SECONDS while the player stays
+---in the zone.
 ---@param recipeID number
 ---@return number?
 function ns.TravelTime(recipeID)
-    local mf = ns.MoveFast()
-    if not mf then return nil end
+    if not GoThere:HasTravelTimes() then return nil end
     local zone = C_Map.GetBestMapForUnit("player")
     if zone ~= cachedZone then
         ns.ClearTravelCache()
@@ -104,16 +77,17 @@ function ns.TravelTime(recipeID)
     local now = GetTime()
     local hit = travelCache[recipeID]
     if not hit or now - hit.at >= TRAVEL_CACHE_SECONDS then
-        -- noTips: no second plan for "faster without the hearthstone" and the like.
-        local route = PlanRoute(mf, { recipeID }, { noTips = true })
-        hit = { total = route and route.total or false, at = now }
+        local points = Points({ recipeID })
+        local seconds = #points > 0 and GoThere:TravelTimeNearest(points) or nil
+        hit = { total = seconds or false, at = now }
         travelCache[recipeID] = hit
     end
     return hit.total or nil
 end
 
 ---A chat link to a spot on a map, as the game's own map pins write it: "worldmap:<uiMapID>:<x>:<y>",
----x and y in hundredths of a percent.
+---x and y in hundredths of a percent. The client's own link text, else this addon's translation
+---(LibGoThere's PinLink falls back to English).
 ---@param mapID number
 ---@param x number in percent
 ---@param y number in percent
@@ -203,10 +177,19 @@ local function PrintPins(recipeIDs)
     end
 end
 
+---The provider LibGoThere would send the player through now.
+---@return string?
+local function Navigator()
+    for _, provider in ipairs(GoThere:Providers()) do
+        if provider.chosen then return provider.id end
+    end
+end
+
 ---Gets the player to a recipe vendor of an item (the last one a tooltip showed a block for, when no
----item is given): a MoveFast route to the fastest one, or with `pinsOnly`, or without MoveFast, map
----pin links in chat. Only recipes this character does not know yet count: a vendor of a known
----recipe has nothing to sell it. The visibility settings play no part; they are about the tooltip.
+---item is given): through a route or arrow addon to the one reached first, or with `pinsOnly`, or
+---without such an addon, map pin links in chat. Only recipes this character does not know yet
+---count: a vendor of a known recipe has nothing to sell it. The visibility settings play no part;
+---they are about the tooltip.
 ---@param itemID number?
 ---@param pinsOnly boolean?
 function ns.Route(itemID, pinsOnly)
@@ -225,12 +208,10 @@ function ns.Route(itemID, pinsOnly)
         Print(#all == 0 and L.ROUTE_NO_RECIPE or L.ROUTE_ALL_KNOWN)
         return
     end
-    local mf = not pinsOnly and ns.MoveFast()
-    if mf then
-        if mf.Recorder and type(mf.Recorder.ScanKnown) == "function" then pcall(mf.Recorder.ScanKnown, mf.Recorder) end
-        local route, reason = PlanRoute(mf, recipeIDs)
-        if route and pcall(mf.Tracker.Start, mf.Tracker, route) then return end
-        Print(ns.Format("ROUTE_FAILED", reason or "?"))
+    local points = Points(recipeIDs)
+    if not pinsOnly and #points > 0 and ROUTERS[Navigator() or ""] then
+        GoThere:NavigateNearest(OWNER, points)
+        return
     end
     PrintPins(recipeIDs)
 end

@@ -12,16 +12,22 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import fengari from "fengari";
 import { color, Coverage, HOOK } from "./coverage.mjs";
+import { expand, fetchLibs } from "./libs.mjs";
 
 const { lua, lauxlib, lualib, to_luastring, to_jsstring } = fengari;
 const testsDir = dirname(fileURLToPath(import.meta.url));
 const root = join(testsDir, "..").replace(/\\/g, "/");
 
+if (fetchLibs()) console.log("Libs/ fetched from the .pkgmeta externals");
+
+// The files the client loads, in order: an .xml entry (a library's) as the scripts it names.
 const tocText = readFileSync(join(root, "ReagentRecipeVendorTooltips.toc"), "utf8");
 const toc = tocText
     .split(/\r?\n/)
     .filter((line) => line.trim() && !line.startsWith("#"))
-    .map((line) => line.trim().replace(/\\/g, "/"));
+    .flatMap((line) => expand(line.trim().replace(/\\/g, "/")));
+// Coverage counts the addon's own files, not the libraries.
+const ownFiles = toc.filter((file) => !file.startsWith("Libs/"));
 // The client creates these globals from the saved files; tests seed and read them by these names.
 const savedPerCharacter = (tocText.match(/^## SavedVariablesPerCharacter:\s*(\S+)/m) || [])[1] || "";
 const savedPerAccount = (tocText.match(/^## SavedVariables:\s*(\S+)/m) || [])[1] || "";
@@ -36,7 +42,7 @@ const files = readdirSync(testsDir)
 
 let passed = 0;
 let failed = 0;
-const coverage = new Coverage(root, toc);
+const coverage = new Coverage(root, ownFiles);
 
 function collectCoverage(L) {
     lua.lua_getglobal(L, to_luastring("CoverageDump"));

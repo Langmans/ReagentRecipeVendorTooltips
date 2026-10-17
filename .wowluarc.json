@@ -1,7 +1,7 @@
 {
     "flavors": ["forever"],
-    "library": ["annotations/"],
-    "ignore": ["tests/", "node_modules/", "coverage/"],
+    "library": ["annotations/", "Libs/"],
+    "ignore": ["tests/", "node_modules/", "coverage/", ".cache/"],
     "globals": {
         "write": [
             "ReagentRecipeVendorTooltipsDB",

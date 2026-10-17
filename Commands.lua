@@ -114,7 +114,7 @@ end
 
 -- /rrvt recipes on|off: list vendors on a recipe item's own tooltip as well.
 Commands.recipes = SwitchCommand("recipeItems", "RECIPES_ON", "RECIPES_OFF")
--- /rrvt knowntime on|off: MoveFast's travel time on recipes this character knows as well.
+-- /rrvt knowntime on|off: the travel time on recipes this character knows as well.
 Commands.knowntime = SwitchCommand("travelKnown", "TRAVEL_KNOWN_ON", "TRAVEL_KNOWN_OFF")
 
 ---/rrvt max <1-20>: how many vendors (and recipes) a tooltip lists with Shift held.
@@ -161,13 +161,13 @@ function Commands.forget(rest)
     Print(ns.Format("FORGOTTEN", key))
 end
 
----/rrvt route: to a recipe vendor of the last reagent a tooltip showed, through MoveFast when it is
----there, else as map pin links in chat.
+---/rrvt route: to a recipe vendor of the last reagent a tooltip showed, through a route or arrow
+---addon when there is one (Route.lua), else as map pin links in chat.
 function Commands.route()
     ns.Route(nil, false)
 end
 
----/rrvt pins: the map pin links, with MoveFast or without.
+---/rrvt pins: the map pin links, with a route addon or without.
 function Commands.pins()
     ns.Route(nil, true)
 end

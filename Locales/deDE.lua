@@ -24,7 +24,6 @@ ns.Locales.deDE = {
         ROUTE_NO_ITEM = "Fahre zuerst mit der Maus über ein Reagenz; zu dessen Rezepthändlern geht es dann.",
         ROUTE_NO_RECIPE = "Für diesen Gegenstand gibt es keinen Rezepthändler.",
         ROUTE_ALL_KNOWN = "Dieser Charakter kennt schon jedes bei Händlern erhältliche Rezept dieses Gegenstands.",
-        ROUTE_FAILED = "MoveFast hat keine Route gefunden (%s); hier stattdessen die Kartenmarkierungen.",
         BINDING_ROUTE = "Route zu einem Rezepthändler des Reagenz unter der Maus",
 
         VISIBILITY_ALWAYS = "Immer",
@@ -34,7 +33,7 @@ ns.Locales.deDE = {
         ROW_KNOWN_ALT = "Rezepte, die nur ein anderer Charakter kennt",
         ROW_KNOWN_BY = "Wer es kennt",
         ROW_CAN_LEARN = "Wer es lernen könnte",
-        ROW_TRAVEL_TIME = "Reisezeit (MoveFast)",
+        ROW_TRAVEL_TIME = "Reisezeit (SPF/MoveFast)",
         ROW_ALT_FACTION = "Händler der Fraktion deiner anderen Charaktere",
         ROW_OTHER_FACTION = "Händler jeder anderen Fraktion",
 
@@ -61,15 +60,15 @@ ns.Locales.deDE = {
             .. "nächsten Händler für jedes Rezept, mit der Entfernung in Luftlinie. Umschalt halten für "
             .. "mehr.\n\nWelche deiner Charaktere ein Rezept kennen, wird accountweit gespeichert; öffne "
             .. "auf jedem Charakter einmal das Berufsfenster, um es zu füllen.\n\n"
-            .. "/rrvt route (oder seine Tastenbelegung) führt zu einem Händler: mit MoveFast eine Route zum "
-            .. "schnellsten und seine Reisezeit im Tooltip; ohne MoveFast Kartenmarkierungen im Chat, die "
+            .. "/rrvt route (oder seine Tastenbelegung) führt zu einem Händler: mit SPF/MoveFast eine Route zum "
+            .. "schnellsten und seine Reisezeit im Tooltip; ohne sie Kartenmarkierungen im Chat, die "
             .. "AzerothGPS zu einem Routenhalt macht. /rrvt zeigt die Befehle.",
         OPTION_SETTINGS = "Einstellungen",
         OPTION_RECIPES = "Händler bei Rezept-Tooltips",
         OPTION_RECIPES_NOTE = "Der Tooltip eines Rezepts zeigt auch, wo es verkauft wird. "
             .. "Wie /rrvt recipes on und off.",
         OPTION_TRAVEL_KNOWN = "Reisezeit bei bekannten Rezepten",
-        OPTION_TRAVEL_KNOWN_NOTE = "Die Reisezeit von MoveFast auch bei Rezepten, die dieser Charakter schon "
+        OPTION_TRAVEL_KNOWN_NOTE = "Die Reisezeit von SPF/MoveFast auch bei Rezepten, die dieser Charakter schon "
             .. "kennt. Wie /rrvt knowntime on und off.",
         OPTION_MATRIX = "Im Tooltip zeigen",
         OPTION_MAX = "Mit Umschalt: bis zu %d Händler pro Rezept",
