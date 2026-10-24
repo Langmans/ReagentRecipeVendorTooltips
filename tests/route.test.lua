@@ -146,8 +146,9 @@ test("when MoveFast has no route, or fails to start one, LibGoThere's next way t
     client.pos = nil
     client:slash("route")
     eq(#client.mfStarted, 0)
-    -- No TomTom and no waypoint API in the simulated client: a map pin link in chat.
-    ok(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor |cffffff00|Hworldmap:1429:"))
+    -- No TomTom and no waypoint API in the simulated client, as on Classic Era: the spot as text.
+    ok(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor, "))
+    ok(not client:printedContains("|Hworldmap:1429:"), "no link the client cannot open")
     client.pos = { 0.5, 0.4 }
     client.mfStartFails = true
     client.printed = {}

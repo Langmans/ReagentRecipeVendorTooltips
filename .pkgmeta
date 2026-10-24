@@ -11,7 +11,7 @@ externals:
     path: LibStub
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git
-    commit: 0bf12ae9da64829e016ef65f63023c5eba17b71a
+    commit: 510d0318645d1a2ce01d159c761d3b5da9567d53
 
 # Release notes come from this file instead of the commit log, so commit
 # bodies and trailers stay out of the CurseForge page.
