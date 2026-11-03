@@ -285,6 +285,7 @@ function frame:ADDON_LOADED(name)
         "SKILL_LINES_CHANGED",
         "TRADE_SKILL_SHOW",
         "TRADE_SKILL_LIST_UPDATE",
+        "TRADE_SKILL_UPDATE",
         "NEW_RECIPE_LEARNED",
     }) do
         self:RegisterEvent(event)
@@ -306,9 +307,11 @@ function frame:SKILL_LINES_CHANGED()
     ns.ReadProfessions()
 end
 
--- The profession window opened or its list filled: it knows `learned` for every recipe.
+-- The profession window opened or its list filled: it knows `learned` for every recipe. Classic
+-- Era's window says TRADE_SKILL_UPDATE where WoW: Forever's says TRADE_SKILL_LIST_UPDATE.
 frame.TRADE_SKILL_SHOW = ns.ScanTradeSkill
 frame.TRADE_SKILL_LIST_UPDATE = ns.ScanTradeSkill
+frame.TRADE_SKILL_UPDATE = ns.ScanTradeSkill
 
 ---@param recipeID number
 function frame:NEW_RECIPE_LEARNED(recipeID)

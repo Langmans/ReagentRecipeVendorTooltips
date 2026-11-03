@@ -5,12 +5,13 @@ local _, ns = ...
 -- learn it, and which faction's vendors they could buy from.
 --
 -- Per character: name, realm, class file, faction, professions (skill line -> rank and maximum,
--- from GetProfessions) and known (recipe spell ID -> true or false). What a character knows is
--- learned three ways, because no single one is complete on Forever:
+-- from GetProfessions, or on Classic Era from the skill lines) and known (recipe spell ID -> true
+-- or false). What a character knows is learned three ways, because no single one is complete:
 --   - C_SpellBook.IsSpellKnown at login: a true is reliable, a false proves nothing (a crafting
 --     recipe need not count as a known spell), so only trues are stored;
---   - the profession window: C_TradeSkillUI.GetRecipeInfo gives `learned` for every recipe of the
---     profession it shows, true or false, once the window's data is ready;
+--   - the profession window: on WoW: Forever C_TradeSkillUI.GetRecipeInfo gives `learned` for
+--     every recipe of the profession it shows, true or false, once the window's data is ready;
+--     Classic Era's window lists only the known ones, so it gives trues alone;
 --   - NEW_RECIPE_LEARNED, the moment a recipe is learned.
 -- A recipe nothing has answered for is not known as far as the addon can tell.
 
@@ -57,32 +58,74 @@ function ns.LoadCharacter()
     ns.meKey, ns.me = key, me
 end
 
----Reads this character's professions and their skill. GetProfessions returns up to seven
----indexes with gaps (no second profession, no archaeology), hence the fixed loop.
-function ns.ReadProfessions()
-    if not GetProfessions or not GetProfessionInfo then return end
-    local indexes = { GetProfessions() }
-    ---@type table<number, ReagentRecipeVendorTooltipsProfession>
-    local professions = {}
-    for slot = 1, 7 do
-        local index = indexes[slot]
-        if index then
-            local _, _, rank, maxRank, _, _, skillLine = GetProfessionInfo(index)
-            if skillLine then professions[skillLine] = { rank = rank, max = maxRank } end
-        end
-    end
-    ns.me.professions = professions
-end
-
 ---A profession's name in the client's language, by skill line; nil where the client cannot say.
+---WoW: Forever answers through GetProfessionInfoBySkillLineID, Classic Era through
+---GetTradeSkillDisplayName.
 ---@param skill number
 ---@return string?
 function ns.ProfessionName(skill)
     local api = C_TradeSkillUI
-    local info = api and api.GetProfessionInfoBySkillLineID and api.GetProfessionInfoBySkillLineID(skill)
-    local name = info and info.professionName
+    if not api then return nil end
+    ---@type string?
+    local name
+    if api.GetProfessionInfoBySkillLineID then
+        ---@diagnostic disable-next-line: wrong-flavor-api
+        local info = api.GetProfessionInfoBySkillLineID(skill)
+        name = info and info.professionName
+    elseif api.GetTradeSkillDisplayName then
+        name = api.GetTradeSkillDisplayName(skill)
+    end
     if name and name ~= "" then return name end
     return nil
+end
+
+-- The data's professions by their names in the client's language, built on first use: Classic
+-- Era names a profession in its skill lines and its profession window, not by skill line.
+---@type table<string, number>?
+local skillByName
+
+---The skill line of the data's profession with this name, or nil.
+---@param name string
+---@return number?
+local function SkillLineNamed(name)
+    if not skillByName then
+        ---@type table<string, number>
+        local names = {}
+        for _, recipe in pairs(ns.Data.recipes) do
+            local professionName = ns.ProfessionName(recipe.skill)
+            if professionName then names[professionName] = recipe.skill end
+        end
+        skillByName = names
+    end
+    return skillByName[name]
+end
+
+---Reads this character's professions and their skill: on WoW: Forever from GetProfessions, which
+---returns up to seven indexes with gaps (no second profession, no archaeology), hence the fixed
+---loop; on Classic Era from the skill lines, by name, the headers and the skills that are no
+---profession of the data left out.
+function ns.ReadProfessions()
+    ---@type table<number, ReagentRecipeVendorTooltipsProfession>
+    local professions = {}
+    if GetProfessions and GetProfessionInfo then
+        local indexes = { GetProfessions() }
+        for slot = 1, 7 do
+            local index = indexes[slot]
+            if index then
+                local _, _, rank, maxRank, _, _, skillLine = GetProfessionInfo(index)
+                if skillLine then professions[skillLine] = { rank = rank, max = maxRank } end
+            end
+        end
+    elseif GetNumSkillLines and GetSkillLineInfo then
+        for index = 1, GetNumSkillLines() do
+            local name, isHeader, _, rank, _, _, maxRank = GetSkillLineInfo(index)
+            local skill = not isHeader and SkillLineNamed(name)
+            if skill then professions[skill] = { rank = rank, max = maxRank } end
+        end
+    else
+        return
+    end
+    ns.me.professions = professions
 end
 
 ---Marks every recipe the spellbook says this character knows.
@@ -94,20 +137,44 @@ function ns.ScanSpellbook()
     end
 end
 
+---Classic Era's profession window lists only the recipes the character knows, each with a link
+---holding its spell ID ("enchant:7755"); those of the data are marked known. A recipe the window
+---does not list proves nothing: a collapsed header or a filter can hide it. Era has no window of
+---someone else's recipes. Only reached where the client has this window (ns.ScanTradeSkill).
+local function ScanOldTradeSkill()
+    ---@diagnostic disable-next-line: wrong-flavor-api
+    local skill = SkillLineNamed((GetTradeSkillLine()))
+    if not skill then return end
+    ---@diagnostic disable-next-line: wrong-flavor-api
+    for index = 1, GetNumTradeSkills() do
+        ---@diagnostic disable-next-line: wrong-flavor-api
+        local link = GetTradeSkillRecipeLink(index)
+        local recipeID = link and tonumber(link:match("enchant:(%d+)"))
+        if recipeID and ns.Data.recipes[recipeID] then ns.me.known[recipeID] = true end
+    end
+end
+
 ---Reads `learned` for every recipe of the profession the profession window shows, unless it shows
----someone else's (a link, a guild member, an NPC) or its data is not ready yet.
+---someone else's (a link, a guild member, an NPC) or its data is not ready yet. Classic Era's old
+---window: ScanOldTradeSkill.
 function ns.ScanTradeSkill()
     local api = C_TradeSkillUI
+    if GetTradeSkillLine and GetNumTradeSkills and GetTradeSkillRecipeLink and not (api and api.GetRecipeInfo) then
+        return ScanOldTradeSkill()
+    end
     if not api or not api.GetRecipeInfo or not api.GetBaseProfessionInfo then return end
     for _, name in ipairs({ "IsTradeSkillLinked", "IsTradeSkillGuild", "IsNPCCrafting" }) do
         local check = api[name]
         if check and check() then return end
     end
     if api.IsTradeSkillReady and not api.IsTradeSkillReady() then return end
+    -- WoW: Forever's window, checked for above.
+    ---@diagnostic disable-next-line: wrong-flavor-api
     local info = api.GetBaseProfessionInfo()
     if not info then return end
     for recipeID, recipe in pairs(ns.Data.recipes) do
         if recipe.skill == info.professionID or recipe.skill == info.parentProfessionID then
+            ---@diagnostic disable-next-line: wrong-flavor-api
             local data = api.GetRecipeInfo(recipeID)
             if data and type(data.learned) == "boolean" then ns.me.known[recipeID] = data.learned end
         end

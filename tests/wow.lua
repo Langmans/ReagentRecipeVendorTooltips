@@ -69,6 +69,9 @@ local function Fixture()
     }
 end
 
+-- The professions' names in the client's language (enUS here), by skill line.
+PROFESSION_NAMES = { [185] = "Cooking", [171] = "Alchemy", [129] = "First Aid" }
+
 ---@param opts table?
 function NewClient(opts)
     opts = opts or {}
@@ -187,8 +190,9 @@ function NewClient(opts)
     }
 
     -- The professions and recipes. GetProfessions returns a slot per profession, with gaps
-    -- (nil) like the client's; opts.noProfessionAPI leaves both globals out.
-    if opts.noProfessionAPI then
+    -- (nil) like the client's; opts.noProfessionAPI leaves both globals out, and so does Classic
+    -- Era (opts.era), which has the skill lines instead (below).
+    if opts.noProfessionAPI or opts.era then
         GetProfessions, GetProfessionInfo = nil, nil
     else
         function GetProfessions()
@@ -212,8 +216,56 @@ function NewClient(opts)
     elseif not opts.noSpellbookAPI then
         C_SpellBook = { IsSpellKnown = isKnown }
     end
+    -- Classic Era (opts.era): the skill lines (GetNumSkillLines, GetSkillLineInfo) hold the
+    -- professions, by their names in the client's language; client.skillLines lists them as
+    -- { name, rank, max } or { name, header = true }, by default a "Professions" header and
+    -- client.professions under it. C_TradeSkillUI only names a skill line, and the profession window
+    -- is the old one: client.tradeSkill = { line = name, rows = { { header = name } or
+    -- { recipe = spellID } } }, nil while closed.
+    GetNumSkillLines, GetSkillLineInfo, GetTradeSkillLine = nil, nil, nil
+    GetNumTradeSkills, GetTradeSkillInfo, GetTradeSkillRecipeLink = nil, nil, nil
+    if opts.era then
+        local function skillLines()
+            if client.skillLines then return client.skillLines end
+            local lines = { { "Professions", header = true } }
+            for _, p in ipairs(client.professions) do
+                lines[#lines + 1] = { PROFESSION_NAMES[p[1]], p[2], p[3] }
+            end
+            return lines
+        end
+        function GetNumSkillLines()
+            return #skillLines()
+        end
+        function GetSkillLineInfo(index)
+            local line = skillLines()[index]
+            if line.header then return line[1], true, true, 0, 0, 0, 0 end
+            return line[1], false, false, line[2], 0, 0, line[3]
+        end
+        C_TradeSkillUI = {
+            GetTradeSkillDisplayName = function(skillLine)
+                return PROFESSION_NAMES[skillLine] or ""
+            end,
+        }
+        -- Closed, the client names no profession: "UNKNOWN".
+        function GetTradeSkillLine()
+            if not client.tradeSkill then return "UNKNOWN", 0, 0 end
+            return client.tradeSkill.line, 0, 0
+        end
+        function GetNumTradeSkills()
+            return client.tradeSkill and #client.tradeSkill.rows or 0
+        end
+        function GetTradeSkillInfo(index)
+            local row = client.tradeSkill.rows[index]
+            if row.header then return row.header, "header" end
+            return "Recipe " .. row.recipe, "optimal"
+        end
+        function GetTradeSkillRecipeLink(index)
+            local row = client.tradeSkill.rows[index]
+            if not row.recipe then return nil end
+            return "|cffffd000|Henchant:" .. row.recipe .. "|h[Recipe " .. row.recipe .. "]|h|r"
+        end
     -- client.tradeSkill: { professionID, parentProfessionID, ready, linked, npc, learned = {id = bool} }.
-    if opts.noTradeSkillAPI then
+    elseif opts.noTradeSkillAPI then
         C_TradeSkillUI = nil
     else
         C_TradeSkillUI = {
@@ -523,8 +575,11 @@ function NewClient(opts)
     SlashCmdList = {}
     ReagentRecipeVendorTooltipsDB = opts.savedDB
 
+    -- The files the client loads, from Classic Era's .toc with opts.era, else WoW: Forever's:
+    -- client.loaded.
     local ns = {}
-    for _, file in ipairs(TOC_FILES) do
+    client.loaded = opts.era and ERA_TOC_FILES or TOC_FILES
+    for _, file in ipairs(client.loaded) do
         local chunk = assert(loadfile(file))
         chunk("ReagentRecipeVendorTooltips", ns)
     end

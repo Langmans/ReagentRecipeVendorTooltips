@@ -1,5 +1,5 @@
 {
-    "flavors": ["forever"],
+    "flavors": ["forever", "classic_era"],
     "library": ["annotations/", "Libs/"],
     "ignore": ["tests/", "coverage/", ".release/", ".lua/", ".luarocks/", ".cache/", ".busted", ".luacov", "*.rockspec"],
     "globals": {

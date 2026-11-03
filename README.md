@@ -54,8 +54,9 @@ you hovered:
   AzerothGPS it becomes a stop on your route. `/rrvt pins` gives these links
   with a route addon too.
 
-Made for WoW: Forever (1.60). For now it knows the Cooking recipes that
-vendors sell: 72 recipes from 93 vendors.
+Made for WoW: Forever (1.60) and Classic Era (1.15). For now it knows the
+Cooking recipes that vendors sell: on Forever 72 recipes from 93 vendors, on
+Classic Era 64 recipes from 76 vendors.
 
 ## Settings
 
@@ -107,7 +108,11 @@ The rest of this file is for people who want to change the addon.
 
 ### Files
 
-In `.toc` order; all share the addon namespace `ns`.
+There is a `.toc` per client, which the client picks by its suffix:
+`ReagentRecipeVendorTooltips_Forever.toc` (WoW: Forever, interface 16001) and
+`ReagentRecipeVendorTooltips_Vanilla.toc` (Classic Era, 11509). They differ
+only in their interface and their data folder (`tests/toc_spec.lua` holds
+them to that). In `.toc` order; all share the addon namespace `ns`.
 
 - `Locales\*.lua` — one file per locale with its `strings`. `enUS.lua` loads
   first and creates `ns.Locales`.
@@ -116,7 +121,8 @@ In `.toc` order; all share the addon namespace `ns`.
   `ns.StripDefaults`), the visibilities (`ns.VISIBILITIES`,
   `ns.VISIBILITY_SETTINGS`, `ns.Visible`), `ns.Print`, `ns.SpellName`.
 - `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {} }`.
-- `Data\Cooking.lua` — generated, see below. One file per profession.
+- `Data\Forever\Cooking.lua`, `Data\Era\Cooking.lua` — generated, see below.
+  One file per profession, one folder per client.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,
@@ -133,7 +139,7 @@ In `.toc` order; all share the addon namespace `ns`.
   recipe item links (`ns.RecipeLink`) and `ns.Route`.
 - `Libs\` — LibStub and LibGoThere-1.0, fetched from the `.pkgmeta` externals
   at their pinned commits: by the packager for a release, by
-  `tests/libs.mjs` for the tests and the lint. Not committed.
+  `tests/libs.lua` for the tests and the lint. Not committed.
 - `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
   table; anything unknown shows the status line. Also the key binding's
   function and names.
@@ -151,7 +157,8 @@ from their default; `ns.db` reads the rest through a metatable) and
 
 ### The data
 
-`Data\<Profession>.lua` is generated from Wowhead's Forever database by a
+`Data\<Client>\<Profession>.lua` is generated from Wowhead's database for
+that client (`/forever` for WoW: Forever, `/classic` for Classic Era) by a
 local parser, which is not part of this repository, and is not edited by
 hand. Per profession it reads:
 
@@ -159,12 +166,15 @@ hand. Per profession it reads:
    reagents, the item each recipe creates and the skill it is learned at;
 2. the recipe item listing (`/forever/items/recipes/cooking`);
 3. each recipe item's page: its `sold-by` vendors (faction reaction, stock)
-   and what it `creates`, which links it to its spell;
+   and what it `creates`, which links it to its spell. Classic's item pages
+   have no `creates` tab; there "Recipe: Fish Stew" is linked to the spell
+   named "Fish Stew";
 4. each vendor's page: its spawn points from `g_mapperData`, or, when its
    `summoned-by` tab names an item, that item (`summonedBy`) and no spawn
    points: the map then shows where players summoned it, not where it is.
 
-That is about 165 pages for Cooking. The parser treats Wowhead with care: it
+That is about 165 pages for Cooking on Forever, 160 on Classic Era. The
+parser treats Wowhead with care: it
 waits 4 seconds between requests, backs off for minutes when Wowhead answers
 that it is rate-limiting, and caches every page for a week, so a rerun asks
 Wowhead for nothing it already has.
@@ -203,6 +213,13 @@ summoned one, `summonedBy` (an item ID).
   before `IsTradeSkillReady`), and `NEW_RECIPE_LEARNED`. Professions and skill
   come from `GetProfessions` and `GetProfessionInfo` at login and on
   `SKILL_LINES_CHANGED`.
+- **Classic Era** has neither `GetProfessions` nor `GetRecipeInfo`. Its
+  professions come from the skill lines (`GetSkillLineInfo`), matched by name
+  against `C_TradeSkillUI.GetTradeSkillDisplayName` of the data's skill lines.
+  Its old profession window (`GetTradeSkillLine`, `GetNumTradeSkills`,
+  `GetTradeSkillRecipeLink`, whose link holds `enchant:<spell ID>`) lists only
+  the recipes the character knows, so it gives trues alone, on
+  `TRADE_SKILL_SHOW` and `TRADE_SKILL_UPDATE`.
 - **Routes and travel times** go through
   [LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0), which hands
   them to the best addon the player has: Shortest Path Forever, Move Fast
@@ -257,7 +274,9 @@ lua tests/check.lua libs      fetches Libs\ from the .pkgmeta externals
   `tests/helper.lua` loads the files in `.toc` order, a library's `lib.xml`
   unfolded. `lua tests/check.lua test --filter=tooltip` runs only matching
   tests. They run on a small fixture (`Fixture` in `tests/wow.lua`); only
-  `data_spec.lua` loads the generated data.
+  `data_spec.lua` loads the generated data. `NewClient({ era = true })` is a
+  Classic Era client: its own `.toc`, skill lines and old profession window
+  (`era_spec.lua`).
 - Both coverages are held at 100%: a full run fails below 100% line coverage
   of the addon's own files (luacov; `coverage/index.html` shows each line), and
   below 100% WoW Lua LS type coverage.

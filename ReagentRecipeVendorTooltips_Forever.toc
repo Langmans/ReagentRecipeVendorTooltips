@@ -21,7 +21,7 @@ Locales\ruRU.lua
 Locale.lua
 Core.lua
 Data.lua
-Data\Cooking.lua
+Data\Forever\Cooking.lua
 Characters.lua
 Vendors.lua
 Tooltip.lua

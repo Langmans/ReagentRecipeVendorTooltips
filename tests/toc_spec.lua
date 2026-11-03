@@ -1,0 +1,50 @@
+-- The .toc per client: each client loads the one with its suffix (ReagentRecipeVendorTooltips_Vanilla.toc
+-- on Classic Era, ReagentRecipeVendorTooltips_Forever.toc on WoW: Forever). They differ only in the
+-- Interface line and in the client's own Data files.
+
+local sh = require("tests.sh")
+
+local TOCS = {
+    ["ReagentRecipeVendorTooltips_Vanilla.toc"] = { "11509" },
+    ["ReagentRecipeVendorTooltips_Forever.toc"] = { "16001" },
+}
+
+---A .toc's metadata lines (Interface left out) and its files (Data files left out), and its
+---interface numbers and Data files.
+local function read(name)
+    local meta, files, interfaces, data = {}, {}, {}, {}
+    for line in sh.read(name):gmatch("[^\r\n]+") do
+        local interface = line:match("^## Interface:%s*(.+)$")
+        if interface then
+            for number in interface:gmatch("%d+") do
+                interfaces[#interfaces + 1] = number
+            end
+        elseif line:match("^##") then
+            meta[#meta + 1] = line
+        elseif line:match("^Data\\") then
+            data[#data + 1] = line
+        elseif line ~= "" then
+            files[#files + 1] = line
+        end
+    end
+    return meta, files, interfaces, data
+end
+
+describe("the .toc files", function()
+    it("are one per client, each with its interface number", function()
+        for name, interfaces in pairs(TOCS) do
+            local _, _, found = read(name)
+            assert.are.same(interfaces, found, name)
+        end
+        assert.is_false(sh.exists("ReagentRecipeVendorTooltips.toc"), "no .toc for the clients without data")
+    end)
+
+    it("load the same files with the same metadata, but for each client's own data", function()
+        local meta, files, _, forever = read("ReagentRecipeVendorTooltips_Forever.toc")
+        local eraMeta, eraFiles, _, era = read("ReagentRecipeVendorTooltips_Vanilla.toc")
+        assert.are.same(meta, eraMeta)
+        assert.are.same(files, eraFiles)
+        assert.are.same({ "Data\\Forever\\Cooking.lua" }, forever)
+        assert.are.same({ "Data\\Era\\Cooking.lua" }, era)
+    end)
+end)
