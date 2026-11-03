@@ -213,8 +213,9 @@ summoned one, `summonedBy` (an item ID).
   before `IsTradeSkillReady`), and `NEW_RECIPE_LEARNED`. Professions and skill
   come from `GetProfessions` and `GetProfessionInfo` at login and on
   `SKILL_LINES_CHANGED`.
-- **Classic Era** has neither `GetProfessions` nor `GetRecipeInfo`. Its
-  professions come from the skill lines (`GetSkillLineInfo`), matched by name
+- **Classic Era** has no `GetRecipeInfo`, and its `GetProfessions` answers
+  nothing. Its professions come from the skill lines (`GetSkillLineInfo`),
+  read whenever `GetProfessions` gives no profession, matched by name
   against `C_TradeSkillUI.GetTradeSkillDisplayName` of the data's skill lines.
   Its old profession window (`GetTradeSkillLine`, `GetNumTradeSkills`,
   `GetTradeSkillRecipeLink`, whose link holds `enchant:<spell ID>`) lists only

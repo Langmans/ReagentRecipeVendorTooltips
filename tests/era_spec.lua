@@ -34,6 +34,15 @@ describe("Classic Era", function()
         assert.equal(120, me(client).professions[185].rank)
     end)
 
+    it("reads the skill lines when the client has a GetProfessions that answers nothing", function()
+        local client = NewClient({ era = true })
+        _G.GetProfessions = function() end
+        _G.GetProfessionInfo = function() end
+        client:login()
+        _G.GetProfessions, _G.GetProfessionInfo = nil, nil
+        assert.equal(120, me(client).professions[185].rank)
+    end)
+
     it("leaves out skill lines that are no profession of its data, and the headers", function()
         local client = NewClient({ era = true })
         client.skillLines = {

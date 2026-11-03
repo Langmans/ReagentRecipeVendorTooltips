@@ -108,8 +108,10 @@ end
 ---Reads this character's professions and their skill: on WoW: Forever from GetProfessions, which
 ---returns up to seven indexes with gaps (no second profession, no archaeology), hence the fixed
 ---loop; on Classic Era from the skill lines, by name, the headers and the skills that are no
----profession of the data left out.
+---profession of the data left out. Classic Era has a GetProfessions too, which answers nothing:
+---a client whose GetProfessions gives no profession is asked for its skill lines.
 function ns.ReadProfessions()
+    if not (GetProfessions and GetProfessionInfo) and not (GetNumSkillLines and GetSkillLineInfo) then return end
     ---@type table<number, ReagentRecipeVendorTooltipsProfession>
     local professions = {}
     if GetProfessions and GetProfessionInfo then
@@ -121,14 +123,13 @@ function ns.ReadProfessions()
                 if skillLine then professions[skillLine] = { rank = rank, max = maxRank } end
             end
         end
-    elseif GetNumSkillLines and GetSkillLineInfo then
+    end
+    if not next(professions) and GetNumSkillLines and GetSkillLineInfo then
         for index = 1, GetNumSkillLines() do
             local name, isHeader, _, rank, _, _, maxRank = GetSkillLineInfo(index)
             local skill = not isHeader and SkillLineNamed(name)
             if skill then professions[skill] = { rank = rank, max = maxRank } end
         end
-    else
-        return
     end
     ns.me.professions = professions
 end
