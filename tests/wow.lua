@@ -242,7 +242,9 @@ function NewClient(opts)
             return line[1], false, false, line[2], 0, 0, line[3]
         end
         C_TradeSkillUI = {
+            -- client.namesPending: the client cannot name a profession yet, as early in a login.
             GetTradeSkillDisplayName = function(skillLine)
+                if client.namesPending then return "" end
                 return PROFESSION_NAMES[skillLine] or ""
             end,
         }

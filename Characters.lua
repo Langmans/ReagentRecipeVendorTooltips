@@ -79,23 +79,28 @@ function ns.ProfessionName(skill)
     return nil
 end
 
--- The data's professions by their names in the client's language, built on first use: Classic
--- Era names a profession in its skill lines and its profession window, not by skill line.
----@type table<string, number>?
-local skillByName
+-- The data's professions by their names in the client's language: Classic Era names a profession
+-- in its skill lines and its profession window, not by skill line. Filled on use, and complete
+-- once every profession of the data has its name; until then a lookup asks the client again for
+-- the missing ones, as a client early in a login may not name them yet.
+---@type table<string, number>
+local skillByName = {}
+local namesComplete = false
 
 ---The skill line of the data's profession with this name, or nil.
 ---@param name string
 ---@return number?
 local function SkillLineNamed(name)
-    if not skillByName then
-        ---@type table<string, number>
-        local names = {}
+    if not namesComplete then
+        namesComplete = true
         for _, recipe in pairs(ns.Data.recipes) do
             local professionName = ns.ProfessionName(recipe.skill)
-            if professionName then names[professionName] = recipe.skill end
+            if professionName then
+                skillByName[professionName] = recipe.skill
+            else
+                namesComplete = false
+            end
         end
-        skillByName = names
     end
     return skillByName[name]
 end

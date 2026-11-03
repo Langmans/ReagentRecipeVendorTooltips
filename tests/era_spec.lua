@@ -24,6 +24,16 @@ describe("Classic Era", function()
         assert.is_nil(me(client).professions[171], "Alchemy: no profession of the data")
     end)
 
+    it("asks again for the professions' names when the client could not give them at login", function()
+        local client = NewClient({ era = true })
+        client.namesPending = true
+        client:login()
+        assert.is_nil(me(client).professions[185])
+        client.namesPending = nil
+        client:fire("SKILL_LINES_CHANGED")
+        assert.equal(120, me(client).professions[185].rank)
+    end)
+
     it("leaves out skill lines that are no profession of its data, and the headers", function()
         local client = NewClient({ era = true })
         client.skillLines = {
