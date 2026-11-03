@@ -1,4 +1,4 @@
-# Pushing a tag (e.g. v1.0.0) runs the tests, then builds the zip with
+# Pushing a tag (e.g. v1.0.0) runs the CI checks, then builds the zip with
 # BigWigsMods/packager, uploads it to CurseForge and attaches it to a GitHub
 # release. The CurseForge upload is skipped while the CF_API_KEY secret is unset.
 name: Release

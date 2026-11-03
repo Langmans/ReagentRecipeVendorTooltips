@@ -236,19 +236,30 @@ summoned one, `summonedBy` (an item ID).
 
 ### Development
 
-Needs Node.js and git. `npm install` once, then:
+Needs Lua 5.1 with busted and luacov, StyLua, and git. On Windows,
+`tests/setup-lua.ps1` installs all of it into `.lua\` (gitignored), with the
+test rocks pinned in `reagentrecipevendortooltips-dev-1.rockspec`. Then, from the
+repository root:
 
-- `npm test` — fetches `Libs\` from the `.pkgmeta` externals when needed
-  (`tests/libs.mjs`, which also unfolds a library's `lib.xml`), runs
-  `tests/*.test.lua` against a simulated WoW client (`tests/wow.lua`) in
-  fengari with the real libraries, and prints line coverage per file of the
-  addon's own files.
-  `npm test tooltip` runs only the files whose name contains `tooltip`.
-  The tests run on a small fixture (`Fixture` in `tests/wow.lua`); only
-  `data.test.lua` loads the generated data.
-- `npm run lint` — StyLua formatting check, then WoW Lua LS diagnostics.
-- `npm run format` — formats all Lua with StyLua.
-- `npm run check` — lint, then tests.
+```
+lua tests/check.lua           StyLua, WoW Lua LS, then the tests with coverage
+lua tests/check.lua test      the tests only; extra arguments go to busted
+lua tests/check.lua lint      StyLua format check, then WoW Lua LS
+lua tests/check.lua format    formats all Lua with StyLua
+lua tests/check.lua libs      fetches Libs\ from the .pkgmeta externals
+```
 
-Both coverages are held at 100%: a full `npm test` fails below 100% line
-coverage, and `npm run lint` fails below 100% WoW Lua LS type coverage.
+(`.lua\bin\lua.exe tests\check.lua` without activating the environment.)
+
+- The tests are busted specs, `tests/*_spec.lua`, run against a simulated WoW
+  client (`tests/wow.lua`) with the real libraries: `tests/libs.lua` fetches
+  `Libs\` from the `.pkgmeta` externals at their pinned commits, and
+  `tests/helper.lua` loads the files in `.toc` order, a library's `lib.xml`
+  unfolded. `lua tests/check.lua test --filter=tooltip` runs only matching
+  tests. They run on a small fixture (`Fixture` in `tests/wow.lua`); only
+  `data_spec.lua` loads the generated data.
+- Both coverages are held at 100%: a full run fails below 100% line coverage
+  of the addon's own files (luacov; `coverage/index.html` shows each line), and
+  below 100% WoW Lua LS type coverage.
+- CI (`.github/workflows/ci.yml`) runs the same on every push, with a JUnit
+  report of every test on the run and the coverage reports as its artifact.

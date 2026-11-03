@@ -4,11 +4,14 @@
 # Personal todo list, kept local.
 TODO.md
 
-# Test tooling: installed packages and the generated coverage report.
-node_modules/
-coverage/
-
-# The libraries, fetched from the .pkgmeta externals by tests/libs.mjs (into .cache/ first) and
+# The libraries, fetched from the .pkgmeta externals by tests/libs.lua (into .cache/ first) and
 # by the packager.
 Libs/
 .cache/
+
+# Test tooling: Lua 5.1 and its rocks (tests/setup-lua.ps1 locally, the leafo actions in CI),
+# the coverage data and reports, and the packager's output.
+.lua/
+.luarocks/
+coverage/
+.release/

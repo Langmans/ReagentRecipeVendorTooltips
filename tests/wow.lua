@@ -408,7 +408,7 @@ function NewClient(opts)
         }
     end
 
-    -- The .toc's "## Key: value" lines (handed over by run.mjs), plus opts.metadata on top:
+    -- The .toc's "## Key: value" lines (read by tests/helper.lua), plus opts.metadata on top:
     -- through C_AddOns, or the global on older clients (opts.noAddOnsAPI).
     local function getMetadata(name, key)
         if name ~= "ReagentRecipeVendorTooltips" then return nil end
@@ -525,7 +525,7 @@ function NewClient(opts)
 
     local ns = {}
     for _, file in ipairs(TOC_FILES) do
-        local chunk = assert(loadfile(ROOT .. "/" .. file))
+        local chunk = assert(loadfile(file))
         chunk("ReagentRecipeVendorTooltips", ns)
     end
     if not opts.realData then
@@ -579,6 +579,14 @@ end
 
 function Saved()
     return ReagentRecipeVendorTooltipsDB
+end
+
+---Whether a list holds `value`.
+function Contains(list, value)
+    for _, item in ipairs(list) do
+        if item == value then return true end
+    end
+    return false
 end
 
 ---Whether a list of tooltip lines has one containing `text`.
