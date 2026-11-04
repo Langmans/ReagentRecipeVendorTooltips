@@ -6,6 +6,7 @@
   vendor: zone, map coordinates and the distance as the crow flies. Hold
   Shift for up to 10 vendors per recipe (`/rrvt max`).
 - A recipe item's own tooltip lists its vendors too (`/rrvt recipes`).
+- Each recipe's line starts with the icon of the dish it makes.
 - Remembers what each of your characters knows. Recipes you know hide until
   Shift; "Known by" and "Can learn" lines name your other characters, with
   their skill when it is still too low.

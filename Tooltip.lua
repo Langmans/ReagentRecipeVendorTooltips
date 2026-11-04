@@ -177,6 +177,9 @@ function ns.AddVendorLines(tooltip, itemID)
         local known = ns.KnowsSelf(recipeID)
         local color = known and KNOWN_COLOR or RECIPE_COLOR
         local recipeText = ns.Format(known and "RECIPE_KNOWN" or "RECIPE", name, recipe.learnedAt)
+        -- The icon of what the recipe makes; the client knows it without loading the item.
+        local icon = recipe.creates and C_Item and C_Item.GetItemIconByID(recipe.creates)
+        if icon then recipeText = "|T" .. icon .. ":0|t " .. recipeText end
         local travel, travelMore = TravelText(recipeID, expanded, known)
         if travelMore then more = true end
         if travel then

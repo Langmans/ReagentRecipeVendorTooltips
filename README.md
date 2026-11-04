@@ -180,7 +180,9 @@ that it is rate-limiting, and caches every page for a week, so a rerun asks
 Wowhead for nothing it already has.
 
 Each recipe: `name`, `skill` (skill line), `learnedAt`, `item` (the recipe
-item), `reagents` (item IDs) and `vendors` (`{ npc = id, limited = true? }`).
+item), `reagents` (item IDs), `vendors` (`{ npc = id, limited = true? }`) and
+`creates` (the item it makes; its icon, from `C_Item.GetItemIconByID`, leads
+the recipe's line in the tooltip).
 Each NPC: `name`, `side` (`"Alliance"` or `"Horde"` when only that faction can
 buy; absent for both), `spawns` (`{ uiMapID, x, y }` in percent) and, for a
 summoned one, `summonedBy` (an item ID).

@@ -489,9 +489,10 @@ function NewClient(opts)
     end
     -- client.bags: item ID -> count. client.items: the items the client has loaded, item ID ->
     -- name (their links come out green, as an uncommon item's); client.itemRequests: the item IDs
-    -- asked for. C_Item absent with opts.noItemAPI; with opts.oldItemAPI only the global
+    -- asked for; client.icons: item ID -> icon file ID, which the client knows without loading
+    -- the item. C_Item absent with opts.noItemAPI; with opts.oldItemAPI only the global
     -- GetItemInfo.
-    client.bags, client.items, client.itemRequests = {}, {}, {}
+    client.bags, client.items, client.itemRequests, client.icons = {}, {}, {}, {}
     local function getItemInfo(itemID)
         local name = client.items[itemID]
         if not name then return nil end
@@ -506,6 +507,9 @@ function NewClient(opts)
                 return client.bags[itemID] or 0
             end,
             GetItemInfo = getItemInfo,
+            GetItemIconByID = function(itemID)
+                return client.icons[itemID]
+            end,
             RequestLoadItemDataByID = function(itemID)
                 client.itemRequests[#client.itemRequests + 1] = itemID
             end,

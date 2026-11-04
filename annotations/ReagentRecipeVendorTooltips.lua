@@ -66,6 +66,7 @@
 ---@field item number the recipe item that teaches it
 ---@field reagents number[] item IDs
 ---@field vendors ReagentRecipeVendorTooltipsSale[]
+---@field creates? number the item it makes, for its icon
 
 ---One vendor selling a recipe item.
 ---@class ReagentRecipeVendorTooltipsSale

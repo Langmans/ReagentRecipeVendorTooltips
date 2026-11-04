@@ -10,6 +10,7 @@ for _, client in ipairs({ { name = "WoW: Forever", era = false }, { name = "Clas
             assert.equal(185, recipe.skill)
             assert.equal(100, recipe.learnedAt)
             assert.equal(6330, recipe.item)
+            assert.equal(4593, recipe.creates, "Bristle Whisker Catfish, for its icon")
             local names = {}
             for _, vendor in ipairs(ns.VendorsFor(7755, nil, false)) do
                 names[#names + 1] = vendor.name

@@ -40,6 +40,22 @@ describe("the tooltip block", function()
         assert.falsy(HasLine(lines, "Kalimdor Vendor"))
     end)
 
+    it("a recipe's line starts with the icon of the item it makes", function()
+        local client = NewClient():login()
+        client.ns.Data.recipes[100].creates = 950
+        client.icons[950] = 133890
+        assert.equal("|T133890:0|t Fish Stew (50)", client:hover(501)[3])
+        client.icons[950] = nil
+        assert.equal("Fish Stew (50)", client:hover(501)[3], "no icon from the client: none")
+    end)
+
+    it("a client without C_Item names the recipe without an icon", function()
+        local client = NewClient({ oldItemAPI = true }):login()
+        client.ns.Data.recipes[100].creates = 950
+        client.icons[950] = 133890
+        assert.equal("Fish Stew (50)", client:hover(501)[3])
+    end)
+
     it("an item that belongs to no recipe gets nothing", function()
         assert.equal(1, #NewClient():login():hover(12345))
     end)
