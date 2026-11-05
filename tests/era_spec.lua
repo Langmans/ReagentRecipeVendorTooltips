@@ -13,6 +13,19 @@ describe("Classic Era", function()
         assert.truthy(Contains(NewClient().loaded, "Data/Forever/Cooking.lua"), "WoW: Forever loads its own")
     end)
 
+    it("listens to its window's TRADE_SKILL_UPDATE, which WoW: Forever does not know", function()
+        local function listens(client, event)
+            for _, frame in ipairs(client.frames) do
+                if frame.events[event] then return true end
+            end
+            return false
+        end
+        assert.is_true(listens(NewClient({ era = true }):login(), "TRADE_SKILL_UPDATE"))
+        local forever = NewClient():login()
+        assert.is_false(listens(forever, "TRADE_SKILL_UPDATE"))
+        assert.is_true(listens(forever, "TRADE_SKILL_LIST_UPDATE"))
+    end)
+
     it("reads the professions from the skill lines, by their names", function()
         local client = NewClient({ era = true }):login()
         assert.equal(120, me(client).professions[185].rank)

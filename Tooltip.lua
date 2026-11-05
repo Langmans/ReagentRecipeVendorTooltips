@@ -291,7 +291,9 @@ function frame:ADDON_LOADED(name)
         "TRADE_SKILL_UPDATE",
         "NEW_RECIPE_LEARNED",
     }) do
-        self:RegisterEvent(event)
+        -- Each client knows only its own profession window's events, and an unknown one is an
+        -- error: WoW: Forever has no TRADE_SKILL_UPDATE.
+        if not C_EventUtils or C_EventUtils.IsEventValid(event) then self:RegisterEvent(event) end
     end
 end
 

@@ -332,9 +332,18 @@ function NewClient(opts)
     function Region:CreateFontString()
         return newRegion()
     end
+    -- An event the client does not know is an error, as in the game: WoW: Forever has no
+    -- TRADE_SKILL_UPDATE (Classic Era's old profession window). C_EventUtils.IsEventValid says.
+    local unknownEvents = opts.era and {} or { TRADE_SKILL_UPDATE = true }
     function Region:RegisterEvent(event)
+        if unknownEvents[event] then error('Attempt to register unknown event "' .. event .. '"') end
         self.events[event] = true
     end
+    C_EventUtils = {
+        IsEventValid = function(event)
+            return not unknownEvents[event]
+        end,
+    }
     function Region:UnregisterEvent(event)
         self.events[event] = nil
     end
