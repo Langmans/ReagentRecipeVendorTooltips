@@ -48,9 +48,12 @@ describe("the .toc files", function()
         assert.are.same({ "Data\\Era\\Cooking.lua" }, era)
     end)
 
-    it("need ProfessionDB and ItemDB, the other professions' data, and load Libraries.lua", function()
+    it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
         local meta, files = read("ReagentRecipeVendorTooltips_Forever.toc")
-        assert.truthy(Contains(meta, "## Dependencies: ProfessionDB, ItemDB"))
+        assert.truthy(Contains(meta, "## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom"))
+        for _, line in ipairs(meta) do
+            assert.falsy(line:match("^## Dependencies"), "Cooking works without them")
+        end
         assert.truthy(Contains(files, "Libraries.lua"))
     end)
 end)

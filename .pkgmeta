@@ -14,8 +14,9 @@ externals:
     commit: 510d0318645d1a2ce01d159c761d3b5da9567d53
 
 # ProfessionDB and ItemDB (LibProfessionDB-1.0, LibItemDB-1.0) have no public repository to fetch
-# from, so they are separate addons: the .toc's Dependencies, and on CurseForge these slugs.
-required-dependencies:
+# from, so they are separate addons: the .toc's OptionalDeps, and on CurseForge these slugs. Without
+# them the addon has Cooking only (its own data); ItemDB alone is about 190 MB.
+optional-dependencies:
   - libprofessiondb
   - libitemdb
 

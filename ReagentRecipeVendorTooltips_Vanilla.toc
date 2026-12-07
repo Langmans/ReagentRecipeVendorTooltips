@@ -5,8 +5,7 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: ReagentRecipeVendorTooltipsDB
-## Dependencies: ProfessionDB, ItemDB
-## OptionalDeps: ShortestPathForever, MoveFast, TomTom
+## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
 

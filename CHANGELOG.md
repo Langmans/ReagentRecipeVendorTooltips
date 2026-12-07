@@ -23,6 +23,6 @@
 - Classic Era too, with its own `.toc` and its own data: professions from the
   skill lines, known recipes from the old profession window. Cooking: 64
   recipes from 76 vendors, from Wowhead's Classic Era database.
-- The other professions' vendor recipes, from ProfessionDB and ItemDB, two
-  addons it now needs installed.
+- The other professions' vendor recipes, with ProfessionDB and ItemDB
+  installed (optional, recommended).
 - English, German, French, Spanish, Korean and Russian.

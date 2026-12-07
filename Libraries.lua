@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- The professions this addon has no data of its own for come from two libraries, separate addons
--- the .toc names as dependencies: LibProfessionDB-1.0 ("ProfessionDB") for the recipes, their
+-- the .toc names as optional dependencies: LibProfessionDB-1.0 ("ProfessionDB") for the recipes, their
 -- reagents, recipe items and the NPCs that sell them, and LibItemDB-1.0 ("ItemDB") for where those
 -- NPCs stand. Both are built per client from the game's and the emulators' databases. A profession
 -- the addon's own Data files cover (Cooking, from Wowhead) keeps that data: on WoW: Forever the
@@ -33,7 +33,7 @@ end
 
 ---Adds to ns.Data every recipe LibProfessionDB knows a vendor and a recipe item for, of the
 ---professions the addon has no data of its own for, with the NPCs that sell them. Called once, on
----ADDON_LOADED: the libraries are dependencies, loaded before this addon.
+---ADDON_LOADED: the libraries are optional dependencies, loaded before this addon when installed.
 function ns.LoadLibraryRecipes()
     ---@type ReagentRecipeVendorTooltipsProfessionDB?
     local professionDB = LibStub("LibProfessionDB-1.0", true)

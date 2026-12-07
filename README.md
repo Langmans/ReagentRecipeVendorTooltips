@@ -12,6 +12,13 @@ you which recipes use it and where the nearest vendor sells each recipe:
 Hold Shift for every vendor of every recipe (up to 10 each, nearest first),
 and for the parts you set to show only with Shift.
 
+> **Recommended: install
+> [ProfessionDB](https://www.curseforge.com/wow/addons/libprofessiondb) and
+> [ItemDB](https://www.curseforge.com/wow/addons/libitemdb).** On its own the
+> addon knows Cooking. With ProfessionDB it knows the vendor recipes of every
+> profession, Alchemy to Tailoring; with ItemDB as well, it shows where those
+> vendors stand, with distance and coordinates.
+
 - **Distance** is as the crow flies, in yards, from where you stand to the
   vendor's nearest spawn point. Vendors on another continent, or anywhere while
   you are in an instance, are listed after those, by zone, without a distance.
@@ -57,9 +64,9 @@ you hovered:
 Made for WoW: Forever (1.60) and Classic Era (1.15). Cooking comes from the
 addon's own data: on Forever 72 recipes from 93 vendors, on Classic Era 64
 recipes from 76 vendors. The other professions' vendor recipes come from two
-addons it needs installed: **ProfessionDB** (LibProfessionDB-1.0) for the
-recipes, their reagents and who sells them, and **ItemDB** (LibItemDB-1.0)
-for where those vendors stand.
+optional addons: **ProfessionDB** (LibProfessionDB-1.0) for the recipes, their
+reagents and who sells them, and **ItemDB** (LibItemDB-1.0) for where those
+vendors stand. Without ItemDB those vendors are listed by name only.
 
 ## Settings
 
@@ -131,9 +138,9 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   ADDON_LOADED). A recipe goes in only when a vendor sells it and it has a
   recipe item; a profession the `Data\` files cover keeps that data, because on
   Forever the libraries borrow Classic and Wrath vendor lists. Both libraries
-  are separate addons (`## Dependencies: ProfessionDB, ItemDB`, CurseForge
-  `required-dependencies` in `.pkgmeta`); they have no public repository to
-  embed from.
+  are separate, optional addons (`## OptionalDeps`, so they load first when
+  installed; CurseForge `optional-dependencies` in `.pkgmeta`); they have no
+  public repository to embed from.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,
