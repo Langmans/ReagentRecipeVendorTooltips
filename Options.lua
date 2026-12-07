@@ -169,6 +169,7 @@ local ROW_LABELS = {
     travelTime = L.ROW_TRAVEL_TIME,
     altFaction = L.ROW_ALT_FACTION,
     otherFaction = L.ROW_OTHER_FACTION,
+    vendorSold = L.ROW_VENDOR_SOLD,
 }
 
 -- The column titles, on a row of their own above the first setting.

@@ -16,7 +16,7 @@ local L, Print = ns.L, ns.Print
 local COMMAND_LIST = {
     "/rrvt route",
     "/rrvt pins",
-    "/rrvt known||altknown||knownby||canlearn||time||altfaction||faction always||shift||off",
+    "/rrvt known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off",
     "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
     "/rrvt recipes on||off",
     "/rrvt knowntime on||off",
@@ -47,6 +47,7 @@ local SETTING_NAMES = {
     travelTime = L.ROW_TRAVEL_TIME,
     altFaction = L.ROW_ALT_FACTION,
     otherFaction = L.ROW_OTHER_FACTION,
+    vendorSold = L.ROW_VENDOR_SOLD,
 }
 
 ---The current settings and the list of commands: the first line with the addon's name, then a line

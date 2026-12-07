@@ -1,6 +1,31 @@
 -- The block in item tooltips: collapsed and with Shift, the visibility settings, and the hooks.
 -- Item 500 is a reagent of four recipes, 501 of one (Fish Stew); see tests/wow.lua.
 
+describe("a reagent vendors sell without a stock limit (LibItemDB)", function()
+    it("shows its block only with Shift by default: the header and the hint", function()
+        local client = NewClient({ itemDB = true }):login()
+        local lines = client:hover(501)
+        assert.same({ "Recipe vendors", "Hold Shift for more" }, { lines[2], lines[3] })
+        assert.equal(3, #lines)
+        client.shift = true
+        assert.truthy(HasLine(client:hover(501), "Fish Stew (50)"))
+    end)
+
+    it("always or never, by /rrvt vendorsold", function()
+        local client = NewClient({ itemDB = true }):login()
+        client:slash("vendorsold always")
+        assert.truthy(HasLine(client:hover(501), "Fish Stew (50)"))
+        client:slash("vendorsold off")
+        client.shift = true
+        assert.equal(1, #client:hover(501))
+    end)
+
+    it("without LibItemDB, or for an item no vendor sells like that, nothing changes", function()
+        assert.truthy(HasLine(NewClient():login():hover(501), "Fish Stew (50)"))
+        assert.truthy(HasLine(NewClient({ itemDB = true }):login():hover(500), "Fish Stew (50)"))
+    end)
+end)
+
 describe("the tooltip block", function()
     it("collapsed: three recipes with their nearest vendor, and the Shift hint", function()
         local lines = NewClient():login():hover(500)

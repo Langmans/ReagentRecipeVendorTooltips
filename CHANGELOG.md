@@ -25,4 +25,6 @@
   recipes from 76 vendors, from Wowhead's Classic Era database.
 - The other professions' vendor recipes, with ProfessionDB and ItemDB
   installed (optional, recommended).
+- Reagents vendors sell without a stock limit, such as Fine Thread, show
+  their block only with Shift (`/rrvt vendorsold`; needs ItemDB).
 - English, German, French, Spanish, Korean and Russian.

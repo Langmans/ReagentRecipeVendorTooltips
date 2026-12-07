@@ -158,6 +158,16 @@ function ns.AddVendorLines(tooltip, itemID)
     ns.lastItemID = itemID
     ns.LoadRecipeItems(recipes)
     local expanded = IsShiftKeyDown() and true or false
+    -- A reagent vendors sell without a stock limit (Fine Thread) is used by dozens of recipes:
+    -- by the vendorSold setting its block waits for Shift, with only the header and the hint.
+    if ns.VendorSold(itemID) and not ns.Visible(ns.db.vendorSold, expanded) then
+        if not ns.Visible(ns.db.vendorSold, true) then return false end
+        showing[tooltip] = itemID
+        tooltip:AddLine(L.HEADER, HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
+        tooltip:AddLine(L.SHIFT_HINT, HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
+        tooltip:Show()
+        return true
+    end
     local max = ns.db.max
     -- `more`: whether Shift would show something that is not shown now, for the hint.
     local shown, more = ns.VisibleRecipes(itemID, expanded)

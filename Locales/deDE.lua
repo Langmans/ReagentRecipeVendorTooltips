@@ -36,6 +36,7 @@ ns.Locales.deDE = {
         ROW_TRAVEL_TIME = "Reisezeit (SPF/MoveFast)",
         ROW_ALT_FACTION = "Händler der Fraktion deiner anderen Charaktere",
         ROW_OTHER_FACTION = "Händler jeder anderen Fraktion",
+        ROW_VENDOR_SOLD = "Reagenzien vom Händler",
 
         STATUS = "Mit Umschalt bis zu %d Händler pro Rezept; bei Rezepten %s; "
             .. "Reisezeit bei bekannten Rezepten %s.",

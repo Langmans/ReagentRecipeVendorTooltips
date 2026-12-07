@@ -121,11 +121,15 @@ function FakeProfessionDB(onlyHidden)
 end
 
 -- LibItemDB-1.0 knowing where NPC 30 stands: two spawns in Elwynn Forest and a dungeon place, which
--- has no map position. NPC 31 it does not know.
+-- has no map position. NPC 31 it does not know. A vendor sells item 501 (Fish Stew's reagent)
+-- without a stock limit.
 function FakeItemDB()
     local lib = {}
     function lib:IsReady()
         return true
+    end
+    function lib:GetVendorBasePrice(itemID)
+        return itemID == 501 and 25 or nil
     end
     function lib:GetNpcPlaces(npcID)
         if npcID ~= 30 then return nil end

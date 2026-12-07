@@ -32,6 +32,17 @@ local function Seller(itemDB, seller)
     return npc
 end
 
+---Whether a vendor sells an item without a stock limit, as LibItemDB says (its buy prices cover
+---only those); false without LibItemDB. Asked per tooltip, so it also works for Cooking's reagents
+---without LibProfessionDB.
+---@param itemID number
+---@return boolean
+function ns.VendorSold(itemID)
+    ---@type ReagentRecipeVendorTooltipsItemDB?
+    local itemDB = LibStub("LibItemDB-1.0", true)
+    return itemDB ~= nil and itemDB.GetVendorBasePrice ~= nil and itemDB:GetVendorBasePrice(itemID) ~= nil
+end
+
 ---A recipe's sellers as sales, each NPC added to ns.Data.npcs. With LibItemDB, a seller it has no
 ---place for is left out: a creature borrowed from another expansion that this client lacks, or one
 ---with nowhere to send the player.

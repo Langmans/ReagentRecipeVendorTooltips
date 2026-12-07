@@ -80,6 +80,7 @@ the tooltip, choose **Always**, **With Shift** or **Never**.
 | Travel time (SPF/MoveFast) | Always | `/rrvt time` |
 | Vendors of your other characters' faction | With Shift | `/rrvt altfaction` |
 | Vendors of any other faction | Never | `/rrvt faction` |
+| Reagents sold by vendors (Fine Thread, Mild Spices; needs ItemDB) | With Shift | `/rrvt vendorsold` |
 
 Each command takes `always`, `shift` or `off`. Besides those:
 

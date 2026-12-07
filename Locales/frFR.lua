@@ -36,6 +36,7 @@ ns.Locales.frFR = {
         ROW_TRAVEL_TIME = "Temps de trajet (SPF/MoveFast)",
         ROW_ALT_FACTION = "Vendeurs de la faction de vos autres personnages",
         ROW_OTHER_FACTION = "Vendeurs de toute autre faction",
+        ROW_VENDOR_SOLD = "Composants vendus par les marchands",
 
         STATUS = "Avec Maj jusqu'à %d vendeurs par recette ; sur les recettes %s ; "
             .. "temps de trajet sur les recettes connues %s.",

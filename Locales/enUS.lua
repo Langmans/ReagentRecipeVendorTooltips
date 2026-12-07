@@ -55,6 +55,8 @@ ns.Locales.enUS = {
         ROW_TRAVEL_TIME = "Travel time (SPF/MoveFast)",
         ROW_ALT_FACTION = "Vendors of your other characters' faction",
         ROW_OTHER_FACTION = "Vendors of any other faction",
+        -- A reagent a vendor sells without a stock limit (Fine Thread): its whole block. Needs ItemDB.
+        ROW_VENDOR_SOLD = "Reagents sold by vendors",
 
         -- /rrvt. STATUS: vendors per recipe with Shift, recipe item tooltips on/off, travel time on
         -- known recipes on/off; the matrix rows follow on lines of their own, then COMMANDS and the

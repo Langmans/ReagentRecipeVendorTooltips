@@ -31,6 +31,7 @@ ns.VISIBILITY_SETTINGS = {
     { key = "travelTime", command = "time" },
     { key = "altFaction", command = "altfaction" },
     { key = "otherFaction", command = "faction" },
+    { key = "vendorSold", command = "vendorsold" },
 }
 
 ---@type ReagentRecipeVendorTooltipsSettings
@@ -45,6 +46,7 @@ ns.DEFAULTS = {
     travelTime = "always", -- the travel time on the recipe line (SPF/MoveFast): /rrvt time ...
     altFaction = "shift", -- vendors of a faction only your other characters belong to: /rrvt altfaction ...
     otherFaction = "off", -- vendors of any other faction: /rrvt faction ...
+    vendorSold = "shift", -- the block on a reagent vendors sell without a stock limit: /rrvt vendorsold ...
 }
 
 ---The settings: the defaults until LoadSettings replaces them with the saved table on

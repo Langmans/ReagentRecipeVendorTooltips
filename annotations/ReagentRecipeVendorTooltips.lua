@@ -32,6 +32,7 @@
 ---@field travelTime ReagentRecipeVendorTooltipsVisibility the travel time, SPF/MoveFast (/rrvt time)
 ---@field altFaction ReagentRecipeVendorTooltipsVisibility vendors of another character's faction (/rrvt altfaction)
 ---@field otherFaction ReagentRecipeVendorTooltipsVisibility vendors of any other faction (/rrvt faction)
+---@field vendorSold ReagentRecipeVendorTooltipsVisibility the block on a reagent vendors sell without a stock limit (/rrvt vendorsold)
 ---@field characters table<string, ReagentRecipeVendorTooltipsCharacter>? by "Name-Realm" (Characters.lua)
 
 ---One of the player's characters, as saved.
@@ -106,6 +107,7 @@
 ---The parts of LibItemDB-1.0 (addon "ItemDB") Libraries.lua uses.
 ---@class ReagentRecipeVendorTooltipsItemDB
 ---@field GetNpcPlaces fun(self: ReagentRecipeVendorTooltipsItemDB, npcID: number): ReagentRecipeVendorTooltipsNpcPlaces? MINOR 51 and later
+---@field GetVendorBasePrice? fun(self: ReagentRecipeVendorTooltipsItemDB, itemID: number): number? copper, only for items a vendor sells without a stock limit
 ---@field IsReady fun(self: ReagentRecipeVendorTooltipsItemDB): boolean
 
 ---Where LibItemDB says a creature stands.

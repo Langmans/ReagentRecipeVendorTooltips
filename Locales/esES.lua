@@ -36,6 +36,7 @@ ns.Locales.esES = {
         ROW_TRAVEL_TIME = "Tiempo de viaje (SPF/MoveFast)",
         ROW_ALT_FACTION = "Vendedores de la facción de tus otros personajes",
         ROW_OTHER_FACTION = "Vendedores de cualquier otra facción",
+        ROW_VENDOR_SOLD = "Componentes que venden los vendedores",
 
         STATUS = "Con Mayús hasta %d vendedores por receta; en recetas %s; "
             .. "tiempo de viaje en recetas conocidas %s.",

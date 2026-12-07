@@ -17,7 +17,10 @@ describe("/rrvt", function()
         -- A "|" meant as text is doubled: chat reads "|t", "|a" and the like as escape sequences.
         assert.truthy(Contains(lines, "  /rrvt recipes on||off"))
         assert.truthy(
-            Contains(lines, "  /rrvt known||altknown||knownby||canlearn||time||altfaction||faction always||shift||off")
+            Contains(
+                lines,
+                "  /rrvt known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off"
+            )
         )
         local count = #lines
         client:slash("dance")
@@ -35,6 +38,7 @@ describe("/rrvt", function()
             canlearn = "canLearn",
             altfaction = "altFaction",
             faction = "otherFaction",
+            vendorsold = "vendorSold",
         }
         for command, key in pairs(commands) do
             client:slash(command .. " OFF")

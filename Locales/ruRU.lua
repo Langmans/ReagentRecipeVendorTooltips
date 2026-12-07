@@ -36,6 +36,7 @@ ns.Locales.ruRU = {
         ROW_TRAVEL_TIME = "Время в пути (SPF/MoveFast)",
         ROW_ALT_FACTION = "Продавцы фракции ваших других персонажей",
         ROW_OTHER_FACTION = "Продавцы любой другой фракции",
+        ROW_VENDOR_SOLD = "Реагенты у торговцев",
 
         STATUS = "С Shift до %d продавцов на рецепт; на рецептах %s; время в пути у известных рецептов %s.",
         COMMANDS = "Команды:",
