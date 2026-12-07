@@ -69,6 +69,78 @@ local function Fixture()
     }
 end
 
+-- LibProfessionDB-1.0 with four recipes. Alchemy 200 uses reagent 500 and is sold by NPCs 30 and
+-- 31; Alchemy 201 is taught only by a trainer, 202 is sold but has no recipe item; Cooking 199
+-- would add to the addon's own Cooking data, which wins.
+function FakeProfessionDB()
+    local recipes = {
+        [171] = {
+            [200] = { reagents = { [500] = 2, [510] = 1 }, requiredSkill = 15, craftedItemId = 960 },
+            [201] = { reagents = { [500] = 1 }, requiredSkill = 1, craftedItemId = 961 },
+            [202] = { reagents = { [500] = 1 }, requiredSkill = 40, craftedItemId = 962 },
+        },
+        [185] = { [199] = { reagents = { [500] = 1 }, requiredSkill = 1, craftedItemId = 963 } },
+    }
+    local names = { [200] = "Fiery Tonic", [201] = "Trainer Tonic", [202] = "Itemless Tonic", [199] = "Lib Stew" }
+    local items = { [200] = 950, [201] = 951, [199] = 952 }
+    local sources = {
+        [200] = { vendor = { { id = 30, name = "Brewer Ash" }, { id = 31, name = "Hidden Brewer" }, total = 2 } },
+        [201] = { trainer = { { id = 40, name = "Trainer" }, total = 1 } },
+        [202] = { vendor = { { id = 30, name = "Brewer Ash" }, total = 1 } },
+        [199] = { vendor = { { id = 30, name = "Brewer Ash" }, total = 1 } },
+    }
+    local lib = {}
+    function lib:IsReady()
+        return true
+    end
+    function lib:Iterate()
+        local list = {}
+        for profId, slot in pairs(recipes) do
+            for recipeId, entry in pairs(slot) do
+                list[#list + 1] = { profId, recipeId, entry }
+            end
+        end
+        local i = 0
+        return function()
+            i = i + 1
+            if list[i] then return list[i][1], list[i][2], list[i][3] end
+        end
+    end
+    function lib:GetName(_, recipeId)
+        return names[recipeId]
+    end
+    function lib:GetRecipeItem(spellID)
+        return items[spellID], false
+    end
+    function lib:GetRecipeSources(spellID)
+        return sources[spellID]
+    end
+    return lib
+end
+
+-- LibItemDB-1.0 knowing where NPC 30 stands: two spawns in Elwynn Forest and a dungeon place, which
+-- has no map position. NPC 31 it does not know.
+function FakeItemDB()
+    local lib = {}
+    function lib:IsReady()
+        return true
+    end
+    function lib:GetNpcPlaces(npcID)
+        if npcID ~= 30 then return nil end
+        return {
+            kind = "npc",
+            id = 30,
+            name = "Brewer Ash",
+            side = "H",
+            places = {
+                { uiMapID = 1429, count = 2, points = { { x = 40, y = 60 }, { x = 41, y = 61 } } },
+                { instance = "Deadmines", count = 1 },
+            },
+        }
+    end
+    return lib
+end
+
 -- The professions' names in the client's language (enUS here), by skill line.
 PROFESSION_NAMES = { [185] = "Cooking", [171] = "Alchemy", [129] = "First Aid" }
 
@@ -603,6 +675,11 @@ function NewClient(opts)
         ns.Data.recipes, ns.Data.npcs = fixture.recipes, fixture.npcs
     end
     client.ns = ns
+
+    -- The two libraries the other professions come from, faked through LibStub: opts.professionDB
+    -- and opts.itemDB. LibStub outlives a client, so every client sets or clears both.
+    LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB() or nil
+    LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB() or nil
 
     ---Delivers an event to every frame registered for it.
     function client:fire(event, ...)

@@ -279,6 +279,7 @@ function frame:ADDON_LOADED(name)
     if name ~= ADDON_NAME then return end
     self:UnregisterEvent("ADDON_LOADED")
     ns.LoadSettings()
+    ns.LoadLibraryRecipes()
     ns.LoadCharacter()
     ns.HookTooltips()
     for _, event in ipairs({
