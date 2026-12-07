@@ -44,6 +44,21 @@ describe("this character", function()
         assert.equal("table", type(characters["Mira-Camelot"].known))
     end)
 
+    it("waits for the realm when the client has none yet at load, as Forever's sometimes", function()
+        local client = NewClient({
+            savedDB = { characters = { ["Kaldor-"] = { name = "Kaldor", realm = "" }, ["Mira-Camelot"] = Alt("Mira") } },
+        })
+        client.realm = ""
+        client:fire("ADDON_LOADED", "ReagentRecipeVendorTooltips")
+        client.realm = "Camelot"
+        client:fire("PLAYER_LOGIN")
+        assert.equal("Kaldor-Camelot", client.ns.meKey)
+        assert.equal(120, me(client).professions[185].rank)
+        assert.is_nil(Saved().characters["Kaldor-"], "an entry saved without a realm is dropped")
+        local mira = client.ns.CharacterName(Saved().characters["Mira-Camelot"])
+        assert.falsy(mira:find("Camelot", 1, true), "an alt of this realm is named without it")
+    end)
+
     it("professions are read again when skill lines change; a client without the API keeps them", function()
         local client = NewClient():login()
         client.professions = { { 185, 130, 150 }, { 171, 20, 75 } }

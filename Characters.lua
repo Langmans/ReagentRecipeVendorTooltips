@@ -37,19 +37,28 @@ end
 
 ---Creates or repairs this character's entry, drops entries without a name and realm, and gives
 ---every entry its professions and known tables. Called on ADDON_LOADED, after LoadSettings.
+---Forever's client sometimes has no realm name yet at ADDON_LOADED: this character then gets an
+---entry that is not saved (ns.meKey nil), and PLAYER_LOGIN calls this again.
 function ns.LoadCharacter()
     local characters = ns.Characters()
     for key, character in pairs(characters) do
-        if type(character) ~= "table" or type(character.name) ~= "string" or type(character.realm) ~= "string" then
+        if
+            type(character) ~= "table"
+            or type(character.name) ~= "string"
+            or type(character.realm) ~= "string"
+            or character.realm == ""
+        then
             characters[key] = nil
         else
             if type(character.professions) ~= "table" then character.professions = {} end
             if type(character.known) ~= "table" then character.known = {} end
         end
     end
+    ---@type string?
     local key = ns.CharacterKey()
-    local me = characters[key] or { professions = {}, known = {} }
-    characters[key] = me
+    if GetRealmName() == "" then key = nil end
+    local me = key and characters[key] or { professions = {}, known = {} }
+    if key then characters[key] = me end
     me.name = ns.PlayerName()
     me.realm = GetRealmName()
     local _, class = UnitClass("player")
