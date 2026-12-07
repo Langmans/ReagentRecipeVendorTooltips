@@ -1,5 +1,12 @@
 # Reagent Recipe Vendor Tooltips
 
+[![CI](https://github.com/Langmans/ReagentRecipeVendorTooltips/actions/workflows/ci.yml/badge.svg)](https://github.com/Langmans/ReagentRecipeVendorTooltips/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Langmans/ReagentRecipeVendorTooltips?include_prereleases)](https://github.com/Langmans/ReagentRecipeVendorTooltips/releases)
+![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
+![WoW: Forever](https://img.shields.io/badge/WoW-Forever%20%2816001%29-c79c6e)
+![Classic Era](https://img.shields.io/badge/WoW-Classic%20Era%20%2811509%29-c79c6e)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/ReagentRecipeVendorTooltips/blob/main/LICENSE)
+
 Hover over a reagent, say Raw Bristle Whisker Catfish, and its tooltip tells
 you which recipes use it and where the nearest vendor sells each recipe. Hold
 Shift for every vendor of every recipe (up to 10 each, nearest first), and for
