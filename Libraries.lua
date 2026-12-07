@@ -5,7 +5,8 @@ local _, ns = ...
 -- reagents, recipe items and the NPCs that sell them, and LibItemDB-1.0 ("ItemDB") for where those
 -- NPCs stand. Both are built per client from the game's and the emulators' databases. A profession
 -- the addon's own Data files cover (Cooking, from Wowhead) keeps that data: on WoW: Forever the
--- libraries borrow Classic and Wrath vendor lists, which miss Forever's own vendors.
+-- libraries borrow Classic's vendors where Forever has no source of its own, and ItemDB places
+-- creatures from Classic's world, so Forever's own vendors have no place there.
 
 -- LibItemDB's `side`: who can talk to a creature. "AH" and "" are both factions.
 local SIDES = { A = "Alliance", H = "Horde" }

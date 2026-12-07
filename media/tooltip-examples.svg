@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 800" width="880" height="800" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>Example tooltips without and with Shift: Raw Bristle Whisker Catfish, Fine Thread, Heavy Leather</title>
+  <defs>
+    <linearGradient id="tt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1028" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#050918" stop-opacity="0.96"/>
+    </linearGradient>
+    <style>
+      .box { fill: url(#tt); stroke: #8c8c8c; stroke-width: 2; }
+      .item { fill: #ffffff; font-size: 14px; }
+      .head { fill: #ffd100; }
+      .recipe { fill: #ffffff; }
+      .vendor { fill: #e6e6e6; }
+      .place { fill: #999999; text-anchor: end; }
+      .hint { fill: #808080; }
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .note { fill: #8a8fa3; font-size: 11px; }
+      .icon { stroke: #000000; stroke-opacity: 0.6; }
+    </style>
+  </defs>
+  <rect width="880" height="800" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="36">Without Shift</text>
+  <text class="col" x="450" y="36">With Shift</text>
+
+  <!-- Raw Bristle Whisker Catfish: Cooking, the addon's own data -->
+  <rect class="box" x="20" y="56" width="410" height="112" rx="4"/>
+  <text class="item" x="32" y="78">Raw Bristle Whisker Catfish</text>
+  <text class="head" x="32" y="96">Recipe vendors</text>
+  <rect class="icon" x="32" y="104" width="13" height="13" rx="2" fill="#b87a3a"/>
+  <text class="recipe" x="50" y="114">Bristle Whisker Catfish (100)</text>
+  <text class="vendor" x="44" y="132">Catherine Leland</text>
+  <text class="place" x="418" y="132">Stormwind City 45.8, 58.2, 150 yd</text>
+  <text class="hint" x="32" y="150">Hold Shift for more</text>
+
+  <rect class="box" x="450" y="56" width="410" height="130" rx="4"/>
+  <text class="item" x="462" y="78">Raw Bristle Whisker Catfish</text>
+  <text class="head" x="462" y="96">Recipe vendors</text>
+  <rect class="icon" x="462" y="104" width="13" height="13" rx="2" fill="#b87a3a"/>
+  <text class="recipe" x="480" y="114">Bristle Whisker Catfish (100)</text>
+  <text class="vendor" x="474" y="132">Catherine Leland</text>
+  <text class="place" x="848" y="132">Stormwind City 45.8, 58.2, 150 yd</text>
+  <text class="vendor" x="474" y="150">Lindea Rabonne</text>
+  <text class="place" x="848" y="150">Hillsbrad Foothills 50.4, 61.0, 2900 yd</text>
+  <text class="vendor" x="474" y="168">Kilxx</text>
+  <text class="place" x="848" y="168">The Barrens 62.8, 38.2</text>
+
+  <!-- Fine Thread: Tailoring and Leatherworking, from ProfessionDB + ItemDB -->
+  <rect class="box" x="20" y="214" width="410" height="184" rx="4"/>
+  <text class="item" x="32" y="236">Fine Thread</text>
+  <text class="head" x="32" y="254">Recipe vendors</text>
+  <rect class="icon" x="32" y="262" width="13" height="13" rx="2" fill="#a83a3a"/>
+  <text class="recipe" x="50" y="272">Red Linen Bag (70)</text>
+  <text class="vendor" x="44" y="290">Gina MacGregor</text>
+  <text class="place" x="418" y="290">Westfall 57.6, 54.1, 1650 yd</text>
+  <rect class="icon" x="32" y="298" width="13" height="13" rx="2" fill="#4f7a5a"/>
+  <text class="recipe" x="50" y="308">Murloc Scale Belt (90)</text>
+  <text class="vendor" x="44" y="326">Gina MacGregor</text>
+  <text class="place" x="418" y="326">Westfall 57.6, 54.1, 1650 yd</text>
+  <rect class="icon" x="32" y="334" width="13" height="13" rx="2" fill="#6a4f8a"/>
+  <text class="recipe" x="50" y="344">Deviate Scale Cloak (90)</text>
+  <text class="vendor" x="44" y="362">Kalldan Felmoon</text>
+  <text class="place" x="418" y="362">The Barrens 45.9, 35.7</text>
+  <text class="hint" x="32" y="380">Hold Shift for more</text>
+
+  <rect class="box" x="450" y="214" width="410" height="274" rx="4"/>
+  <text class="item" x="462" y="236">Fine Thread</text>
+  <text class="head" x="462" y="254">Recipe vendors</text>
+  <rect class="icon" x="462" y="262" width="13" height="13" rx="2" fill="#a83a3a"/>
+  <text class="recipe" x="480" y="272">Red Linen Bag (70)</text>
+  <text class="vendor" x="474" y="290">Gina MacGregor</text>
+  <text class="place" x="848" y="290">Westfall 57.6, 54.1, 1650 yd</text>
+  <text class="vendor" x="474" y="308">Valdaron</text>
+  <text class="place" x="848" y="308">Darkshore 38.2, 40.6</text>
+  <rect class="icon" x="462" y="316" width="13" height="13" rx="2" fill="#4f7a5a"/>
+  <text class="recipe" x="480" y="326">Murloc Scale Belt (90)</text>
+  <text class="vendor" x="474" y="344">Gina MacGregor</text>
+  <text class="place" x="848" y="344">Westfall 57.6, 54.1, 1650 yd</text>
+  <text class="vendor" x="474" y="362">Mavralyn</text>
+  <text class="place" x="848" y="362">Darkshore 37.0, 41.2</text>
+  <rect class="icon" x="462" y="370" width="13" height="13" rx="2" fill="#6a4f8a"/>
+  <text class="recipe" x="480" y="380">Deviate Scale Cloak (90)</text>
+  <text class="vendor" x="474" y="398">Kalldan Felmoon</text>
+  <text class="place" x="848" y="398">The Barrens 45.9, 35.7</text>
+  <rect class="icon" x="462" y="406" width="13" height="13" rx="2" fill="#3f6a8a"/>
+  <text class="recipe" x="480" y="416">Murloc Scale Breastplate (95)</text>
+  <text class="vendor" x="474" y="434">Gina MacGregor</text>
+  <text class="place" x="848" y="434">Westfall 57.6, 54.1, 1650 yd</text>
+  <text class="vendor" x="474" y="452">Mavralyn</text>
+  <text class="place" x="848" y="452">Darkshore 37.0, 41.2</text>
+  <text class="hint" x="462" y="470">…</text>
+
+  <!-- Heavy Leather: Engineering, Blacksmithing and more, from ProfessionDB + ItemDB -->
+  <rect class="box" x="20" y="516" width="410" height="184" rx="4"/>
+  <text class="item" x="32" y="538">Heavy Leather</text>
+  <text class="head" x="32" y="556">Recipe vendors</text>
+  <rect class="icon" x="32" y="564" width="13" height="13" rx="2" fill="#3a5fb8"/>
+  <text class="recipe" x="50" y="574">Blue Firework (150)</text>
+  <text class="vendor" x="44" y="592">Darian Singh</text>
+  <text class="place" x="418" y="592">Stormwind City 29.4, 67.8, 60 yd</text>
+  <rect class="icon" x="32" y="600" width="13" height="13" rx="2" fill="#3a9a4a"/>
+  <text class="recipe" x="50" y="610">Green Firework (150)</text>
+  <text class="vendor" x="44" y="628">Crazk Sparks</text>
+  <text class="place" x="418" y="628">Stranglethorn Vale 28.4, 76.7, 2400 yd</text>
+  <rect class="icon" x="32" y="636" width="13" height="13" rx="2" fill="#7a7a82"/>
+  <text class="recipe" x="50" y="646">Solid Iron Maul (155)</text>
+  <text class="vendor" x="44" y="664">Jazzrik</text>
+  <text class="place" x="418" y="664">Badlands 42.5, 52.5, 2300 yd</text>
+  <text class="hint" x="32" y="682">Hold Shift for more</text>
+
+  <rect class="box" x="450" y="516" width="410" height="238" rx="4"/>
+  <text class="item" x="462" y="538">Heavy Leather</text>
+  <text class="head" x="462" y="556">Recipe vendors</text>
+  <rect class="icon" x="462" y="564" width="13" height="13" rx="2" fill="#3a5fb8"/>
+  <text class="recipe" x="480" y="574">Blue Firework (150)</text>
+  <text class="vendor" x="474" y="592">Darian Singh</text>
+  <text class="place" x="848" y="592">Stormwind City 29.4, 67.8, 60 yd</text>
+  <text class="vendor" x="474" y="610">Gearcutter Cogspinner</text>
+  <text class="place" x="848" y="610">Ironforge 67.8, 42.5, 1500 yd</text>
+  <rect class="icon" x="462" y="618" width="13" height="13" rx="2" fill="#3a9a4a"/>
+  <text class="recipe" x="480" y="628">Green Firework (150)</text>
+  <text class="vendor" x="474" y="646">Crazk Sparks</text>
+  <text class="place" x="848" y="646">Stranglethorn Vale 28.4, 76.7, 2400 yd</text>
+  <text class="vendor" x="474" y="664">Gagsprocket</text>
+  <text class="place" x="848" y="664">The Barrens 62.6, 36.3</text>
+  <rect class="icon" x="462" y="672" width="13" height="13" rx="2" fill="#7a7a82"/>
+  <text class="recipe" x="480" y="682">Solid Iron Maul (155)</text>
+  <text class="vendor" x="474" y="700">Jazzrik</text>
+  <text class="place" x="848" y="700">Badlands 42.5, 52.5, 2300 yd</text>
+  <text class="vendor" x="474" y="718">Jannos Ironwill</text>
+  <text class="place" x="848" y="718">Arathi Highlands 46.0, 47.7, 3100 yd</text>
+  <text class="hint" x="462" y="736">…</text>
+
+  <text class="note" x="20" y="776">Classic Era, an Alliance character in Stormwind City; distances depend on where you stand.</text>
+  <text class="note" x="20" y="792">Cooking comes from the addon's own data; Fine Thread and Heavy Leather need ProfessionDB, their places ItemDB.</text>
+</svg>

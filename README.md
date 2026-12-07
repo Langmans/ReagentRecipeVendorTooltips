@@ -1,16 +1,11 @@
 # Reagent Recipe Vendor Tooltips
 
 Hover over a reagent, say Raw Bristle Whisker Catfish, and its tooltip tells
-you which recipes use it and where the nearest vendor sells each recipe:
+you which recipes use it and where the nearest vendor sells each recipe. Hold
+Shift for every vendor of every recipe (up to 10 each, nearest first), and for
+the parts you set to show only with Shift.
 
-> **Recipe vendors**
-> Bristle Whisker Catfish (100)
-> &nbsp;&nbsp;Can learn: Mirabel (85/100)
-> &nbsp;&nbsp;Lindea Rabonne — Hillsbrad Foothills 50.4, 61.0, 320 yd
-> Hold Shift for more
-
-Hold Shift for every vendor of every recipe (up to 10 each, nearest first),
-and for the parts you set to show only with Shift.
+![Tooltips of Raw Bristle Whisker Catfish, Fine Thread and Heavy Leather, without Shift (three recipes, the nearest vendor each) and with Shift (more recipes and vendors).](media/tooltip-examples.svg)
 
 > **Recommended: install
 > [ProfessionDB](https://www.curseforge.com/wow/addons/libprofessiondb) and
@@ -140,7 +135,8 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   LibProfessionDB-1.0 and LibItemDB-1.0 (`ns.LoadLibraryRecipes`, on
   ADDON_LOADED). A recipe goes in only when a vendor sells it and it has a
   recipe item; a profession the `Data\` files cover keeps that data, because on
-  Forever the libraries borrow Classic and Wrath vendor lists. Both libraries
+  Forever the libraries borrow Classic's vendors where Forever has no source
+  of its own, and ItemDB has no place for Forever's own vendors. Both libraries
   are separate, optional addons (`## OptionalDeps`, so they load first when
   installed; CurseForge `optional-dependencies` in `.pkgmeta`); they have no
   public repository to embed from.

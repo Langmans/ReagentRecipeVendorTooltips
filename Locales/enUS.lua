@@ -3,7 +3,7 @@ local _, ns = ...
 -- The fallback locale: every other locale falls back to these strings (see Locale.lua). This file
 -- loads first, so it also creates the table the other locale files add themselves to.
 -- Slash commands stay English in every locale. Recipe, zone and profession names come from the
--- client; vendor names come from Wowhead's English data and stay English.
+-- client; Cooking's vendor names come from Wowhead's English data and stay English.
 ns.Locales = {}
 ns.Locales.enUS = {
     strings = {
