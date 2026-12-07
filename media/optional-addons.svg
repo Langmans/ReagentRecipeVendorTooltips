@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>What ProfessionDB and ItemDB add to Reagent Recipe Vendor Tooltips</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8fa3"/>
+    </marker>
+  </defs>
+  <rect width="900" height="250" rx="12" fill="#14161f"/>
+
+  <!-- On its own -->
+  <rect x="20" y="20" width="250" height="210" rx="8" fill="#0b0f1e" stroke="#5b6075" stroke-width="2"/>
+  <text x="40" y="52" font-size="17" font-weight="600" fill="#ffffff">On its own</text>
+  <text x="40" y="80" font-size="14" fill="#ffd100">Cooking</text>
+  <text x="40" y="108" font-size="13" fill="#d8d8e0">its own recipe data</text>
+  <text x="40" y="130" font-size="13" fill="#d8d8e0">vendors with zone, x/y</text>
+  <text x="40" y="152" font-size="13" fill="#d8d8e0">and distance</text>
+  <text x="40" y="200" font-size="12" fill="#8a8fa3">Reagent Recipe Vendor Tooltips</text>
+
+  <line x1="276" y1="125" x2="318" y2="125" stroke="#8a8fa3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- With ProfessionDB -->
+  <rect x="325" y="20" width="250" height="210" rx="8" fill="#0b0f1e" stroke="#1eff00" stroke-width="2"/>
+  <text x="345" y="52" font-size="17" font-weight="600" fill="#ffffff">+ ProfessionDB</text>
+  <text x="345" y="80" font-size="14" fill="#ffd100">every profession</text>
+  <text x="345" y="108" font-size="13" fill="#d8d8e0">Alchemy, Blacksmithing,</text>
+  <text x="345" y="130" font-size="13" fill="#d8d8e0">Enchanting, Engineering,</text>
+  <text x="345" y="152" font-size="13" fill="#d8d8e0">Leatherworking, Tailoring…</text>
+  <text x="345" y="174" font-size="13" fill="#d8d8e0">vendors by name</text>
+  <text x="345" y="200" font-size="12" fill="#8a8fa3">LibProfessionDB-1.0</text>
+
+  <line x1="581" y1="125" x2="623" y2="125" stroke="#8a8fa3" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- With ItemDB too -->
+  <rect x="630" y="20" width="250" height="210" rx="8" fill="#0b0f1e" stroke="#0070dd" stroke-width="2"/>
+  <text x="650" y="52" font-size="17" font-weight="600" fill="#ffffff">+ ItemDB</text>
+  <text x="650" y="80" font-size="14" fill="#ffd100">where they stand</text>
+  <text x="650" y="108" font-size="13" fill="#d8d8e0">those vendors with zone,</text>
+  <text x="650" y="130" font-size="13" fill="#d8d8e0">x/y and distance, and a</text>
+  <text x="650" y="152" font-size="13" fill="#d8d8e0">route or map pin to them</text>
+  <text x="650" y="200" font-size="12" fill="#8a8fa3">LibItemDB-1.0</text>
+</svg>

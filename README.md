@@ -19,6 +19,8 @@ and for the parts you set to show only with Shift.
 > profession, Alchemy to Tailoring; with ItemDB as well, it shows where those
 > vendors stand, with distance and coordinates.
 
+![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand.](media/optional-addons.svg)
+
 - **Distance** is as the crow flies, in yards, from where you stand to the
   vendor's nearest spawn point. Vendors on another continent, or anywhere while
   you are in an instance, are listed after those, by zone, without a distance.
@@ -103,8 +105,9 @@ The settings and the characters are saved for the whole account.
 
 The tooltip, the panel and the chat messages follow your game's language:
 English, German, French, Spanish, Korean and Russian. Recipe, zone and
-profession names come from the game itself. Vendor names come from Wowhead
-and stay English.
+profession names come from the game itself. Cooking's vendor names come from
+Wowhead and stay English; the other professions' vendors are named by ItemDB,
+in your language where it has one, else in English.
 
 ## License
 
