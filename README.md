@@ -134,7 +134,9 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Libraries.lua` — the professions without data of their own, from
   LibProfessionDB-1.0 and LibItemDB-1.0 (`ns.LoadLibraryRecipes`, on
   ADDON_LOADED). A recipe goes in only when a vendor sells it and it has a
-  recipe item; a profession the `Data\` files cover keeps that data, because on
+  recipe item. With ItemDB, a vendor it has no place for is left out (a
+  creature borrowed from another expansion, or one with nowhere to go), and so
+  is a recipe left without vendors; a profession the `Data\` files cover keeps that data, because on
   Forever the libraries borrow Classic's vendors where Forever has no source
   of its own, and ItemDB has no place for Forever's own vendors. Both libraries
   are separate, optional addons (`## OptionalDeps`, so they load first when

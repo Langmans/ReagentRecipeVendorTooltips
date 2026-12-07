@@ -71,8 +71,9 @@ end
 
 -- LibProfessionDB-1.0 with four recipes. Alchemy 200 uses reagent 500 and is sold by NPCs 30 and
 -- 31; Alchemy 201 is taught only by a trainer, 202 is sold but has no recipe item; Cooking 199
--- would add to the addon's own Cooking data, which wins.
-function FakeProfessionDB()
+-- would add to the addon's own Cooking data, which wins. `onlyHidden`: 200 sold by NPC 31 alone,
+-- which LibItemDB has no place for.
+function FakeProfessionDB(onlyHidden)
     local recipes = {
         [171] = {
             [200] = { reagents = { [500] = 2, [510] = 1 }, requiredSkill = 15, craftedItemId = 960 },
@@ -89,6 +90,7 @@ function FakeProfessionDB()
         [202] = { vendor = { { id = 30, name = "Brewer Ash" }, total = 1 } },
         [199] = { vendor = { { id = 30, name = "Brewer Ash" }, total = 1 } },
     }
+    if onlyHidden then sources[200] = { vendor = { { id = 31, name = "Hidden Brewer" }, total = 1 } } end
     local lib = {}
     function lib:IsReady()
         return true
@@ -678,7 +680,7 @@ function NewClient(opts)
 
     -- The two libraries the other professions come from, faked through LibStub: opts.professionDB
     -- and opts.itemDB. LibStub outlives a client, so every client sets or clears both.
-    LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB() or nil
+    LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB(opts.onlyHiddenSellers) or nil
     LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB() or nil
 
     ---Delivers an event to every frame registered for it.

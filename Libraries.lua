@@ -32,6 +32,26 @@ local function Seller(itemDB, seller)
     return npc
 end
 
+---A recipe's sellers as sales, each NPC added to ns.Data.npcs. With LibItemDB, a seller it has no
+---place for is left out: a creature borrowed from another expansion that this client lacks, or one
+---with nowhere to send the player.
+---@param itemDB ReagentRecipeVendorTooltipsItemDB?
+---@param sellers ReagentRecipeVendorTooltipsRecipeSource[]
+---@return ReagentRecipeVendorTooltipsSale[]
+local function Vendors(itemDB, sellers)
+    local npcs = ns.Data.npcs
+    ---@type ReagentRecipeVendorTooltipsSale[]
+    local vendors = {}
+    for _, seller in ipairs(sellers) do
+        local npc = npcs[seller.id] or Seller(itemDB, seller)
+        if not itemDB or #npc.spawns > 0 or npc.summonedBy then
+            npcs[seller.id] = npc
+            vendors[#vendors + 1] = { npc = seller.id }
+        end
+    end
+    return vendors
+end
+
 ---Adds to ns.Data every recipe LibProfessionDB knows a vendor and a recipe item for, of the
 ---professions the addon has no data of its own for, with the NPCs that sell them. Called once, on
 ---ADDON_LOADED: the libraries are optional dependencies, loaded before this addon when installed.
@@ -55,19 +75,14 @@ function ns.LoadLibraryRecipes()
         local item = not own[profId] and not recipes[recipeId] and professionDB:GetRecipeItem(recipeId)
         local sources = item and professionDB:GetRecipeSources(recipeId)
         local sellers = sources and sources.vendor
-        if item and sellers and entry.reagents then
+        local vendors = item and sellers and entry.reagents and Vendors(itemDB, sellers)
+        if vendors and #vendors > 0 then
             ---@type number[]
             local reagents = {}
             for reagent in pairs(entry.reagents) do
                 reagents[#reagents + 1] = reagent
             end
             table.sort(reagents)
-            ---@type ReagentRecipeVendorTooltipsSale[]
-            local vendors = {}
-            for i, seller in ipairs(sellers) do
-                vendors[i] = { npc = seller.id }
-                npcs[seller.id] = npcs[seller.id] or Seller(itemDB, seller)
-            end
             recipes[recipeId] = {
                 name = professionDB:GetName(profId, recipeId) or entry.name or ("Recipe " .. recipeId),
                 skill = profId,

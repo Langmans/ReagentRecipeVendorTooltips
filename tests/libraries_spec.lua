@@ -12,7 +12,7 @@ describe("recipes from the libraries", function()
         assert.equal(950, recipe.item)
         assert.equal(960, recipe.creates)
         assert.same({ 500, 510 }, recipe.reagents)
-        assert.same({ { npc = 30 }, { npc = 31 } }, recipe.vendors)
+        assert.same({ { npc = 30 } }, recipe.vendors)
     end)
 
     it("places the vendors where LibItemDB says they stand, by their faction", function()
@@ -21,7 +21,12 @@ describe("recipes from the libraries", function()
         assert.equal("Brewer Ash", npc.name)
         assert.equal("Horde", npc.side)
         assert.same({ { 1429, 40, 60 }, { 1429, 41, 61 } }, npc.spawns, "the dungeon place has no map position")
-        assert.same({ name = "Hidden Brewer", spawns = {} }, ns.Data.npcs[31], "a vendor LibItemDB has no place for")
+        assert.is_nil(ns.Data.npcs[31], "a vendor LibItemDB has no place for: not in this client, or nowhere to go")
+    end)
+
+    it("leaves out a recipe whose vendors all have no place", function()
+        local ns = NewClient({ professionDB = true, itemDB = true, onlyHiddenSellers = true }):login().ns
+        assert.is_nil(ns.Data.recipes[200])
     end)
 
     it("leaves out recipes no vendor sells, recipes without an item, and professions it has data for", function()
