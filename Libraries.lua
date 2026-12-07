@@ -1,0 +1,81 @@
+local _, ns = ...
+
+-- The professions this addon has no data of its own for come from two libraries, separate addons
+-- the .toc names as dependencies: LibProfessionDB-1.0 ("ProfessionDB") for the recipes, their
+-- reagents, recipe items and the NPCs that sell them, and LibItemDB-1.0 ("ItemDB") for where those
+-- NPCs stand. Both are built per client from the game's and the emulators' databases. A profession
+-- the addon's own Data files cover (Cooking, from Wowhead) keeps that data: on WoW: Forever the
+-- libraries borrow Classic and Wrath vendor lists, which miss Forever's own vendors.
+
+-- LibItemDB's `side`: who can talk to a creature. "AH" and "" are both factions.
+local SIDES = { A = "Alliance", H = "Horde" }
+
+---An NPC that sells a recipe, placed where LibItemDB says it stands: every point of every zone
+---as a spawn { uiMapID, x, y } in percent. A dungeon place has no map position and is left out.
+---@param itemDB ReagentRecipeVendorTooltipsItemDB?
+---@param seller ReagentRecipeVendorTooltipsRecipeSource
+---@return ReagentRecipeVendorTooltipsNPC
+local function Seller(itemDB, seller)
+    local row = itemDB and itemDB:GetNpcPlaces(seller.id)
+    ---@type ReagentRecipeVendorTooltipsNPC
+    local npc = { name = row and row.name or seller.name or ("NPC #" .. seller.id), spawns = {} }
+    if not row then return npc end
+    npc.side = SIDES[row.side]
+    for _, place in ipairs(row.places) do
+        if place.uiMapID and place.points then
+            for _, point in ipairs(place.points) do
+                npc.spawns[#npc.spawns + 1] = { place.uiMapID, point.x, point.y }
+            end
+        end
+    end
+    return npc
+end
+
+---Adds to ns.Data every recipe LibProfessionDB knows a vendor and a recipe item for, of the
+---professions the addon has no data of its own for, with the NPCs that sell them. Called once, on
+---ADDON_LOADED: the libraries are dependencies, loaded before this addon.
+function ns.LoadLibraryRecipes()
+    ---@type ReagentRecipeVendorTooltipsProfessionDB?
+    local professionDB = LibStub("LibProfessionDB-1.0", true)
+    if not professionDB or not professionDB.GetRecipeSources or not professionDB:IsReady() then return end
+    ---@type ReagentRecipeVendorTooltipsItemDB?
+    local itemDB = LibStub("LibItemDB-1.0", true)
+    if itemDB and not (itemDB.GetNpcPlaces and itemDB:IsReady()) then itemDB = nil end
+
+    local recipes, npcs = ns.Data.recipes, ns.Data.npcs
+    ---@type table<number, true>
+    local own = {}
+    for _, recipe in pairs(recipes) do
+        own[recipe.skill] = true
+    end
+    ---@type fun(): number, number, ReagentRecipeVendorTooltipsProfessionRecipe
+    local nextRecipe = professionDB:Iterate()
+    for profId, recipeId, entry in nextRecipe do
+        local item = not own[profId] and not recipes[recipeId] and professionDB:GetRecipeItem(recipeId)
+        local sources = item and professionDB:GetRecipeSources(recipeId)
+        local sellers = sources and sources.vendor
+        if item and sellers and entry.reagents then
+            ---@type number[]
+            local reagents = {}
+            for reagent in pairs(entry.reagents) do
+                reagents[#reagents + 1] = reagent
+            end
+            table.sort(reagents)
+            ---@type ReagentRecipeVendorTooltipsSale[]
+            local vendors = {}
+            for i, seller in ipairs(sellers) do
+                vendors[i] = { npc = seller.id }
+                npcs[seller.id] = npcs[seller.id] or Seller(itemDB, seller)
+            end
+            recipes[recipeId] = {
+                name = professionDB:GetName(profId, recipeId) or entry.name or ("Recipe " .. recipeId),
+                skill = profId,
+                learnedAt = entry.requiredSkill or 0,
+                item = item,
+                creates = entry.craftedItemId,
+                reagents = reagents,
+                vendors = vendors,
+            }
+        end
+    end
+end

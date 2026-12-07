@@ -54,9 +54,12 @@ you hovered:
   AzerothGPS it becomes a stop on your route. `/rrvt pins` gives these links
   with a route addon too.
 
-Made for WoW: Forever (1.60) and Classic Era (1.15). For now it knows the
-Cooking recipes that vendors sell: on Forever 72 recipes from 93 vendors, on
-Classic Era 64 recipes from 76 vendors.
+Made for WoW: Forever (1.60) and Classic Era (1.15). Cooking comes from the
+addon's own data: on Forever 72 recipes from 93 vendors, on Classic Era 64
+recipes from 76 vendors. The other professions' vendor recipes come from two
+addons it needs installed: **ProfessionDB** (LibProfessionDB-1.0) for the
+recipes, their reagents and who sells them, and **ItemDB** (LibItemDB-1.0)
+for where those vendors stand.
 
 ## Settings
 
@@ -123,6 +126,14 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {} }`.
 - `Data\Forever\Cooking.lua`, `Data\Era\Cooking.lua` — generated, see below.
   One file per profession, one folder per client.
+- `Libraries.lua` — the professions without data of their own, from
+  LibProfessionDB-1.0 and LibItemDB-1.0 (`ns.LoadLibraryRecipes`, on
+  ADDON_LOADED). A recipe goes in only when a vendor sells it and it has a
+  recipe item; a profession the `Data\` files cover keeps that data, because on
+  Forever the libraries borrow Classic and Wrath vendor lists. Both libraries
+  are separate addons (`## Dependencies: ProfessionDB, ItemDB`, CurseForge
+  `required-dependencies` in `.pkgmeta`); they have no public repository to
+  embed from.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,

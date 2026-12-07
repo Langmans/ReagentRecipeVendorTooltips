@@ -60,7 +60,7 @@
 
 ---A recipe that NPCs sell.
 ---@class ReagentRecipeVendorTooltipsRecipe
----@field name string English, from Wowhead; the client's own name is used when it has one
+---@field name string English, from Wowhead or LibProfessionDB; the client's own name is used when it has one
 ---@field skill number the profession's skill line (185 Cooking)
 ---@field learnedAt number the skill it is learned at
 ---@field item number the recipe item that teaches it
@@ -75,10 +75,50 @@
 
 ---A vendor NPC.
 ---@class ReagentRecipeVendorTooltipsNPC
----@field name string English, from Wowhead
+---@field name string from Wowhead (English) or LibItemDB
 ---@field side string? "Alliance" or "Horde" when only that faction can buy; nil for both
 ---@field spawns number[][] { map ID, x, y } per spawn point, x and y in percent
 ---@field summonedBy number? the item a player summons it with; such a vendor has no spawn points
+
+---The parts of LibProfessionDB-1.0 (addon "ProfessionDB") Libraries.lua uses.
+---@class ReagentRecipeVendorTooltipsProfessionDB
+---@field GetRecipeSources? fun(self: ReagentRecipeVendorTooltipsProfessionDB, spellID: number): ReagentRecipeVendorTooltipsRecipeSources?
+---@field IsReady fun(self: ReagentRecipeVendorTooltipsProfessionDB): boolean
+---@field Iterate fun(self: ReagentRecipeVendorTooltipsProfessionDB, profId?: number): (fun(): number, number, ReagentRecipeVendorTooltipsProfessionRecipe)
+---@field GetName fun(self: ReagentRecipeVendorTooltipsProfessionDB, profId: number, recipeId: number): string?
+---@field GetRecipeItem fun(self: ReagentRecipeVendorTooltipsProfessionDB, spellID: number): number?, boolean
+
+---A recipe in LibProfessionDB.
+---@class ReagentRecipeVendorTooltipsProfessionRecipe
+---@field name? string
+---@field reagents? table<number, number> item ID -> count
+---@field requiredSkill? number
+---@field craftedItemId? number
+
+---Where LibProfessionDB says a recipe comes from, by kind; only `vendor` is read.
+---@class ReagentRecipeVendorTooltipsRecipeSources
+---@field vendor? ReagentRecipeVendorTooltipsRecipeSource[]
+
+---@class ReagentRecipeVendorTooltipsRecipeSource
+---@field id number the NPC ID
+---@field name? string English
+
+---The parts of LibItemDB-1.0 (addon "ItemDB") Libraries.lua uses.
+---@class ReagentRecipeVendorTooltipsItemDB
+---@field GetNpcPlaces fun(self: ReagentRecipeVendorTooltipsItemDB, npcID: number): ReagentRecipeVendorTooltipsNpcPlaces? MINOR 51 and later
+---@field IsReady fun(self: ReagentRecipeVendorTooltipsItemDB): boolean
+
+---Where LibItemDB says a creature stands.
+---@class ReagentRecipeVendorTooltipsNpcPlaces
+---@field name? string the client's language where LibItemDB has it, else English
+---@field side? string "A", "H", "AH" or ""
+---@field places ReagentRecipeVendorTooltipsNpcPlace[]
+
+---One zone (uiMapID with up to three points, 0 to 100) or a dungeon (instance).
+---@class ReagentRecipeVendorTooltipsNpcPlace
+---@field uiMapID? number
+---@field points? {x: number, y: number}[]
+---@field instance? string
 
 ---A point in world coordinates (Vendors.lua).
 ---@class ReagentRecipeVendorTooltipsPoint

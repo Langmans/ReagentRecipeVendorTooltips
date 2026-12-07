@@ -13,6 +13,12 @@ externals:
     url: https://github.com/Langmans/LibGoThere-1.0.git
     commit: 510d0318645d1a2ce01d159c761d3b5da9567d53
 
+# ProfessionDB and ItemDB (LibProfessionDB-1.0, LibItemDB-1.0) have no public repository to fetch
+# from, so they are separate addons: the .toc's Dependencies, and on CurseForge these slugs.
+required-dependencies:
+  - libprofessiondb
+  - libitemdb
+
 # Release notes come from this file instead of the commit log, so commit
 # bodies and trailers stay out of the CurseForge page.
 manual-changelog:
