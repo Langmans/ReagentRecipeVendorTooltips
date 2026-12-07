@@ -8,6 +8,7 @@
 ## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
+## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips
 
 Libs\LibStub\LibStub.lua
 Libs\LibGoThere-1.0\lib.xml

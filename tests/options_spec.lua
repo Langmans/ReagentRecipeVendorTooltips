@@ -4,11 +4,7 @@ describe("the options panel", function()
     it("is registered with the addon's name and shows the .toc's details", function()
         local client = NewClient():login()
         assert.equal("Reagent Recipe Vendor Tooltips", client.categories[1].name)
-        local about = false
-        for _, frame in ipairs(client.frames) do
-            if frame.kind == "EditBox" then about = true end
-        end
-        assert.equal(false, about, "no website box without X-Website")
+        assert.equal("https://github.com/Langmans/ReagentRecipeVendorTooltips", client.ns.WebsiteBox.text)
     end)
 
     it("showing it fills every control from the settings", function()

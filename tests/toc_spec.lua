@@ -48,6 +48,11 @@ describe("the .toc files", function()
         assert.are.same({ "Data\\Era\\Cooking.lua" }, era)
     end)
 
+    it("name the repository as the website, which the options panel shows", function()
+        local meta = read("ReagentRecipeVendorTooltips_Forever.toc")
+        assert.truthy(Contains(meta, "## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips"))
+    end)
+
     it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
         local meta, files = read("ReagentRecipeVendorTooltips_Forever.toc")
         assert.truthy(Contains(meta, "## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom"))
