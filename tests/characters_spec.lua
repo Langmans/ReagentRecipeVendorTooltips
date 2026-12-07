@@ -33,6 +33,7 @@ describe("this character", function()
                 characters = {
                     junk = 5,
                     ["NoRealm-X"] = { name = "NoRealm" },
+                    ["Blank-"] = { name = "Blank", realm = "" },
                     ["Mira-Camelot"] = { name = "Mira", realm = "Camelot", professions = "bad" },
                 },
             },
@@ -40,23 +41,32 @@ describe("this character", function()
         local characters = Saved().characters
         assert.is_nil(characters.junk)
         assert.is_nil(characters["NoRealm-X"])
+        assert.is_nil(characters["Blank-"], "a client with realms drops one saved without")
         assert.equal("table", type(characters["Mira-Camelot"].professions))
         assert.equal("table", type(characters["Mira-Camelot"].known))
     end)
 
-    it("waits for the realm when the client has none yet at load, as Forever's sometimes", function()
+    it("on a client without realms (WoW: Forever) is keyed by its name, its old entries merged", function()
         local client = NewClient({
-            savedDB = { characters = { ["Kaldor-"] = { name = "Kaldor", realm = "" }, ["Mira-Camelot"] = Alt("Mira") } },
+            savedDB = {
+                characters = {
+                    ["Kaldor-"] = { name = "Kaldor", realm = "", known = { [9001] = true } },
+                    ["Kaldor-CAMWOW 7"] = Alt("Kaldor", { realm = "CAMWOW 7", known = { [9002] = true } }),
+                    ["Mira-"] = Alt("Mira", { realm = "", professions = { [171] = { rank = 60 } } }),
+                    ["Mira-CAMWOW 7"] = Alt("Mira", { realm = "CAMWOW 7", professions = { [171] = { rank = 30 } } }),
+                },
+            },
         })
         client.realm = ""
-        client:fire("ADDON_LOADED", "ReagentRecipeVendorTooltips")
-        client.realm = "Camelot"
-        client:fire("PLAYER_LOGIN")
-        assert.equal("Kaldor-Camelot", client.ns.meKey)
-        assert.equal(120, me(client).professions[185].rank)
-        assert.is_nil(Saved().characters["Kaldor-"], "an entry saved without a realm is dropped")
-        local mira = client.ns.CharacterName(Saved().characters["Mira-Camelot"])
-        assert.falsy(mira:find("Camelot", 1, true), "an alt of this realm is named without it")
+        client:login()
+        local characters = Saved().characters
+        assert.equal("Kaldor", client.ns.meKey)
+        assert.same({ "Kaldor", "Mira" }, Keys(characters))
+        assert.is_true(characters.Kaldor.known[9001] and characters.Kaldor.known[9002], "known by either entry")
+        assert.equal(120, characters.Kaldor.professions[185].rank)
+        assert.equal(60, characters.Mira.professions[171].rank, "the higher skill")
+        assert.equal("", characters.Mira.realm)
+        assert.equal("Mira", client.ns.CharacterName(characters.Mira), "no realm behind the name")
     end)
 
     it("professions are read again when skill lines change; a client without the API keeps them", function()

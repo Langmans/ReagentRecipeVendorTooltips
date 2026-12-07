@@ -153,7 +153,10 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 
 `ReagentRecipeVendorTooltipsDB` holds the settings (only those that differ
 from their default; `ns.db` reads the rest through a metatable) and
-`characters`, keyed `"Name-Realm"`.
+`characters`, keyed `"Name-Realm"`. WoW: Forever has no realms for addons
+(`GetRealmName()` returns `""`; players are grouped by ruleset and a full name
+is unique in the region), so there the key is the name alone and entries saved
+under a realm are merged into it at load.
 
 ### The data
 

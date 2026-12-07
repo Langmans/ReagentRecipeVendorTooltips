@@ -299,7 +299,6 @@ end
 
 -- The professions are known by now, and the spellbook says which recipes it holds.
 function frame:PLAYER_LOGIN()
-    if not ns.meKey then ns.LoadCharacter() end
     ns.ReadProfessions()
     ns.ScanSpellbook()
 end

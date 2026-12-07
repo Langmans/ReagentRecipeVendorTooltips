@@ -660,6 +660,16 @@ function Contains(list, value)
 end
 
 ---Whether a list of tooltip lines has one containing `text`.
+---A table's keys, sorted.
+function Keys(map)
+    local keys = {}
+    for key in pairs(map) do
+        keys[#keys + 1] = key
+    end
+    table.sort(keys)
+    return keys
+end
+
 function HasLine(lines, text)
     for _, line in ipairs(lines) do
         if line:find(text, 1, true) then return true end

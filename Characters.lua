@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- What each of the player's characters knows, saved account-wide in ns.db.characters keyed
--- "Name-Realm", so a tooltip on one character can say which of the others knows a recipe or could
+-- "Name-Realm" (the name alone on WoW: Forever, see CharacterKey), so a tooltip on one character can say which of the others knows a recipe or could
 -- learn it, and which faction's vendors they could buy from.
 --
 -- Per character: name, realm, class file, faction, professions (skill line -> rank and maximum,
@@ -29,36 +29,67 @@ function ns.PlayerName()
     return name .. separator .. surname
 end
 
----The key of the character the player is on.
+---The key of the character the player is on: "Name-Realm", or the name alone on a client without
+---realms. WoW: Forever groups players by ruleset (PvE, PvP, RP) instead of realm and gives addons an
+---empty realm name; a full name is unique in the whole region there.
 ---@return string
 function ns.CharacterKey()
-    return ns.PlayerName() .. "-" .. GetRealmName()
+    local realm = GetRealmName()
+    if realm == "" then return ns.PlayerName() end
+    return ns.PlayerName() .. "-" .. realm
 end
 
----Creates or repairs this character's entry, drops entries without a name and realm, and gives
----every entry its professions and known tables. Called on ADDON_LOADED, after LoadSettings.
----Forever's client sometimes has no realm name yet at ADDON_LOADED: this character then gets an
----entry that is not saved (ns.meKey nil), and PLAYER_LOGIN calls this again.
+---Folds a saved entry into another one of the same character: known by either, the higher skill.
+---@param into ReagentRecipeVendorTooltipsCharacter
+---@param from ReagentRecipeVendorTooltipsCharacter
+local function Merge(into, from)
+    for recipeID, known in pairs(from.known) do
+        if known then into.known[recipeID] = true end
+    end
+    for skill, profession in pairs(from.professions) do
+        local kept = into.professions[skill]
+        if not kept or kept.rank < profession.rank then into.professions[skill] = profession end
+    end
+end
+
+---Creates or repairs this character's entry, drops broken entries, and gives every entry its
+---professions and known tables. Called on ADDON_LOADED, after LoadSettings. On a client without
+---realms every entry is keyed by its name, so entries saved under a realm merge into one.
 function ns.LoadCharacter()
     local characters = ns.Characters()
+    local realmless = GetRealmName() == ""
+    ---@type string[]
+    local keys = {}
     for key, character in pairs(characters) do
         if
             type(character) ~= "table"
             or type(character.name) ~= "string"
             or type(character.realm) ~= "string"
-            or character.realm == ""
+            or (character.realm == "" and not realmless)
         then
             characters[key] = nil
         else
             if type(character.professions) ~= "table" then character.professions = {} end
             if type(character.known) ~= "table" then character.known = {} end
+            keys[#keys + 1] = key
         end
     end
-    ---@type string?
+    if realmless then
+        for _, key in ipairs(keys) do
+            local character = characters[key]
+            characters[key] = nil
+            character.realm = ""
+            local kept = characters[character.name]
+            if kept then
+                Merge(kept, character)
+            else
+                characters[character.name] = character
+            end
+        end
+    end
     local key = ns.CharacterKey()
-    if GetRealmName() == "" then key = nil end
-    local me = key and characters[key] or { professions = {}, known = {} }
-    if key then characters[key] = me end
+    local me = characters[key] or { professions = {}, known = {} }
+    characters[key] = me
     me.name = ns.PlayerName()
     me.realm = GetRealmName()
     local _, class = UnitClass("player")
