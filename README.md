@@ -112,6 +112,12 @@ profession names come from the game itself. Cooking's vendor names come from
 Wowhead and stay English; the other professions' vendors are named by ItemDB,
 in your language where it has one, else in English.
 
+## See also
+
+[HandyNotes: Learnable Recipes](https://github.com/Langmans/HandyNotes_LearnableRecipes) works
+the other way round: from the map. It puts a pin at every vendor that sells a recipe your
+character can learn now and does not know yet, from the same ProfessionDB and ItemDB data.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
