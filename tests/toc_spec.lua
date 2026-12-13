@@ -55,7 +55,8 @@ describe("the .toc files", function()
 
     it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
         local meta, files = read("ReagentRecipeVendorTooltips_Forever.toc")
-        assert.truthy(Contains(meta, "## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom"))
+        local deps = "## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom, _DebugLog"
+        assert.truthy(Contains(meta, deps))
         for _, line in ipairs(meta) do
             assert.falsy(line:match("^## Dependencies"), "Cooking works without them")
         end

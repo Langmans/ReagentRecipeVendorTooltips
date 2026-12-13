@@ -5,7 +5,7 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: ReagentRecipeVendorTooltipsDB
-## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom
+## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, MoveFast, TomTom, _DebugLog
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips
@@ -21,6 +21,7 @@ Locales\koKR.lua
 Locales\ruRU.lua
 Locale.lua
 Core.lua
+Debug.lua
 Data.lua
 Data\Forever\Cooking.lua
 Libraries.lua

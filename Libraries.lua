@@ -11,6 +11,9 @@ local _, ns = ...
 -- LibItemDB's `side`: who can talk to a creature. "AH" and "" are both factions.
 local SIDES = { A = "Alliance", H = "Horde" }
 
+-- Why the log says a library is not used.
+local UNUSABLE = "not installed, too old or not ready"
+
 ---An NPC that sells a recipe, placed where LibItemDB says it stands: every point of every zone
 ---as a spawn { uiMapID, x, y } in percent. A dungeon place has no map position and is left out.
 ---@param itemDB ReagentRecipeVendorTooltipsItemDB?
@@ -69,10 +72,15 @@ end
 function ns.LoadLibraryRecipes()
     ---@type ReagentRecipeVendorTooltipsProfessionDB?
     local professionDB = LibStub("LibProfessionDB-1.0", true)
-    if not professionDB or not professionDB.GetRecipeSources or not professionDB:IsReady() then return end
+    if not professionDB or not professionDB.GetRecipeSources or not professionDB:IsReady() then
+        ns.Log("data", "ProfessionDB", UNUSABLE)
+        return
+    end
     ---@type ReagentRecipeVendorTooltipsItemDB?
     local itemDB = LibStub("LibItemDB-1.0", true)
     if itemDB and not (itemDB.GetNpcPlaces and itemDB:IsReady()) then itemDB = nil end
+    if not itemDB then ns.Log("data", "ItemDB", UNUSABLE) end
+    local added = 0
 
     local recipes, npcs = ns.Data.recipes, ns.Data.npcs
     ---@type table<number, true>
@@ -103,6 +111,8 @@ function ns.LoadLibraryRecipes()
                 reagents = reagents,
                 vendors = vendors,
             }
+            added = added + 1
         end
     end
+    ns.Log("data", added .. " recipes from ProfessionDB")
 end

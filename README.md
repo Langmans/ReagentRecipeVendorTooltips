@@ -142,6 +142,8 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Core.lua` — the saved settings (`ns.DEFAULTS`, `ns.db`, `ns.LoadSettings`,
   `ns.StripDefaults`), the visibilities (`ns.VISIBILITIES`,
   `ns.VISIBILITY_SETTINGS`, `ns.Visible`), `ns.Print`, `ns.SpellName`.
+- `Debug.lua` — with _DebugLog installed, a log in a tab of its own under
+  `/dl` (`ns.Log`).
 - `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {} }`.
 - `Data\Forever\Cooking.lua`, `Data\Era\Cooking.lua` — generated, see below.
   One file per profession, one folder per client.

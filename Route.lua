@@ -209,9 +209,12 @@ function ns.Route(itemID, pinsOnly)
         return
     end
     local points = Points(recipeIDs)
-    if not pinsOnly and #points > 0 and ROUTERS[Navigator() or ""] then
+    local navigator = not pinsOnly and #points > 0 and Navigator() or ""
+    if ROUTERS[navigator] then
+        ns.Log("route", ("%d places, by %s"):format(#points, navigator))
         GoThere:NavigateNearest(OWNER, points)
         return
     end
+    ns.Log("route", ("map pins for %d recipes"):format(#recipeIDs))
     PrintPins(recipeIDs)
 end

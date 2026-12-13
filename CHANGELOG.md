@@ -28,3 +28,5 @@
 - Reagents vendors sell without a stock limit, such as Fine Thread, show
   their block only with Shift (`/rrvt vendorsold`; needs ItemDB).
 - English, German, French, Spanish, Korean and Russian.
+- With _DebugLog installed, a tab under `/dl` with the recipes ProfessionDB
+  adds and the routes asked for.
