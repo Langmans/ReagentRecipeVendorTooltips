@@ -10,8 +10,9 @@ describe("/rrvt", function()
                 .. "travel time on known recipes off.",
             lines[1]
         )
-        assert.equal("  Recipes this character knows: With Shift", lines[2])
-        assert.equal("  Recipes only another character knows: Always", lines[3])
+        assert.equal("  Cheap recipes on the AH on: up to 100% of the vendor price + 5 silver.", lines[2])
+        assert.equal("  Recipes this character knows: With Shift", lines[3])
+        assert.equal("  Recipes only another character knows: Always", lines[4])
         assert.truthy(Contains(lines, "Commands:"))
         assert.truthy(Contains(lines, "  /rrvt forget <name>"))
         -- A "|" meant as text is doubled: chat reads "|t", "|a" and the like as escape sequences.

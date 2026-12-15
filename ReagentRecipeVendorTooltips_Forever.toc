@@ -27,6 +27,7 @@ Data\Forever\Cooking.lua
 Libraries.lua
 Characters.lua
 Vendors.lua
+Deals.lua
 Tooltip.lua
 Route.lua
 Commands.lua

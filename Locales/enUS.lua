@@ -33,6 +33,9 @@ ns.Locales.enUS = {
         MORE_RECIPES = "%d more recipes",
         -- The travel time to the fastest vendor (Shortest Path Forever or MoveFast), in whole minutes.
         TRAVEL_TIME = "~%d min",
+        -- A recipe item cheaper on the auction house than at its vendor (Deals.lua): the AH price
+        -- and the vendor price, as money.
+        DEAL_LINE = "Cheaper on the AH: %s (vendor %s)",
 
         -- Getting there (Route.lua). PIN_LINE: a vendor, its map pin link, its place.
         MAP_PIN = "Map Pin Location",
@@ -73,6 +76,11 @@ ns.Locales.enUS = {
         RECIPES_OFF = "Only reagents list recipe vendors.",
         TRAVEL_KNOWN_ON = "Recipes you already know show their travel time too.",
         TRAVEL_KNOWN_OFF = "Only recipes you do not know yet show a travel time.",
+        -- /rrvt deals, dealpercent, dealsilver: on or off, the share of the vendor price in
+        -- percent, the silver on top.
+        DEALS_STATUS = "Cheap recipes on the AH %s: up to %d%% of the vendor price + %d silver.",
+        DEALS_ON = "Recipes cheaper on the AH than at their vendor get a gold line in the AH and a tooltip line.",
+        DEALS_OFF = "No gold lines or tooltip lines for recipes cheaper on the AH.",
         -- /rrvt chars: the character's key, its professions with their skill, how many recipes
         -- it knows.
         CHARACTER_LINE = "%s: %s; %d recipes known.",
@@ -102,5 +110,12 @@ ns.Locales.enUS = {
         OPTION_MATRIX = "Show in the tooltip",
         -- Slider title: a whole number.
         OPTION_MAX = "With Shift: up to %d vendors per recipe",
+        OPTION_DEALS = "Cheap recipes on the AH",
+        OPTION_DEALS_NOTE = "A recipe cheaper on the auction house than at its vendor gets a gold line in the "
+            .. "AH's list and a line in its tooltip. Prices come from ItemDB or Auctionator. "
+            .. "Same as /rrvt deals on and off.",
+        -- Slider titles: a whole number.
+        OPTION_DEAL_PERCENT = "Cheap at up to %d%% of the vendor price",
+        OPTION_DEAL_SILVER = "plus %d silver",
     },
 }

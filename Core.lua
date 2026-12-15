@@ -16,6 +16,11 @@ local _, ns = ...
 ---The range of `max`: vendors (and recipes) listed per tooltip with Shift held.
 ns.MAX_LOW, ns.MAX_HIGH = 1, 20
 
+---The ranges of the deal settings (Deals.lua): the share of the vendor price an AH price may be,
+---in percent, and the silver it may cost on top.
+ns.DEAL_PERCENT_LOW, ns.DEAL_PERCENT_HIGH = 50, 150
+ns.DEAL_SILVER_LOW, ns.DEAL_SILVER_HIGH = 0, 100
+
 ---When a part of the tooltip shows: always, only while Shift is held, or never.
 ---@type table<string, true>
 ns.VISIBILITIES = { always = true, shift = true, off = true }
@@ -47,6 +52,9 @@ ns.DEFAULTS = {
     altFaction = "shift", -- vendors of a faction only your other characters belong to: /rrvt altfaction ...
     otherFaction = "off", -- vendors of any other faction: /rrvt faction ...
     vendorSold = "shift", -- the block on a reagent vendors sell without a stock limit: /rrvt vendorsold ...
+    deals = true, -- gold AH lines and a tooltip line for recipes cheaper on the AH: /rrvt deals on|off
+    dealPercent = 100, -- a deal costs at most this share of the vendor price: /rrvt dealpercent <50-150>
+    dealSilver = 5, -- plus this much silver: /rrvt dealsilver <0-100>
 }
 
 ---The settings: the defaults until LoadSettings replaces them with the saved table on
@@ -72,13 +80,22 @@ function ns.SpellName(id)
     return nil
 end
 
----Puts a number in range and makes it whole.
+---Makes a number whole and puts it between low and high.
+---@param value number
+---@param low number
+---@param high number
+---@return number
+function ns.Clamp(value, low, high)
+    ---@type number
+    local clamped = math.min(high, math.max(low, math.floor(value)))
+    return clamped
+end
+
+---Puts a number in the range of `max` and makes it whole.
 ---@param value number
 ---@return number
 function ns.ClampMax(value)
-    ---@type number
-    local clamped = math.min(ns.MAX_HIGH, math.max(ns.MAX_LOW, math.floor(value)))
-    return clamped
+    return ns.Clamp(value, ns.MAX_LOW, ns.MAX_HIGH)
 end
 
 ---Creates or repairs the saved settings and makes them ns.db. Called on ADDON_LOADED, when the
@@ -99,6 +116,8 @@ function ns.LoadSettings()
     if type(db.characters) ~= "table" then db.characters = {} end
     setmetatable(db, { __index = ns.DEFAULTS })
     db.max = ns.ClampMax(db.max)
+    db.dealPercent = ns.Clamp(db.dealPercent, ns.DEAL_PERCENT_LOW, ns.DEAL_PERCENT_HIGH)
+    db.dealSilver = ns.Clamp(db.dealSilver, ns.DEAL_SILVER_LOW, ns.DEAL_SILVER_HIGH)
     ns.db = db
 end
 

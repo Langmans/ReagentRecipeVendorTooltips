@@ -20,6 +20,9 @@ local COMMAND_LIST = {
     "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
     "/rrvt recipes on||off",
     "/rrvt knowntime on||off",
+    "/rrvt deals on||off",
+    "/rrvt dealpercent <" .. ns.DEAL_PERCENT_LOW .. "-" .. ns.DEAL_PERCENT_HIGH .. ">",
+    "/rrvt dealsilver <" .. ns.DEAL_SILVER_LOW .. "-" .. ns.DEAL_SILVER_HIGH .. ">",
     "/rrvt chars",
     "/rrvt forget <name>",
     "/rrvt config",
@@ -50,8 +53,15 @@ local SETTING_NAMES = {
     vendorSold = L.ROW_VENDOR_SOLD,
 }
 
----The current settings and the list of commands: the first line with the addon's name, then a line
----per visibility setting and per command, indented and plain.
+---"Cheap recipes on the AH on: up to 100% of the vendor price + 5 silver."
+---@return string
+local function dealStatus()
+    local db = ns.db
+    return ns.Format("DEALS_STATUS", db.deals and L.STATUS_ON or L.STATUS_OFF, db.dealPercent, db.dealSilver)
+end
+
+---The current settings and the list of commands: the first line with the addon's name, then the
+---deal settings and a line per visibility setting and per command, indented and plain.
 local function status()
     local db = ns.db
     Print(
@@ -62,6 +72,7 @@ local function status()
             db.travelKnown and L.STATUS_ON or L.STATUS_OFF
         )
     )
+    print("  " .. dealStatus())
     for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
         local key = setting.key
         print("  " .. SETTING_NAMES[key] .. ": " .. VISIBILITY_NAMES[db[key]])
@@ -97,7 +108,7 @@ end
 
 ---The command for an on/off setting: set from "on" or "off", answered with one of two locale
 ---entries; any other word shows the status.
----@param key "recipeItems"|"travelKnown" the setting
+---@param key "recipeItems"|"travelKnown"|"deals" the setting
 ---@param onKey string the locale entry answering "on"
 ---@param offKey string the locale entry answering "off"
 ---@return fun(rest: string)
@@ -117,6 +128,30 @@ end
 Commands.recipes = SwitchCommand("recipeItems", "RECIPES_ON", "RECIPES_OFF")
 -- /rrvt knowntime on|off: the travel time on recipes this character knows as well.
 Commands.knowntime = SwitchCommand("travelKnown", "TRAVEL_KNOWN_ON", "TRAVEL_KNOWN_OFF")
+-- /rrvt deals on|off: gold AH lines and a tooltip line for recipes cheaper on the AH (Deals.lua).
+Commands.deals = SwitchCommand("deals", "DEALS_ON", "DEALS_OFF")
+
+---The command for a whole-number deal setting, kept between low and high; answered with the deal
+---status. Anything that is no number shows the status.
+---@param key "dealPercent"|"dealSilver"
+---@param low number
+---@param high number
+---@return fun(rest: string)
+local function DealCommand(key, low, high)
+    ---@param rest string
+    local function command(rest)
+        local value = tonumber(firstWord(rest))
+        if not value then return status() end
+        local db = ns.db
+        db[key] = ns.Clamp(value, low, high)
+        Print(dealStatus())
+    end
+    return command
+end
+
+-- /rrvt dealpercent <50-150> and /rrvt dealsilver <0-100>: how cheap a deal is.
+Commands.dealpercent = DealCommand("dealPercent", ns.DEAL_PERCENT_LOW, ns.DEAL_PERCENT_HIGH)
+Commands.dealsilver = DealCommand("dealSilver", ns.DEAL_SILVER_LOW, ns.DEAL_SILVER_HIGH)
 
 ---/rrvt max <1-20>: how many vendors (and recipes) a tooltip lists with Shift held.
 function Commands.max(rest)

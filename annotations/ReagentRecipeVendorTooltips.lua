@@ -33,6 +33,9 @@
 ---@field altFaction ReagentRecipeVendorTooltipsVisibility vendors of another character's faction (/rrvt altfaction)
 ---@field otherFaction ReagentRecipeVendorTooltipsVisibility vendors of any other faction (/rrvt faction)
 ---@field vendorSold ReagentRecipeVendorTooltipsVisibility the block on a reagent vendors sell without a stock limit (/rrvt vendorsold)
+---@field deals boolean gold AH lines and a tooltip line for recipes cheaper on the AH (/rrvt deals)
+---@field dealPercent number a deal costs at most this share of the vendor price, 50 to 150 (/rrvt dealpercent)
+---@field dealSilver number plus this much silver, 0 to 100 (/rrvt dealsilver)
 ---@field characters table<string, ReagentRecipeVendorTooltipsCharacter>? by "Name-Realm" (Characters.lua)
 
 ---One of the player's characters, as saved.
@@ -108,7 +111,29 @@
 ---@class ReagentRecipeVendorTooltipsItemDB
 ---@field GetNpcPlaces fun(self: ReagentRecipeVendorTooltipsItemDB, npcID: number): ReagentRecipeVendorTooltipsNpcPlaces? MINOR 51 and later
 ---@field GetVendorBasePrice? fun(self: ReagentRecipeVendorTooltipsItemDB, itemID: number): number? copper, only for items a vendor sells without a stock limit
+---@field GetVendorBuyPrice? fun(self: ReagentRecipeVendorTooltipsItemDB, itemID: number): number? copper: a price seen at a merchant (reputation discount included), else Auctionator's vendor cache, else the base price
+---@field GetPrice? fun(self: ReagentRecipeVendorTooltipsItemDB, itemID: number, statistic?: string): number? copper on the AH, from the price source the player picked in ItemDB
 ---@field IsReady fun(self: ReagentRecipeVendorTooltipsItemDB): boolean
+
+---The parts of Auctionator's API v1 Deals.lua uses; the first argument is the caller's name.
+---@class ReagentRecipeVendorTooltipsAuctionatorAPI
+---@field GetAuctionPriceByItemID fun(callerID: string, itemID: number): number?
+---@field GetVendorPriceByItemID fun(callerID: string, itemID: number): number?
+
+---@class ReagentRecipeVendorTooltipsAuctionator
+---@field API {v1: ReagentRecipeVendorTooltipsAuctionatorAPI}?
+
+---@type ReagentRecipeVendorTooltipsAuctionator?
+Auctionator = nil
+
+---A result in the AH's browse list, as its ScrollBox hands each line.
+---@class ReagentRecipeVendorTooltipsBrowseResult
+---@field itemKey {itemID: number}?
+---@field minPrice number? copper
+
+---The browse list's ScrollBox: the part Deals.lua uses.
+---@class ReagentRecipeVendorTooltipsScrollBox
+---@field ForEachFrame fun(self: ReagentRecipeVendorTooltipsScrollBox, fn: fun(line: Frame, rowData: ReagentRecipeVendorTooltipsBrowseResult?))
 
 ---Where LibItemDB says a creature stands.
 ---@class ReagentRecipeVendorTooltipsNpcPlaces

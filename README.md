@@ -45,6 +45,25 @@ the parts you set to show only with Shift.
 - A recipe item's own tooltip (Recipe: Bristle Whisker Catfish) lists where it
   is sold too.
 
+## Cheap recipes on the auction house
+
+A recipe that costs less on the auction house than at its vendor gets a
+**gold line** in the AH's list, and its tooltip says so: "Cheaper on the AH:
+10s (vendor 12s)". By default a deal costs at most the vendor price plus 5
+silver (`/rrvt dealpercent`, `/rrvt dealsilver`). Turn it off with
+`/rrvt deals off`.
+
+- The vendor price comes from **ItemDB**: a price your account saw at the
+  vendor itself (with your reputation discount) when there is one, else the
+  price a Neutral player pays; without ItemDB, from **Auctionator**'s vendor
+  prices. Which faction a vendor belongs to is in no data, so a discount you
+  have but never saw is not counted: lower the percentage to allow for it.
+- The AH line uses the lowest price the AH itself shows. The tooltip uses
+  ItemDB's auction price (whichever price source you picked in ItemDB), else
+  Auctionator's last scan.
+- The gold lines are in WoW: Forever's auction house; Classic Era has only
+  the tooltip line.
+
 ## Getting there
 
 Bind **Route to a recipe vendor of the reagent under the mouse** (Esc >
@@ -95,6 +114,9 @@ Each command takes `always`, `shift` or `off`. Besides those:
 - **Travel time on recipes you know** (`/rrvt knowntime on|off`, default off).
 - **With Shift: up to N vendors per recipe** (`/rrvt max <1-20>`, default 10).
   Also caps how many recipes Shift lists.
+- **Cheap recipes on the AH** (`/rrvt deals on|off`, default on), **Cheap at
+  up to N% of the vendor price** (`/rrvt dealpercent <50-150>`, default 100)
+  and **plus N silver** (`/rrvt dealsilver <0-100>`, default 5).
 - `/rrvt chars` lists the characters the addon remembers, with their
   professions and how many recipes each knows.
 - `/rrvt forget <name>` drops one (a deleted or transferred character). The
@@ -158,6 +180,12 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   are separate, optional addons (`## OptionalDeps`, so they load first when
   installed; CurseForge `optional-dependencies` in `.pkgmeta`); they have no
   public repository to embed from.
+- `Deals.lua` — recipe items cheaper on the AH than at their vendor
+  (`ns.VendorPrice`, `ns.AuctionPrice`, `ns.IsDeal`, `ns.AddDealLine`): a
+  tint on each such line of the AH's browse list, hooked on the ScrollBox's
+  `Update` once `Blizzard_AuctionHouseUI` loads (`ns.HookAuctionHouse`), and a
+  tooltip line. A line is read through its element data, never its cells, so
+  addons that add columns (CaerdonWardrobe) do not matter.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,

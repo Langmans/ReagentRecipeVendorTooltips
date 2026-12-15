@@ -251,7 +251,9 @@ end
 ---@param data {id: number?}?
 local function OnItemData(tooltip, data)
     local itemID = data and data.id
-    if type(itemID) == "number" then ns.AddVendorLines(tooltip, itemID) end
+    if type(itemID) ~= "number" then return end
+    ns.AddDealLine(tooltip, itemID)
+    ns.AddVendorLines(tooltip, itemID)
 end
 
 ---OnTooltipSetItem, for clients without TooltipDataProcessor.
@@ -259,7 +261,9 @@ end
 local function OnTooltipSetItem(tooltip)
     local _, link = tooltip:GetItem()
     local itemID = ItemIDFromLink(link)
-    if itemID then ns.AddVendorLines(tooltip, itemID) end
+    if not itemID then return end
+    ns.AddDealLine(tooltip, itemID)
+    ns.AddVendorLines(tooltip, itemID)
 end
 
 ---@param tooltip GameTooltip
@@ -284,10 +288,12 @@ end
 
 local frame = CreateFrame("Frame")
 
+-- Stays registered after this addon has loaded: the auction house's UI loads only when the AH is
+-- first opened (Deals.lua).
 ---@param name string the addon that finished loading
 function frame:ADDON_LOADED(name)
+    if name == "Blizzard_AuctionHouseUI" then ns.HookAuctionHouse() end
     if name ~= ADDON_NAME then return end
-    self:UnregisterEvent("ADDON_LOADED")
     ns.LoadSettings()
     ns.LoadLibraryRecipes()
     ns.LoadCharacter()

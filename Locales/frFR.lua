@@ -73,5 +73,16 @@ ns.Locales.frFR = {
             .. "connaît déjà. Comme /rrvt knowntime on et off.",
         OPTION_MATRIX = "Afficher dans l'infobulle",
         OPTION_MAX = "Avec Maj : jusqu'à %d vendeurs par recette",
+        DEAL_LINE = "Moins cher à l'HV : %s (vendeur %s)",
+        DEALS_STATUS = "Recettes bon marché à l'HV %s : jusqu'à %d%% du prix du vendeur + %d argent.",
+        DEALS_ON = "Les recettes moins chères à l'HV que chez leur vendeur ont une ligne dorée à l'HV "
+            .. "et une ligne dans l'infobulle.",
+        DEALS_OFF = "Pas de ligne dorée ni de ligne d'infobulle pour les recettes moins chères à l'HV.",
+        OPTION_DEALS = "Recettes bon marché à l'HV",
+        OPTION_DEALS_NOTE = "Une recette moins chère à l'hôtel des ventes que chez son vendeur a une ligne dorée "
+            .. "dans la liste de l'HV et une ligne dans son infobulle. Les prix viennent d'ItemDB ou "
+            .. "d'Auctionator. Comme /rrvt deals on et off.",
+        OPTION_DEAL_PERCENT = "Bon marché jusqu'à %d%% du prix du vendeur",
+        OPTION_DEAL_SILVER = "plus %d argent",
     },
 }

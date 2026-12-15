@@ -73,6 +73,17 @@ ns.Locales.esES = {
             .. "conoce. Igual que /rrvt knowntime on y off.",
         OPTION_MATRIX = "Mostrar en la descripción",
         OPTION_MAX = "Con Mayús: hasta %d vendedores por receta",
+        DEAL_LINE = "Más barata en la casa de subastas: %s (vendedor %s)",
+        DEALS_STATUS = "Recetas baratas en la casa de subastas %s: hasta el %d%% del precio del vendedor + %d de plata.",
+        DEALS_ON = "Las recetas más baratas en la casa de subastas que en su vendedor tienen una línea dorada "
+            .. "en la subasta y una línea en la descripción.",
+        DEALS_OFF = "Sin líneas doradas ni líneas en la descripción para recetas más baratas en la casa de subastas.",
+        OPTION_DEALS = "Recetas baratas en la casa de subastas",
+        OPTION_DEALS_NOTE = "Una receta más barata en la casa de subastas que en su vendedor tiene una línea dorada "
+            .. "en la lista de la subasta y una línea en su descripción. Los precios vienen de ItemDB o "
+            .. "Auctionator. Igual que /rrvt deals on y off.",
+        OPTION_DEAL_PERCENT = "Barata hasta el %d%% del precio del vendedor",
+        OPTION_DEAL_SILVER = "más %d de plata",
     },
 }
 

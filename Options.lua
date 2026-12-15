@@ -5,7 +5,8 @@ local ADDON_NAME, ns = ...
 --     link in the game cannot open a browser) when the .toc names one, and what the addon does;
 --   - the settings: checkboxes for /rrvt recipes and /rrvt knowntime; a matrix with a row per visibility setting
 --     (/rrvt known, altknown, knownby, canlearn, time, altfaction, faction) and a column per
---     visibility (always, with Shift, never); a slider for /rrvt max.
+--     visibility (always, with Shift, never); a slider for /rrvt max; a checkbox for /rrvt deals
+--     and sliders for /rrvt dealpercent and dealsilver.
 -- Everything is filled from ns.db every time the panel is shown, so a change made with /rrvt in
 -- the meantime shows up; a click writes straight to ns.db.
 -- Registered through the Settings API, which every targeted flavor has.
@@ -122,7 +123,7 @@ local function LabelOf(button)
 end
 
 ---A checkbox for one boolean setting, with a line of explanation under it.
----@param key "recipeItems"|"travelKnown"
+---@param key "recipeItems"|"travelKnown"|"deals"
 ---@param label string
 ---@param note string
 ---@return CheckButton
@@ -219,39 +220,55 @@ for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
     ns.MatrixButtons[key] = buttons
 end
 
--- OptionsSliderTemplate's labels have parentKeys on newer clients and only global names
--- ($parentText, ...) on older ones, hence a global name for the slider.
-local SLIDER_NAME = "ReagentRecipeVendorTooltipsMaxSlider"
-local slider = CreateFrame("Slider", SLIDER_NAME, panel, "OptionsSliderTemplate")
--- Room above for the title, which the template puts over the bar.
-Place(slider, 6, 32)
-slider:SetWidth(300)
-slider:SetMinMaxValues(ns.MAX_LOW, ns.MAX_HIGH)
-slider:SetValueStep(1)
-if slider.SetObeyStepOnDrag then slider:SetObeyStepOnDrag(true) end
----@type FontString
-local sliderText = slider.Text or _G[SLIDER_NAME .. "Text"]
----@type FontString
-local lowText = slider.Low or _G[SLIDER_NAME .. "Low"]
----@type FontString
-local highText = slider.High or _G[SLIDER_NAME .. "High"]
-lowText:SetText(tostring(ns.MAX_LOW))
-highText:SetText(tostring(ns.MAX_HIGH))
----@param _ Slider
----@param value number
-local function onValueChanged(_, value)
-    local db = ns.db
-    db.max = ns.ClampMax(value + 0.5)
-    sliderText:SetText(ns.Format("OPTION_MAX", db.max))
+---A slider for one whole-number setting, its title a locale entry with %d for the value.
+---OptionsSliderTemplate's labels have parentKeys on newer clients and only global names
+---($parentText, ...) on older ones, hence a global name per slider, made from the addon's.
+---@param key "max"|"dealPercent"|"dealSilver"
+---@param low number
+---@param high number
+---@param step number
+---@param titleKey string
+---@return Slider
+local function AddSlider(key, low, high, step, titleKey)
+    local name = ADDON_NAME .. key:gsub("^%l", string.upper) .. "Slider"
+    local slider = CreateFrame("Slider", name, panel, "OptionsSliderTemplate")
+    -- Room above for the title, which the template puts over the bar.
+    Place(slider, 6, 32)
+    slider:SetWidth(300)
+    slider:SetMinMaxValues(low, high)
+    slider:SetValueStep(step)
+    if slider.SetObeyStepOnDrag then slider:SetObeyStepOnDrag(true) end
+    ---@type FontString
+    local sliderText = slider.Text or _G[name .. "Text"]
+    ---@type FontString
+    local lowText = slider.Low or _G[name .. "Low"]
+    ---@type FontString
+    local highText = slider.High or _G[name .. "High"]
+    lowText:SetText(tostring(low))
+    highText:SetText(tostring(high))
+    ---@param _ Slider
+    ---@param value number
+    local function onValueChanged(_, value)
+        local db = ns.db
+        db[key] = ns.Clamp(value + 0.5, low, high)
+        sliderText:SetText(ns.Format(titleKey, db[key]))
+    end
+    slider:SetScript("OnValueChanged", onValueChanged)
+    syncs[#syncs + 1] = function()
+        slider:SetValue(ns.db[key])
+        -- SetValue only reports a change; the title must show an unchanged value too.
+        sliderText:SetText(ns.Format(titleKey, ns.db[key]))
+    end
+    return slider
 end
-slider:SetScript("OnValueChanged", onValueChanged)
-syncs[#syncs + 1] = function()
-    slider:SetValue(ns.db.max)
-    -- SetValue only reports a change; the title must show an unchanged value too.
-    sliderText:SetText(ns.Format("OPTION_MAX", ns.db.max))
-end
----@type Slider
-ns.MaxSlider = slider
+
+ns.MaxSlider = AddSlider("max", ns.MAX_LOW, ns.MAX_HIGH, 1, "OPTION_MAX")
+
+-- Recipes cheaper on the AH (Deals.lua): on or off, and how cheap.
+---@type CheckButton
+ns.DealsBox = AddCheckbox("deals", L.OPTION_DEALS, L.OPTION_DEALS_NOTE)
+ns.DealPercentSlider = AddSlider("dealPercent", ns.DEAL_PERCENT_LOW, ns.DEAL_PERCENT_HIGH, 5, "OPTION_DEAL_PERCENT")
+ns.DealSilverSlider = AddSlider("dealSilver", ns.DEAL_SILVER_LOW, ns.DEAL_SILVER_HIGH, 1, "OPTION_DEAL_SILVER")
 
 -- Fills every control. The settings window calls a canvas frame's OnRefresh each time it shows
 -- it; OnShow alone is not enough, since showing a frame that is already shown (the canvas was up

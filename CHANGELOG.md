@@ -6,6 +6,10 @@
   vendor: zone, map coordinates and the distance as the crow flies. Hold
   Shift for up to 10 vendors per recipe (`/rrvt max`).
 - A recipe item's own tooltip lists its vendors too (`/rrvt recipes`).
+- Recipes cheaper on the auction house than at their vendor get a gold line
+  in the AH (Forever) and a tooltip line; by default at most the vendor price
+  plus 5 silver (`/rrvt deals`, `dealpercent`, `dealsilver`). Prices from
+  ItemDB or Auctionator.
 - Each recipe's line starts with the icon of the dish it makes.
 - Remembers what each of your characters knows. Recipes you know hide until
   Shift; "Known by" and "Can learn" lines name your other characters, with

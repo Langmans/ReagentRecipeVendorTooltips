@@ -122,14 +122,29 @@ end
 
 -- LibItemDB-1.0 knowing where NPC 30 stands: two spawns in Elwynn Forest and a dungeon place, which
 -- has no map position. NPC 31 it does not know. A vendor sells item 501 (Fish Stew's reagent)
--- without a stock limit.
-function FakeItemDB()
+-- without a stock limit, and recipe item 900 (Fish Stew) for 16s; GetVendorBuyPrice, absent with
+-- `oldBuyPrice`, knows 900 for 12s, as seen at a merchant with a reputation discount. GetPrice, its
+-- auction price from whichever source the player picked, answers from `auctionPrices`
+-- ({ itemID = copper }); without that table it is absent, as before MINOR 26.
+function FakeItemDB(oldBuyPrice, auctionPrices)
     local lib = {}
     function lib:IsReady()
         return true
     end
+    if auctionPrices then
+        function lib:GetPrice(itemID)
+            return auctionPrices[itemID], auctionPrices[itemID] and { source = "auctionator" }
+        end
+    end
+    local basePrices = { [501] = 25, [900] = 1600 }
     function lib:GetVendorBasePrice(itemID)
-        return itemID == 501 and 25 or nil
+        return basePrices[itemID]
+    end
+    if not oldBuyPrice then
+        function lib:GetVendorBuyPrice(itemID)
+            if itemID == 900 then return 1200, { source = "merchant" } end
+            return basePrices[itemID], { source = "vendor-static" }
+        end
     end
     function lib:GetNpcPlaces(npcID)
         if npcID ~= 30 then return nil end
@@ -410,6 +425,31 @@ function NewClient(opts)
     function Region:CreateFontString()
         return newRegion()
     end
+    function Region:CreateTexture(_, layer)
+        return newRegion({ shown = true, layer = layer })
+    end
+    function Region:SetColorTexture(r, g, b, a)
+        self.color = { r, g, b, a }
+    end
+
+    -- hooksecurefunc on a table: the hook runs after the original, with the same arguments.
+    function hooksecurefunc(target, method, hook)
+        local original = target[method]
+        target[method] = function(...)
+            local result = original(...)
+            hook(...)
+            return result
+        end
+    end
+    -- Money as text: "1g 2s 3c", leaving out a zero part.
+    function GetCoinTextureString(copper)
+        local parts = {}
+        local gold, silver, rest = math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100
+        if gold > 0 then parts[#parts + 1] = gold .. "g" end
+        if silver > 0 then parts[#parts + 1] = silver .. "s" end
+        if rest > 0 or #parts == 0 then parts[#parts + 1] = rest .. "c" end
+        return table.concat(parts, " ")
+    end
     -- An event the client does not know is an error, as in the game: WoW: Forever has no
     -- TRADE_SKILL_UPDATE (Classic Era's old profession window). C_EventUtils.IsEventValid says.
     local unknownEvents = opts.era and {} or { TRADE_SKILL_UPDATE = true }
@@ -685,7 +725,69 @@ function NewClient(opts)
     -- The two libraries the other professions come from, faked through LibStub: opts.professionDB
     -- and opts.itemDB. LibStub outlives a client, so every client sets or clears both.
     LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB(opts.onlyHiddenSellers) or nil
-    LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB() or nil
+    LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB(opts.oldBuyPrice, opts.itemDBPrices) or nil
+
+    -- Auctionator (opts.auctionator = { auction = {itemID = copper}, vendor = {itemID = copper} }):
+    -- its API's last-scan and vendor prices. client.auctionatorCallers: the caller IDs it was given.
+    Auctionator = nil
+    client.auctionatorCallers = {}
+    if opts.auctionator then
+        local prices = opts.auctionator
+        local function caller(id)
+            client.auctionatorCallers[#client.auctionatorCallers + 1] = id
+        end
+        Auctionator = {
+            API = {
+                v1 = {
+                    GetAuctionPriceByItemID = function(id, itemID)
+                        caller(id)
+                        return prices.auction and prices.auction[itemID]
+                    end,
+                    GetVendorPriceByItemID = function(id, itemID)
+                        caller(id)
+                        return prices.vendor and prices.vendor[itemID]
+                    end,
+                },
+            },
+        }
+    end
+
+    -- The auction house's browse list (Blizzard_AuctionHouseUI, loaded on demand; absent on
+    -- Classic Era). client:openAuctionHouse(rows) loads it with lines showing { itemID, minPrice }
+    -- each; client:updateAuctionHouse(rows) shows other results in the same lines, as the
+    -- ScrollBox reuses them.
+    AuctionHouseFrame = nil
+    client.ahLines = {}
+    function client:updateAuctionHouse(rows)
+        for i, row in ipairs(rows) do
+            local line = self.ahLines[i] or newRegion()
+            self.ahLines[i] = line
+            line.rowData = row[1] and { itemKey = { itemID = row[1] }, minPrice = row[2] } or nil
+        end
+        for i = #rows + 1, #self.ahLines do
+            self.ahLines[i].rowData = nil
+        end
+        AuctionHouseFrame.BrowseResultsFrame.ItemList.ScrollBox:Update()
+        return self
+    end
+    function client:openAuctionHouse(rows)
+        local scrollBox = {}
+        function scrollBox:Update() end
+        function scrollBox:ForEachFrame(fn)
+            for _, line in ipairs(client.ahLines) do
+                -- rawget: a region answers any missing key with a do-nothing function.
+                fn(line, rawget(line, "rowData"))
+            end
+        end
+        AuctionHouseFrame = { BrowseResultsFrame = { ItemList = { ScrollBox = scrollBox } } }
+        self:fire("ADDON_LOADED", "Blizzard_AuctionHouseUI")
+        return self:updateAuctionHouse(rows)
+    end
+    ---The gold tint on AH line i, or nil when it has none or it is hidden.
+    function client:ahTint(i)
+        local tint = self.ns.DealTints and self.ns.DealTints[self.ahLines[i]]
+        return tint and tint.shown and tint or nil
+    end
 
     ---Delivers an event to every frame registered for it.
     function client:fire(event, ...)
