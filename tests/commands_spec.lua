@@ -30,6 +30,15 @@ describe("/rrvt", function()
         assert.equal(3 * count, #client.printed)
     end)
 
+    it("answers to /rrvt, /recipevendors and /recipe", function()
+        NewClient():login()
+        assert.same({ "/rrvt", "/recipevendors", "/recipe" }, {
+            SLASH_REAGENTRECIPEVENDORTOOLTIPS1,
+            SLASH_REAGENTRECIPEVENDORTOOLTIPS2,
+            SLASH_REAGENTRECIPEVENDORTOOLTIPS3,
+        })
+    end)
+
     it("every visibility setting has a command taking always, shift or off", function()
         local client = NewClient():login()
         local commands = {

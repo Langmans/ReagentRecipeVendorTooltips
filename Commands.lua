@@ -215,6 +215,7 @@ Commands.options = Commands.config
 
 SLASH_REAGENTRECIPEVENDORTOOLTIPS1 = "/rrvt"
 SLASH_REAGENTRECIPEVENDORTOOLTIPS2 = "/recipevendors"
+SLASH_REAGENTRECIPEVENDORTOOLTIPS3 = "/recipe"
 ---@param message string? what was typed after /rrvt
 SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS = function(message)
     local typed = message or ""
