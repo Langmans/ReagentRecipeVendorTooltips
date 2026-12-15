@@ -65,6 +65,11 @@ silver (`/rrvt dealpercent`, `/rrvt dealsilver`). Turn it off with
   Auctionator's last scan.
 - The gold lines are in WoW: Forever's auction house; Classic Era has only
   the tooltip line.
+- With **Already Known** (WindTools' module or the AlreadyKnown addon) the two
+  go together: it colours a recipe you know green, this addon the cheap ones
+  gold, and a cheap recipe you know gets both (still worth it for an alt).
+
+![With Already Known: a cheap recipe gold, a known one green, a cheap and known one both.](media/ah-deals-alreadyknown.svg)
 
 ## Getting there
 
@@ -123,8 +128,8 @@ Each command takes `always`, `shift` or `off`. Besides those:
   professions and how many recipes each knows.
 - `/rrvt forget <name>` drops one (a deleted or transferred character). The
   first name is enough.
-- `/rrvt` alone shows the settings and the commands; `/recipevendors` works
-  as well.
+- `/rrvt` alone shows the settings and the commands; `/recipevendors` and
+  `/recipe` work as well.
 
 The settings and the characters are saved for the whole account.
 
