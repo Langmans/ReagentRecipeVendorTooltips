@@ -12,6 +12,10 @@ you which recipes use it and where the nearest vendor sells each recipe. Hold
 Shift for every vendor of every recipe (up to 10 each, nearest first), and for
 the parts you set to show only with Shift.
 
+> [!NOTE]
+> **Inspiration:** standing with a stack of Raw Bristle Whisker Catfish and no idea where to buy
+> the recipe that cooks it.
+
 ![Tooltips of Raw Bristle Whisker Catfish, Fine Thread and Heavy Leather, without Shift (three recipes, the nearest vendor each) and with Shift (more recipes and vendors).](media/tooltip-examples.svg)
 
 > **Recommended: install
