@@ -53,6 +53,8 @@ A recipe that costs less on the auction house than at its vendor gets a
 silver (`/rrvt dealpercent`, `/rrvt dealsilver`). Turn it off with
 `/rrvt deals off`.
 
+![The AH's list with two recipes in gold, Curiously Tasty Omelet at 12s against 16s at the vendor and Barbecued Buzzard Wing at 14s 80c against 10s plus 5 silver; the omelet's tooltip reads "Cheaper on the AH: 12s (vendor 16s)".](media/ah-deals.svg)
+
 - The vendor price comes from **ItemDB**: a price your account saw at the
   vendor itself (with your reputation discount) when there is one, else the
   price a Neutral player pays; without ItemDB, from **Auctionator**'s vendor
