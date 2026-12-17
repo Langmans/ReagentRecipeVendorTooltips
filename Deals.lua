@@ -91,7 +91,9 @@ function ns.AddDealLine(tooltip, itemID)
     local deal, vendorPrice = ns.IsDeal(itemID, price)
     if not deal then return end
     ---@cast vendorPrice number
-    local text = ns.Format("DEAL_LINE", GetCoinTextureString(price), GetCoinTextureString(vendorPrice))
+    -- C_CurrencyInfo's: the global GetCoinTextureString exists only with Blizzard's deprecated scripts.
+    local money = C_CurrencyInfo.GetCoinTextureString
+    local text = ns.Format("DEAL_LINE", money(price), money(vendorPrice))
     tooltip:AddLine(text, LINE_COLOR[1], LINE_COLOR[2], LINE_COLOR[3])
     tooltip:Show()
 end

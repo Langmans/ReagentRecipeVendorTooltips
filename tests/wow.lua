@@ -441,15 +441,19 @@ function NewClient(opts)
             return result
         end
     end
-    -- Money as text: "1g 2s 3c", leaving out a zero part.
-    function GetCoinTextureString(copper)
-        local parts = {}
-        local gold, silver, rest = math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100
-        if gold > 0 then parts[#parts + 1] = gold .. "g" end
-        if silver > 0 then parts[#parts + 1] = silver .. "s" end
-        if rest > 0 or #parts == 0 then parts[#parts + 1] = rest .. "c" end
-        return table.concat(parts, " ")
-    end
+    -- Money as text: "1g 2s 3c", leaving out a zero part. Only through C_CurrencyInfo: the global
+    -- GetCoinTextureString exists only while Blizzard's deprecated scripts are loaded.
+    GetCoinTextureString = nil
+    C_CurrencyInfo = {
+        GetCoinTextureString = function(copper)
+            local parts = {}
+            local gold, silver, rest = math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100
+            if gold > 0 then parts[#parts + 1] = gold .. "g" end
+            if silver > 0 then parts[#parts + 1] = silver .. "s" end
+            if rest > 0 or #parts == 0 then parts[#parts + 1] = rest .. "c" end
+            return table.concat(parts, " ")
+        end,
+    }
     -- An event the client does not know is an error, as in the game: WoW: Forever has no
     -- TRADE_SKILL_UPDATE (Classic Era's old profession window). C_EventUtils.IsEventValid says.
     local unknownEvents = opts.era and {} or { TRADE_SKILL_UPDATE = true }
