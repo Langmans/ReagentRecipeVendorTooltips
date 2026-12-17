@@ -138,6 +138,7 @@ Auctionator = nil
 ---The browse list's ScrollBox: the part Deals.lua uses. Its element data is each line's index.
 ---@class ReagentRecipeVendorTooltipsScrollBox
 ---@field ForEachFrame fun(self: ReagentRecipeVendorTooltipsScrollBox, fn: fun(line: ReagentRecipeVendorTooltipsBrowseLine, index: number))
+---@field GetView fun(self: ReagentRecipeVendorTooltipsScrollBox): table? nil until the item list's Init
 
 ---Where LibItemDB says a creature stands.
 ---@class ReagentRecipeVendorTooltipsNpcPlaces

@@ -772,16 +772,28 @@ function NewClient(opts)
         AuctionHouseFrame.BrowseResultsFrame.ItemList.ScrollBox:Update()
         return self
     end
+    -- The ScrollBox has no view until the item list's Init, and it updates once before that, when
+    -- the AH is first shown: ForEachFrame then errors, as it calls GetView():ForEachFrame.
     function client:openAuctionHouse(rows)
         local scrollBox = {}
+        local view
         function scrollBox:Update() end
+        function scrollBox:GetView()
+            return view
+        end
         function scrollBox:ForEachFrame(fn)
-            for index, line in ipairs(client.ahLines) do
-                fn(line, index)
-            end
+            return self:GetView():ForEachFrame(fn)
         end
         AuctionHouseFrame = { BrowseResultsFrame = { ItemList = { ScrollBox = scrollBox } } }
         self:fire("ADDON_LOADED", "Blizzard_AuctionHouseUI")
+        scrollBox:Update()
+        view = {
+            ForEachFrame = function(_, fn)
+                for index, line in ipairs(client.ahLines) do
+                    fn(line, index)
+                end
+            end,
+        }
         return self:updateAuctionHouse(rows)
     end
     ---The gold tint on AH line i, or nil when it has none or it is hidden.

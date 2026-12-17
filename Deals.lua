@@ -119,9 +119,11 @@ local function TintLine(line)
     tint:Show()
 end
 
+---The ScrollBox updates once before the item list's Init gives it a view (when the AH is first
+---shown); ForEachFrame errors without one, and there are no lines to tint yet.
 ---@param scrollBox ReagentRecipeVendorTooltipsScrollBox
 local function TintLines(scrollBox)
-    scrollBox:ForEachFrame(TintLine)
+    if scrollBox:GetView() then scrollBox:ForEachFrame(TintLine) end
 end
 
 local hooked = false
