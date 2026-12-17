@@ -9,8 +9,9 @@ local ADDON_NAME, ns = ...
 -- else its GetVendorBasePrice; else Auctionator's vendor cache. No client table says which faction
 -- a vendor belongs to, so the discount is never worked out here: dealPercent covers it.
 -- The AH price: the line's own lowest price in the browse list; in a tooltip LibItemDB's GetPrice
--- (whichever price source the player picked there), else Auctionator's last scan. A browse line is read through its element data (the browse result), never through its
--- cells, so an addon that adds columns of its own (CaerdonWardrobe) changes nothing here.
+-- (whichever price source the player picked there), else Auctionator's last scan. A browse line
+-- is read through its rowData (the browse result), never through its cells, so an addon that adds
+-- columns of its own (CaerdonWardrobe) changes nothing here.
 
 local L = ns.L
 
@@ -95,10 +96,11 @@ function ns.AddDealLine(tooltip, itemID)
     tooltip:Show()
 end
 
----Shows or hides one browse line's tint by what it shows now.
----@param line Frame
----@param rowData ReagentRecipeVendorTooltipsBrowseResult?
-local function TintLine(line, rowData)
+---Shows or hides one browse line's tint by what it shows now. The list's element data is only an
+---index; the table builder puts the browse result in the line's rowData.
+---@param line ReagentRecipeVendorTooltipsBrowseLine
+local function TintLine(line)
+    local rowData = line.rowData
     local itemID = rowData and rowData.itemKey and rowData.itemKey.itemID
     -- 0 when the result has no buyout, only bids: nothing to buy outright.
     local price = rowData and rowData.minPrice

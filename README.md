@@ -195,8 +195,10 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   (`ns.VendorPrice`, `ns.AuctionPrice`, `ns.IsDeal`, `ns.AddDealLine`): a
   tint on each such line of the AH's browse list, hooked on the ScrollBox's
   `Update` once `Blizzard_AuctionHouseUI` loads (`ns.HookAuctionHouse`), and a
-  tooltip line. A line is read through its element data, never its cells, so
-  addons that add columns (CaerdonWardrobe) do not matter.
+  tooltip line. A line is read through its `rowData`, never its cells, so
+  addons that add columns (CaerdonWardrobe) do not matter. The ScrollBox's
+  element data is only the line's index: the list's data provider holds
+  indexes and its table builder fills `rowData`.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,

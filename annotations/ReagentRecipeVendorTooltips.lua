@@ -126,14 +126,18 @@
 ---@type ReagentRecipeVendorTooltipsAuctionator?
 Auctionator = nil
 
----A result in the AH's browse list, as its ScrollBox hands each line.
+---A result in the AH's browse list, as the table builder puts it in a line's rowData.
 ---@class ReagentRecipeVendorTooltipsBrowseResult
 ---@field itemKey {itemID: number}?
 ---@field minPrice number? copper
 
----The browse list's ScrollBox: the part Deals.lua uses.
+---A line of the AH's browse list.
+---@class ReagentRecipeVendorTooltipsBrowseLine : Frame
+---@field rowData ReagentRecipeVendorTooltipsBrowseResult|false|nil
+
+---The browse list's ScrollBox: the part Deals.lua uses. Its element data is each line's index.
 ---@class ReagentRecipeVendorTooltipsScrollBox
----@field ForEachFrame fun(self: ReagentRecipeVendorTooltipsScrollBox, fn: fun(line: Frame, rowData: ReagentRecipeVendorTooltipsBrowseResult?))
+---@field ForEachFrame fun(self: ReagentRecipeVendorTooltipsScrollBox, fn: fun(line: ReagentRecipeVendorTooltipsBrowseLine, index: number))
 
 ---Where LibItemDB says a creature stands.
 ---@class ReagentRecipeVendorTooltipsNpcPlaces

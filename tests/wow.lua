@@ -755,17 +755,19 @@ function NewClient(opts)
     -- The auction house's browse list (Blizzard_AuctionHouseUI, loaded on demand; absent on
     -- Classic Era). client:openAuctionHouse(rows) loads it with lines showing { itemID, minPrice }
     -- each; client:updateAuctionHouse(rows) shows other results in the same lines, as the
-    -- ScrollBox reuses them.
+    -- ScrollBox reuses them. As in the client, the list's data provider holds indexes: a line's
+    -- element data is its index, and the table builder puts the browse result in line.rowData
+    -- (false here for a line without one, since a region answers a missing key with a function).
     AuctionHouseFrame = nil
     client.ahLines = {}
     function client:updateAuctionHouse(rows)
         for i, row in ipairs(rows) do
             local line = self.ahLines[i] or newRegion()
             self.ahLines[i] = line
-            line.rowData = row[1] and { itemKey = { itemID = row[1] }, minPrice = row[2] } or nil
+            line.rowData = row[1] and { itemKey = { itemID = row[1] }, minPrice = row[2] } or false
         end
         for i = #rows + 1, #self.ahLines do
-            self.ahLines[i].rowData = nil
+            self.ahLines[i].rowData = false
         end
         AuctionHouseFrame.BrowseResultsFrame.ItemList.ScrollBox:Update()
         return self
@@ -774,9 +776,8 @@ function NewClient(opts)
         local scrollBox = {}
         function scrollBox:Update() end
         function scrollBox:ForEachFrame(fn)
-            for _, line in ipairs(client.ahLines) do
-                -- rawget: a region answers any missing key with a do-nothing function.
-                fn(line, rawget(line, "rowData"))
+            for index, line in ipairs(client.ahLines) do
+                fn(line, index)
             end
         end
         AuctionHouseFrame = { BrowseResultsFrame = { ItemList = { ScrollBox = scrollBox } } }
