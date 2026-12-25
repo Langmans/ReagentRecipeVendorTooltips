@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 800" width="880" height="800" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
   <title>Example tooltips without and with Shift: Raw Bristle Whisker Catfish, Fine Thread, Heavy Leather</title>
+<defs><symbol id="wow-inv-misc-fish-30" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRtICAABXRUJQVlA4IMYCAAAQDQCdASokACQAPlEgjUUjoaEXGgQAOAUEsYBOmb+A+OGjiPR4rJ/Q8+Xj6H8l7JLcG0A8mbkJY0f8V6j3oB6lXvA+p/otC8+70liY6gnTdXCEY307EiwOvSXj69SZhjf/EVvc6D3u31Ws90IO2vwSwAD+/3xp+ho+xd4iE/djz2QnUzfM/0gla8sZ9Ks6XxcY6E4sJ7sudUxyrljYm6WU7IuKdj3uq1znui9a7evH4bqM/djTMqoNn9zUxVA/cAvODFNvE0LZ1VSpPW8e4/+r2GN/FgbI/8gGHPiG83BtSgEHOk8/6jt3z4cz0q2fHdCnpY1Vn/dH3vxn3yztdl5ymhmLrHB+aNfVOMGKvFvlEc7p/38X/iwG+9m9rlv0wQyRrhyKm9/StfG8r398kTmfCYdM5ubYfyym0r9BjXT09dvZz4ZTDGQbPZbQ1eROGMo4dk29t4lGbS47xP9mVjPpnl8+E8MM/+8Fj5K81aiEkBNk9ZgkvAmh0cT10fX0PMvWhiDN+suVAgVWjGVv1+A0/TaZhNsKNe8QDugTpaTJPk1q+67BCbiwgA+f87gbemUyOvD73ijCZFBqedoyr/o19N8yj/99MYJ8dP7Jr5xtyNcWh9BnuYFVIYucVkdaN+1PjJCG0XlYF9PjnlrxxJ/7PHwTbGPh/ydHXVi2nJ/0cHBbjJh5L11pkFT0M+9N0B0gRoMOfpC7TIvyZJaww/347MfPbZXrmCmeWBZCChZObPFn3C98hgC0nbdBaDuKJrh4FCx404bRpJ/B/YJK0PStKU7btMXZZcdekcWn9pD7zRIew4T2PriKq0/VAracb8oh7tbjWxtlxFgJDskWeq+I56E6nOkESlffH7mPLF3PljYcUp1su5/cxXu0b8znCKMVhRjDOGFvU1Yc/OK+bfG3LXw0FdRhae9aMdpo5f3LVvnxFdaAAA=="/></symbol>
+<symbol id="wow-inv-misc-bag-02" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRugCAABXRUJQVlA4INwCAACQDQCdASokACQAPlEijUSjoiEVVVQ4BQS2AE6ZeKhTM18b8AHL7Wv24l2k8+n7Is+s2sjiTU7zN/+z9s3uh+lPYG/WQRUvJ/BZa8viiELiQfg83PXLupMY5vGCbkhXg4Hs56u9UBvyWfeME35aUivKTzB1AIAA/v8KAdYzaMcUfBSOTV1+aLCXe8RsvyHL/i0SRg+/m8t/+rMxYex7/Mdu9YkYOcjrRvcfIv9vMtU2eH7Z59++kN91SlWW/ohZWSPTxrrnGtL0+25/1Ih4ZscxH/sU60QRfU6H6zUq7Qf2iOn2fHR+IV/8zKGpl/SwPDxlBuT0WklSVm0Jn8sTR01d/eTKAv+1/tptO5a6fdwKyDEWRwUDhR3OOvjq/703g3w5thxqb+8DoRj/Ex02l9799Ux40qePZDZp4A+7oJ+2eBunx1/L2D1rngvqpEGl0uMntyeX197XvOFhRMLxknVhmnihXuARt52cU5+TgefunWhzPbErCavFg/p2PvwC3onk9pAcuOKNA5m6p1Epvw43XvX7qUvMtDo96IVidHV+g7h+8u46dkrWmZlNKJzDzvW3XvwCL3ZkUdByLVeN68Q+tzTciRTHaIqXuZppv5Le1t+jQc3PGOWPlY9DitAfevXoTRsb4wR3S4Sa/u9iF40vQYuSFR8GpskTAnReF4TJbdiTGVZSP2hsbBSwIUQgGPvboD/tCl5on5N0f0EHR2TEXFW9bfjS53K39/4/6iWkthmNPU15i29AVtdMAMu04lACzove5OW6Vg8gsaGaxzcREEKVSj+ba7f7hRiV/m8RWNH6AFXjTzpkktRtLAF0edyvEn2bnSc//JyZ5FzrTYS5Hyw26Ef6plOG6TdJwx2rYHfUhAYzw5Hn5pNDApnDIkq0851vEgew+owWHfNZz/9LPlJ0MXOeNVSkXufXCTMkxt+Ks5hGnjjygqp/lyG5mNSb3V7WAtrHBJaSDAA="/></symbol>
+<symbol id="wow-inv-belt-02" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRqwCAABXRUJQVlA4IKACAAAQDQCdASokACQAPlEgj0UjoaEVXVSsOAUEtgBOmUJCYkCVr/F6wibCE1t8txTvKW9E1z7WI2dOBrVAI515Bs03/cjs/9vzYJBKJbFLbn95q6YXCzhd5T6CtguvOOiVQPMuXLxtF5BoxT0KUTG/cg1wYAD++TUg/wLXSXz3yFpaH4OdzxA2Cmp/Y3o5kd5g28AUDPtJQPhyGoTgHj9XdOdYHyn4ikpL5//L0nbPUaS9QrnlD/2zKF/qtJH/xsJqKQN5l/1pmfgFv+n/EoPmOj4qPvHqA96/jektEwhgV8CQcKQciY08kloZmqwjHudOz0qbEt/Pe45cwm+S9aQDjlnwOGn2eKttv9Y4sK+0VsBAWdHaLcgQ7AdBY/MiObYEaswIff8VI2D9YQ47l128vPhXU8WhdO0VllNFROdjYJ9qpCpnPDGYconNXMJ3ds5oA2V27b9ZMl0f+Nu8qjIpBNevQGBq5uipPLlvTpwrPgpND5qXhrVISMm/lbP4mr5VwIlFFa3mq8ASmEX35GX0luCTKwgLKSkAR8F126yLApnfH1lEPl2j+Ky3p9Dt0U8wtouQxRfDrxY1+dU5jQmMCEpN8+dbAiGXUuodr4e+JDGXjVMVkHFfTYIOszZNH11RoV+t5W4zllWmFl0QeGNoEXNbF4Apo6D0gpdxZqrwrZheDVZGCoYm5+TYgiQeaeyBuwaG4xx8i7Hoc0sa5/1H/9Hn5IakKq828tYLxHs3z/8r+7n9i0Cvv+kfWR81oSyYHi9K8cuwT2uZ3F9iDztlnmVo2OmxycAbiBjbkqds8uyF344WJc81HQvx/3gbkcgyli4oiORO23i8LWyirA7sKbg1BYviDC9fJrjkw4mxx4sfY6HHxrvlzJtVMF9jYQI0gAA="/></symbol>
+<symbol id="wow-inv-misc-monsterscales-03" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRhADAABXRUJQVlA4IAQDAAAwDQCdASokACQAPlEijkUjoiEXGgQAOAUEsYBUk6FDO+WVsSgvyp3Z7IVNS9BLPM9B/9n3Bf5N/Xv+J1wPRrIn/zuMhsqyzpoQD2H/QKOy5br9cu/SoSenRp1SVrGmiXTuQJb9XGDGgWc0DIP83IK09gAA/vG37XtxWbIaMOb8kqz838ySSjpx8R1S/cDMhaG75FpLeyFY5hlda5tAuZwzP8fkRZNQFMb41lrFg/Mo7tk9cTJ03pzP5hxtfsbeunjKJNvzeL546vxY8Ysu+on0iPSGP/n5EU3JXW7EMBBMPcxBh+GPw841mz30+mahqcflgjnLntbC/AzkyoxuXlt++ExgcvAQ8lDJS6MsYqepls7rU+RFDOPVDBox1B9u7bKP9lv1xi+swnAgXAJQQ2bEVct2staOHD7XXrRIhuO8vZUTgPd9MAAbNMIjUSw9H9jmgJOk3E/r/o+nfj3xdv3tX7p/4UNqrVo/Gwql01thnM6NY8TQDAmnTjQB2wgYsIt2gJw4KF1exS41D0z+r0/JJ+mRaDe1VfO2Q/xy9ab7iK7Mr5jKYeDJQcxefx6ahCqjgxeSmYi/7tp2YjNEYej8zUfT68PLYb3MPzV/bF09tikmll5v3Psa92yAL1Raz+DPlyXWH8XHO0V/CzFzeemX0EiYue1EsXMu7Ghn1aaD5j7rMRznPFHPNstd2TO3Tjncen7nqZi0U8+/2dSxuPtNegSvGSo1vFGtxPG/DAf/EN0Fu3UL1oDilhtPrT6k9mZ/FX6oYXbjyRYG8X4KFyeJb7pL9WmvtlxsP/H4a5covMIVKT5bvfN+nb12X2SPTwn/+VIH95Bplu/4YbLQApLxL2xTXOhh5NKx/9WHT5/eC/FJ/9dhLDtaUE+vm8I0L5CT+ipr8Gddt5f4C+YvDf5k4dCnw0/ZnfL2eAt7rv6vvpazV55OrG9JuW8Xk5UoP1ujTfV0b+y642pR/teMwgRuBDthMmmDJ1guAs/4xsBwfa4U5X9JCVWb06o4KJtEiFmQcAAA"/></symbol>
+<symbol id="wow-inv-chest-chain-12" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRu4CAABXRUJQVlA4IOICAADQDQCdASokACQAPk0gi0QioiEXHf8wKATEsoBkXLp+BwGttndgG8p1gDoQEY1oNgW1Au4Gng8+PnTfN3nE+jf+f7hX6sf8fsAftV7KpeQJzIgkum1673uX4XeFrMAel6W/8ui5e/BOPp9oGS+29adsOzueAEojAAD+/3zv+OWnwr7O2HPogi2fI+TTOD2K+74Dwuiv4RPGcfIId8G+iHFYx3P6cQ4/4qP9SMfRXscAd0+BZqtDpSL5c5L6OlK+VtytsLhaps3/pyTTwv8vrIiD+muMIP4iYMGz+cxKmaaRenRMYrnbDPOqn/w3NxlDZP5T7W7pSswOEalxpf4N5xwyleLpHc3ehVcZIegj6P605sFMmLJJuXA0eYWa+xbpQfkxT5R1jGv/1XiOh0/5lDKorVqQaXowUTqBmEVQZqyFhiLuqK+6q1tbqN2reTFeZCajPEv375oRuF4hCGzL16i+WbiYecP/Zk1lkjNd8gwFW8P4uBCjVMjTuy0WhQki8UP+2jB0L3GmDeu98GV6P7cf8ZCq0o2H+P0sd3xSA0/+oOyZ3/+jZP8q9cNG98Ep5Qctc9lF6O0CstUCUBh5td35wuWfO2J3c9vrTqcb3kWvy8u1xWKEZULmTppUEL5XyU4h+82DnZs9SjNviLFThqORafDnPk3JQACC0gxoAqwcVsf9BaiQrZ4LFB4/12X8zuflBb3MnKd6wpP+1v9TrLQ7gM84wdzl3fdY+6UsMoVJ9DumOTXk4ZGvqX9Qi/uxMcc+7kExLw1p4CwVMO9KYtdFZKkn8fsHW1cUgO0gOtGxXaNKRyooipZEoylgADVaqQiUPCUEwNNR0qAPfsBbBsNiTEQUCnZNHsmAfayHk4He7HTLpX+UbhoEfo2rT1tCUmlZZSzA83SeOHX9Eaq5+OrgbL/PktfpcmcQGE6oS11F89QOKWPhpqxdlMJTeIGc6od+pZeMapd9tT8M99f6gAAAAAA="/></symbol>
+<symbol id="wow-spell-ice-magicdamage" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRuABAABXRUJQVlA4INQBAABQCgCdASokACQAPlEcjUQjoaEXHAZkOAUEtgBmghNDlHb6XmJUIDbKeYD9RskA9ADpOv3U9KBogrQPdQOlNl5h9LEZC6eDo38eF3dXrZQw0i//vGEAFnzzaNrgAP7+kvu1KqmMVixYwiVzL7DNIRSq8+gpwVVi0mgr1cOanFAhwiaUdvoudUsUAmwvmMPP4/4DsDDMkGJUb5cwkxT8QJZ13pRBVM7UEVRdLLPQRSnnguyWrRX//5lRvr4RX8Rnur5hPtAWpvYfKfz3f+J2eZXyWPGuky3f6E6x623ufwTaSCUNjFE2ElbzkYIccorJFTb9/YTe1+V0xokCRdzl/i3zWqtQkaMAl/py8+d6bXg/g8AhSrvfhknWG3xcIe2aI7Yb0LP2Ps9E01wSzeKHU9Px5H9Mv4lFzdhtpfZO/JsO3MoJb9/EPim5mzDRYd9j4f/eAm9phc/0+VgaUPi7IElij4eNyPv27CyNO41re1oPDKuKvfj+mde9zeKlqOjLMstSWoOXxPLfklfkNWyUtexC9ouayFCZXFAiApA7U/qPlfhX144CXzighOFzLlCkcD9eR8hZ/g93yiYPr/KVLIZuMjDeKR5nOePoBT9i/KVh/rKIAAA="/></symbol>
+<symbol id="wow-spell-nature-abolishmagic" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRrICAABXRUJQVlA4IKYCAAAQDgCdASokACQAPlEejUSjoaEXHfwAOAUEtgBOmX2bm9c8yKrf1j8H7scVmur6ott35gOhnvKvPufsB8KzeI+yq4h2EBT2MiYaGb0RNzzP9Vr+S8aTF4gvwzWtAzkDKOpITJRRbmvG05cA6WcIha2Q/U1SwnsiFheQAP75T3CVpwc1DaJ2yn3K8GANpYsi8++YAh4xiyOmLkAbih4djPo77Zn9yG96Rjrwrv/JcVjHl9x/+tG0c9a380QlMP3RegWLltq3Q4LKSzPY9IsF7z6lxZMCtA1tfVhRi6izQYhZLZ4ZAW5kWgPVYtchenFXIGqJ76b7lnSlpzFx3FXmByasEVMMK/BubNAY3xTLpe2UjH/v/RMXhvKxVp0kD7ngJxQWftQv+3BH5zw0WuZPJfs9QtPNpCK/gcTSzyEaJeLGniTuqDnOt5oUGVKyMNZWwdHMrgub744o838YCoI9ZsOKPFSuo8Hi3GbgXbLk0tS++iTJWYZG2lNJOnz45ldIBPNVaUbxN0z9D+wM7Tljrwh31tmBHG6yoSCiF1U69GM8rsNA2Ntvg9FmyAuKoqfjvBrIm7mg85CoD9/gpu3xFy/y+w3gTzADvWhkGHmBFsUGeDumDl+db8sZSecUt4TYQH4aft6NZvSXcU/3F+fw4g+Mk6fZTPLrCVUQP36BXZXOjbFQbNtq7w4XjIEx3++SKrJDrHpoj/bHp6OkJ/7OLUnc9gv5V+jdp6ZE5pSTMUeZDJN5OcbSzvNFSa3XvPhJZNaS9lzMI9HRTE3nUWRNWQRQCompHk9zECVz/3emWALCdEecgzSfKvBbircUo5fCXhQ3+3mlo9nhmtTh4VrsKALP1wzxmU4/pp2b/77VHngmpQnVr61MJAPltXXT3RyzgIYhWG4AAAA="/></symbol>
+<symbol id="wow-inv-hammer-07" viewBox="0 0 48 48"><image width="48" height="48" href="data:image/webp;base64,UklGRtwBAABXRUJQVlA4INABAABwCQCdASokACQAPk0ei0QioaEY6zb8KATEsoBlP73f5g3bAdCZz5J/o3UKy6SbMsROqDhxEdloL86/8oCWvBesP+0oRyfvq4gY44/A0oEeS+2HPQAA/v+dS/mjrbxUq+cusCi6vcBQ3eCDdIAXsL7vSxYlYOj+/s265Qnlf/2TZp/93tbWd5w87LzTVS1vn8tlnw/wWi8xKOTsGqW9pZOTb9tiUMQpFvAPNgb63uc0Do8bfc7jX+xf0G0xvZtypikEC9zhNKUHFYO/e/y9QWTQ5dNErr/rLN9ZsNHPYJTQQ++ff5WziaZ63QU8OS5IJ4ERZI6jMP9nFp4/zhjp5TFP7z0Gq8DswnpFNeyPZCbePgPyX/+Xb1PyYr+Cdgg97j37wvSi+XjJgDDMEF5lZWCe7APp8uCEBGI3ph7X4nth0Z5mfUb2gyu6ALU8lNLdVawXbRJ9xpgIBrPWTY5CNwLO6MAXolkQXx2Q0VyjUX3OEIfSKpp3tTkyufvvfZG+0qcTiZRRWP3GB3eS5JxgwBQJCxIp10qPeVij3wkHZ/fg4umptpxMbtCvrWwnwiLaoGkJ3ansWtdtfWDN+UNdcY+SfXSLnQpjqFOcMtwdS4AAAA=="/></symbol></defs>
   <defs>
     <linearGradient id="tt" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0a1028" stop-opacity="0.96"/>
@@ -27,7 +35,7 @@
   <rect class="box" x="20" y="56" width="410" height="112" rx="4"/>
   <text class="item" x="32" y="78">Raw Bristle Whisker Catfish</text>
   <text class="head" x="32" y="96">Recipe vendors</text>
-  <rect class="icon" x="32" y="104" width="13" height="13" rx="2" fill="#b87a3a"/>
+  <rect class="icon" x="32" y="104" width="13" height="13" rx="2" fill="#b87a3a"/><use href="#wow-inv-misc-fish-30" x="32.5" y="104.5" width="12" height="12"/>
   <text class="recipe" x="50" y="114">Bristle Whisker Catfish (100)</text>
   <text class="vendor" x="44" y="132">Catherine Leland</text>
   <text class="place" x="418" y="132">Stormwind City 45.8, 58.2, 150 yd</text>
@@ -36,7 +44,7 @@
   <rect class="box" x="450" y="56" width="410" height="130" rx="4"/>
   <text class="item" x="462" y="78">Raw Bristle Whisker Catfish</text>
   <text class="head" x="462" y="96">Recipe vendors</text>
-  <rect class="icon" x="462" y="104" width="13" height="13" rx="2" fill="#b87a3a"/>
+  <rect class="icon" x="462" y="104" width="13" height="13" rx="2" fill="#b87a3a"/><use href="#wow-inv-misc-fish-30" x="462.5" y="104.5" width="12" height="12"/>
   <text class="recipe" x="480" y="114">Bristle Whisker Catfish (100)</text>
   <text class="vendor" x="474" y="132">Catherine Leland</text>
   <text class="place" x="848" y="132">Stormwind City 45.8, 58.2, 150 yd</text>
@@ -49,15 +57,15 @@
   <rect class="box" x="20" y="214" width="410" height="184" rx="4"/>
   <text class="item" x="32" y="236">Fine Thread</text>
   <text class="head" x="32" y="254">Recipe vendors</text>
-  <rect class="icon" x="32" y="262" width="13" height="13" rx="2" fill="#a83a3a"/>
+  <rect class="icon" x="32" y="262" width="13" height="13" rx="2" fill="#a83a3a"/><use href="#wow-inv-misc-bag-02" x="32.5" y="262.5" width="12" height="12"/>
   <text class="recipe" x="50" y="272">Red Linen Bag (70)</text>
   <text class="vendor" x="44" y="290">Gina MacGregor</text>
   <text class="place" x="418" y="290">Westfall 57.6, 54.1, 1650 yd</text>
-  <rect class="icon" x="32" y="298" width="13" height="13" rx="2" fill="#4f7a5a"/>
+  <rect class="icon" x="32" y="298" width="13" height="13" rx="2" fill="#4f7a5a"/><use href="#wow-inv-belt-02" x="32.5" y="298.5" width="12" height="12"/>
   <text class="recipe" x="50" y="308">Murloc Scale Belt (90)</text>
   <text class="vendor" x="44" y="326">Gina MacGregor</text>
   <text class="place" x="418" y="326">Westfall 57.6, 54.1, 1650 yd</text>
-  <rect class="icon" x="32" y="334" width="13" height="13" rx="2" fill="#6a4f8a"/>
+  <rect class="icon" x="32" y="334" width="13" height="13" rx="2" fill="#6a4f8a"/><use href="#wow-inv-misc-monsterscales-03" x="32.5" y="334.5" width="12" height="12"/>
   <text class="recipe" x="50" y="344">Deviate Scale Cloak (90)</text>
   <text class="vendor" x="44" y="362">Kalldan Felmoon</text>
   <text class="place" x="418" y="362">The Barrens 45.9, 35.7</text>
@@ -66,23 +74,23 @@
   <rect class="box" x="450" y="214" width="410" height="274" rx="4"/>
   <text class="item" x="462" y="236">Fine Thread</text>
   <text class="head" x="462" y="254">Recipe vendors</text>
-  <rect class="icon" x="462" y="262" width="13" height="13" rx="2" fill="#a83a3a"/>
+  <rect class="icon" x="462" y="262" width="13" height="13" rx="2" fill="#a83a3a"/><use href="#wow-inv-misc-bag-02" x="462.5" y="262.5" width="12" height="12"/>
   <text class="recipe" x="480" y="272">Red Linen Bag (70)</text>
   <text class="vendor" x="474" y="290">Gina MacGregor</text>
   <text class="place" x="848" y="290">Westfall 57.6, 54.1, 1650 yd</text>
   <text class="vendor" x="474" y="308">Valdaron</text>
   <text class="place" x="848" y="308">Darkshore 38.2, 40.6</text>
-  <rect class="icon" x="462" y="316" width="13" height="13" rx="2" fill="#4f7a5a"/>
+  <rect class="icon" x="462" y="316" width="13" height="13" rx="2" fill="#4f7a5a"/><use href="#wow-inv-belt-02" x="462.5" y="316.5" width="12" height="12"/>
   <text class="recipe" x="480" y="326">Murloc Scale Belt (90)</text>
   <text class="vendor" x="474" y="344">Gina MacGregor</text>
   <text class="place" x="848" y="344">Westfall 57.6, 54.1, 1650 yd</text>
   <text class="vendor" x="474" y="362">Mavralyn</text>
   <text class="place" x="848" y="362">Darkshore 37.0, 41.2</text>
-  <rect class="icon" x="462" y="370" width="13" height="13" rx="2" fill="#6a4f8a"/>
+  <rect class="icon" x="462" y="370" width="13" height="13" rx="2" fill="#6a4f8a"/><use href="#wow-inv-misc-monsterscales-03" x="462.5" y="370.5" width="12" height="12"/>
   <text class="recipe" x="480" y="380">Deviate Scale Cloak (90)</text>
   <text class="vendor" x="474" y="398">Kalldan Felmoon</text>
   <text class="place" x="848" y="398">The Barrens 45.9, 35.7</text>
-  <rect class="icon" x="462" y="406" width="13" height="13" rx="2" fill="#3f6a8a"/>
+  <rect class="icon" x="462" y="406" width="13" height="13" rx="2" fill="#3f6a8a"/><use href="#wow-inv-chest-chain-12" x="462.5" y="406.5" width="12" height="12"/>
   <text class="recipe" x="480" y="416">Murloc Scale Breastplate (95)</text>
   <text class="vendor" x="474" y="434">Gina MacGregor</text>
   <text class="place" x="848" y="434">Westfall 57.6, 54.1, 1650 yd</text>
@@ -94,15 +102,15 @@
   <rect class="box" x="20" y="516" width="410" height="184" rx="4"/>
   <text class="item" x="32" y="538">Heavy Leather</text>
   <text class="head" x="32" y="556">Recipe vendors</text>
-  <rect class="icon" x="32" y="564" width="13" height="13" rx="2" fill="#3a5fb8"/>
+  <rect class="icon" x="32" y="564" width="13" height="13" rx="2" fill="#3a5fb8"/><use href="#wow-spell-ice-magicdamage" x="32.5" y="564.5" width="12" height="12"/>
   <text class="recipe" x="50" y="574">Blue Firework (150)</text>
   <text class="vendor" x="44" y="592">Darian Singh</text>
   <text class="place" x="418" y="592">Stormwind City 29.4, 67.8, 60 yd</text>
-  <rect class="icon" x="32" y="600" width="13" height="13" rx="2" fill="#3a9a4a"/>
+  <rect class="icon" x="32" y="600" width="13" height="13" rx="2" fill="#3a9a4a"/><use href="#wow-spell-nature-abolishmagic" x="32.5" y="600.5" width="12" height="12"/>
   <text class="recipe" x="50" y="610">Green Firework (150)</text>
   <text class="vendor" x="44" y="628">Crazk Sparks</text>
   <text class="place" x="418" y="628">Stranglethorn Vale 28.4, 76.7, 2400 yd</text>
-  <rect class="icon" x="32" y="636" width="13" height="13" rx="2" fill="#7a7a82"/>
+  <rect class="icon" x="32" y="636" width="13" height="13" rx="2" fill="#7a7a82"/><use href="#wow-inv-hammer-07" x="32.5" y="636.5" width="12" height="12"/>
   <text class="recipe" x="50" y="646">Solid Iron Maul (155)</text>
   <text class="vendor" x="44" y="664">Jazzrik</text>
   <text class="place" x="418" y="664">Badlands 42.5, 52.5, 2300 yd</text>
@@ -111,19 +119,19 @@
   <rect class="box" x="450" y="516" width="410" height="238" rx="4"/>
   <text class="item" x="462" y="538">Heavy Leather</text>
   <text class="head" x="462" y="556">Recipe vendors</text>
-  <rect class="icon" x="462" y="564" width="13" height="13" rx="2" fill="#3a5fb8"/>
+  <rect class="icon" x="462" y="564" width="13" height="13" rx="2" fill="#3a5fb8"/><use href="#wow-spell-ice-magicdamage" x="462.5" y="564.5" width="12" height="12"/>
   <text class="recipe" x="480" y="574">Blue Firework (150)</text>
   <text class="vendor" x="474" y="592">Darian Singh</text>
   <text class="place" x="848" y="592">Stormwind City 29.4, 67.8, 60 yd</text>
   <text class="vendor" x="474" y="610">Gearcutter Cogspinner</text>
   <text class="place" x="848" y="610">Ironforge 67.8, 42.5, 1500 yd</text>
-  <rect class="icon" x="462" y="618" width="13" height="13" rx="2" fill="#3a9a4a"/>
+  <rect class="icon" x="462" y="618" width="13" height="13" rx="2" fill="#3a9a4a"/><use href="#wow-spell-nature-abolishmagic" x="462.5" y="618.5" width="12" height="12"/>
   <text class="recipe" x="480" y="628">Green Firework (150)</text>
   <text class="vendor" x="474" y="646">Crazk Sparks</text>
   <text class="place" x="848" y="646">Stranglethorn Vale 28.4, 76.7, 2400 yd</text>
   <text class="vendor" x="474" y="664">Gagsprocket</text>
   <text class="place" x="848" y="664">The Barrens 62.6, 36.3</text>
-  <rect class="icon" x="462" y="672" width="13" height="13" rx="2" fill="#7a7a82"/>
+  <rect class="icon" x="462" y="672" width="13" height="13" rx="2" fill="#7a7a82"/><use href="#wow-inv-hammer-07" x="462.5" y="672.5" width="12" height="12"/>
   <text class="recipe" x="480" y="682">Solid Iron Maul (155)</text>
   <text class="vendor" x="474" y="700">Jazzrik</text>
   <text class="place" x="848" y="700">Badlands 42.5, 52.5, 2300 yd</text>
