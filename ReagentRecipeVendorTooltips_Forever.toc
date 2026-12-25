@@ -9,6 +9,7 @@
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips
+## X-Recommended-Addons: HandyNotes_LearnableRecipes
 
 Libs\LibStub\LibStub.lua
 Libs\LibGoThere-1.0\lib.xml
