@@ -2,8 +2,8 @@ local _, ns = ...
 
 -- Getting to a recipe's vendors, through LibGoThere-1.0 (Libs\, from the .pkgmeta): the travel
 -- time to the fastest vendor for the tooltip, from whichever route addon the player has that
--- knows travel times (Shortest Path Forever, MoveFast), and /rrvt route: with a route or arrow
--- addon (Shortest Path Forever, MoveFast, TomTom), to the vendor reached first; without one, map
+-- knows travel times (Shortest Path Forever, Polestar, MoveFast), and /rrvt route: with a route or
+-- arrow addon (those, PathLab, TomTom, ...), to the vendor reached first; without one, map
 -- pin links in chat, a few vendors per recipe. Clicking a link sets the game's own waypoint, and
 -- AzerothGPS (option "Map pin links add stops", on by default) makes it a stop on its route.
 
@@ -19,10 +19,10 @@ local TRAVEL_CACHE_SECONDS = 60
 ---Vendors per recipe in the map pin links: the nearest ones.
 local PIN_VENDORS = 3
 
--- The providers /rrvt route goes through; with another (the game's waypoint, a single link) the
--- map pin links say more.
+-- The providers that need no addon, the game's waypoint and a single link: the map pin links say
+-- more. /rrvt route goes through any other.
 ---@type table<string, true>
-local ROUTERS = { spf = true, movefast = true, tomtom = true }
+local WITHOUT_ADDON = { waypoint = true, pinlink = true }
 
 ---Whether a provider with travel times is there to ask (LibGoThere).
 ---@return boolean
@@ -209,8 +209,8 @@ function ns.Route(itemID, pinsOnly)
         return
     end
     local points = Points(recipeIDs)
-    local navigator = not pinsOnly and #points > 0 and Navigator() or ""
-    if ROUTERS[navigator] then
+    local navigator = not pinsOnly and #points > 0 and Navigator()
+    if navigator and not WITHOUT_ADDON[navigator] then
         ns.Log("route", ("%d places, by %s"):format(#points, navigator))
         GoThere:NavigateNearest(OWNER, points)
         return

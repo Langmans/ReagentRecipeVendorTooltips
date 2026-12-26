@@ -55,7 +55,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   `ns.TravelTime`, `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`),
   recipe item links (`ns.RecipeLink`) and `ns.Route`.
 - `Libs\` — LibStub and LibGoThere-1.0, fetched from the `.pkgmeta` externals
-  at their pinned commits: by the packager for a release, by
+  at their pinned commit or tag: by the packager for a release, by
   `tests/libs.lua` for the tests and the lint. Not committed.
 - `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
   table; anything unknown shows the status line. Also the key binding's
@@ -145,13 +145,13 @@ summoned one, `summonedBy` (an item ID).
   `TRADE_SKILL_SHOW` and `TRADE_SKILL_UPDATE`.
 - **Routes and travel times** go through
   [LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0), which hands
-  them to the best addon the player has: Shortest Path Forever, Move Fast
-  (both with travel times), TomTom (an arrow), the game's waypoint, a map pin
-  link. `Route.lua` gives it every spawn point of the vendors the tooltip
+  them to the best addon the player has: Shortest Path Forever, PathLab,
+  Polestar, Move Fast (all but PathLab with travel times), TomTom (an arrow)
+  and others, the game's waypoint, a map pin link. `Route.lua` gives it every spawn point of the vendors the tooltip
   lists (`{ uiMapID, x, y, name }`, 0 to 1): `TravelTimeNearest` for the
   tooltip's time, `NavigateNearest` for `/rrvt route`, which goes there only
-  through Shortest Path Forever, Move Fast or TomTom (`Providers()` says which
-  it would use); otherwise the map pin links below, which say more than one
+  through an addon, not through the game's waypoint or the single link
+  (`Providers()` says which it would use); otherwise the map pin links below, which say more than one
   waypoint. A travel time is kept once per recipe for 60 seconds while the
   player stays in the same zone (`C_Map.GetBestMapForUnit`); a visibility
   setting changed clears them all, the library's too (`ForgetTravelTimes`).

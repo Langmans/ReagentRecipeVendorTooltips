@@ -19,8 +19,9 @@
 - A matrix in the options panel: each part of the tooltip always, with Shift,
   or never.
 - Getting there: a key binding and `/rrvt route` start a route to the
-  fastest vendor with Shortest Path Forever or Move Fast (an arrow with
-  TomTom), and the tooltip shows the travel time; through LibGoThere-1.0.
+  fastest vendor with Shortest Path Forever, PathLab, Polestar or Move Fast (an
+  arrow with TomTom), and the tooltip shows the travel time when one of them
+  knows it (PathLab does not); through LibGoThere-1.0.
   Without them, `[Map Pin Location]` links in chat set the game's waypoint or
   an AzerothGPS stop (`/rrvt pins`).
 - Cooking: 72 recipes from 93 vendors, from Wowhead's Forever database.

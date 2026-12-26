@@ -146,6 +146,25 @@ describe("/rrvt route", function()
         assert.truthy(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor"), "MoveFast erroring")
         assert.truthy(client.errors[1]:find("tracker broke", 1, true))
     end)
+
+    it("goes through any route addon LibGoThere knows, such as PathLab", function()
+        finally(function()
+            _G.PathlabAPI = nil
+        end)
+        local goals = {}
+        local client = NewClient():login()
+        _G.PathlabAPI = {
+            version = 3,
+            SetGoal = function(map, _, _, title)
+                goals[#goals + 1] = { map, title }
+                return true, #goals
+            end,
+        }
+        client:hover(501)
+        client:slash("route")
+        assert.same({ { 1429, "Near Vendor" } }, goals)
+        assert.falsy(client:printedContains("|Hworldmap:"), "no map pin links next to a route")
+    end)
 end)
 
 describe("map pins", function()
