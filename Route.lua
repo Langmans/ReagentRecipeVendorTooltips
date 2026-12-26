@@ -20,9 +20,27 @@ local TRAVEL_CACHE_SECONDS = 60
 local PIN_VENDORS = 3
 
 -- The providers that need no addon, the game's waypoint and a single link: the map pin links say
--- more. /rrvt route goes through any other.
----@type table<string, true>
-local WITHOUT_ADDON = { waypoint = true, pinlink = true }
+-- more. /rrvt route goes through any other, and through the waypoint for who chose that one.
+local WAYPOINT, PIN_LINK = "waypoint", "pinlink"
+
+GoThere:Prefer(OWNER, function()
+    return ns.db.route --[[@as string]]
+end)
+
+---The choice of route addon for the options panel (LibGoThere's Option, with its texts).
+---@return LibGoThereOption
+function ns.RouteOption()
+    return GoThere:Option(OWNER, function(id)
+        ns.db.route = id
+        ns.ClearTravelCache()
+    end)
+end
+
+---The route addons that cannot be chosen now, by id.
+---@return table<string, true>
+function ns.MissingRoutes()
+    return (select(3, GoThere:Choices())) --[[@as table<string, true>]]
+end
 
 ---Whether a provider with travel times is there to ask (LibGoThere).
 ---@return boolean
@@ -78,7 +96,7 @@ function ns.TravelTime(recipeID)
     local hit = travelCache[recipeID]
     if not hit or now - hit.at >= TRAVEL_CACHE_SECONDS then
         local points = Points({ recipeID })
-        local seconds = #points > 0 and GoThere:TravelTimeNearest(points) or nil
+        local seconds = #points > 0 and GoThere:TravelTimeNearest(points, OWNER) or nil
         hit = { total = seconds or false, at = now }
         travelCache[recipeID] = hit
     end
@@ -177,11 +195,15 @@ local function PrintPins(recipeIDs)
     end
 end
 
----The provider LibGoThere would send the player through now.
+---The provider LibGoThere would send the player through now; nil when the map pin links say more.
 ---@return string?
 local function Navigator()
-    for _, provider in ipairs(GoThere:Providers()) do
-        if provider.chosen then return provider.id end
+    for _, provider in ipairs(GoThere:Providers(OWNER)) do
+        local id = provider.id
+        if provider.chosen then
+            if id == PIN_LINK or id == WAYPOINT and ns.db.route ~= WAYPOINT then return nil end
+            return id
+        end
     end
 end
 
@@ -210,7 +232,7 @@ function ns.Route(itemID, pinsOnly)
     end
     local points = Points(recipeIDs)
     local navigator = not pinsOnly and #points > 0 and Navigator()
-    if navigator and not WITHOUT_ADDON[navigator] then
+    if navigator then
         ns.Log("route", ("%d places, by %s"):format(#points, navigator))
         GoThere:NavigateNearest(OWNER, points)
         return

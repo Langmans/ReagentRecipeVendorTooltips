@@ -11,6 +11,7 @@
   plus 5 silver (`/rrvt deals`, `dealpercent`, `dealsilver`). Prices from
   ItemDB or Auctionator.
 - Each recipe's line starts with the icon of the dish it makes.
+- Choose which route addon shows you the way, in the options.
 - Remembers what each of your characters knows. Recipes you know hide until
   Shift; "Known by" and "Can learn" lines name your other characters, with
   their skill when it is still too low.

@@ -36,7 +36,12 @@
 ---@field deals boolean gold AH lines and a tooltip line for recipes cheaper on the AH (/rrvt deals)
 ---@field dealPercent number a deal costs at most this share of the vendor price, 50 to 150 (/rrvt dealpercent)
 ---@field dealSilver number plus this much silver, 0 to 100 (/rrvt dealsilver)
+---@field route string the provider of LibGoThere the player chose, auto for the best
 ---@field characters table<string, ReagentRecipeVendorTooltipsCharacter>? by "Name-Realm" (Characters.lua)
+
+---The part of the client's menu description the options' dropdown fills.
+---@class ReagentRecipeVendorTooltipsMenu
+---@field CreateRadio fun(self: ReagentRecipeVendorTooltipsMenu, text: string, IsSelected: (fun(id: string): boolean), SetSelected: fun(id: string), id: string): {SetEnabled: fun(self: table, enabled: boolean)}
 
 ---One of the player's characters, as saved.
 ---@class ReagentRecipeVendorTooltipsCharacter

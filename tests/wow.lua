@@ -175,6 +175,9 @@ function NewClient(opts)
     function GetLocale()
         return locale
     end
+    function GetBuildInfo()
+        return "", "1", "", opts.era and 11509 or 16001
+    end
     local client = {
         frames = {},
         printed = {},
@@ -502,6 +505,34 @@ function NewClient(opts)
                 return self.checked and 1 or nil
             end
         end
+        -- Like WowStyle1DropdownTemplate: SetupMenu keeps what fills the menu, and each time it is
+        -- filled (GenerateMenu) its radio buttons are in frame.radios by what they choose.
+        if kind == "DropdownButton" then
+            function frame:GenerateMenu()
+                self.radios = {}
+                local radios = self.radios
+                self.generator(self, {
+                    CreateRadio = function(_, text, IsSelected, SetSelected, data)
+                        local radio = { text = text, enabled = true }
+                        function radio:SetEnabled(enabled)
+                            self.enabled = enabled
+                        end
+                        function radio.selected()
+                            return IsSelected(data)
+                        end
+                        function radio.click()
+                            SetSelected(data)
+                        end
+                        radios[data] = radio
+                        return radio
+                    end,
+                })
+            end
+            function frame:SetupMenu(generator)
+                self.generator = generator
+                self:GenerateMenu()
+            end
+        end
         -- Like OptionsSliderTemplate: its labels as parentKeys, or with opts.oldSlider only as
         -- global names ($parentText, ...) and without SetObeyStepOnDrag. SetValue reports a
         -- change through OnValueChanged, as the client does.
@@ -594,7 +625,7 @@ function NewClient(opts)
     end
 
     -- The .toc's "## Key: value" lines (read by tests/helper.lua), plus opts.metadata on top:
-    -- through C_AddOns, or the global on older clients (opts.noAddOnsAPI).
+    -- through C_AddOns, or the global where C_AddOns does not have it (opts.noAddOnsAPI).
     local function getMetadata(name, key)
         if name ~= "ReagentRecipeVendorTooltips" then return nil end
         if opts.metadata and opts.metadata[key] ~= nil then return opts.metadata[key] or nil end
@@ -605,7 +636,7 @@ function NewClient(opts)
         return name == "MoveFast" and opts.moveFast == true
     end
     if opts.noAddOnsAPI then
-        C_AddOns, GetAddOnMetadata = nil, getMetadata
+        C_AddOns, GetAddOnMetadata = { DoesAddOnExist = present, IsAddOnLoaded = present }, getMetadata
     else
         C_AddOns, GetAddOnMetadata =
             { GetAddOnMetadata = getMetadata, DoesAddOnExist = present, IsAddOnLoaded = present }, nil

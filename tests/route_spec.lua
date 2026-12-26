@@ -165,6 +165,38 @@ describe("/rrvt route", function()
         assert.same({ { 1429, "Near Vendor" } }, goals)
         assert.falsy(client:printedContains("|Hworldmap:"), "no map pin links next to a route")
     end)
+
+    it("goes by the player's choice, the game's own map pin and links in chat included", function()
+        local client = NewClient({ moveFast = true }):login()
+        local taken = {}
+        local function Take(id)
+            LibStub("LibGoThere-1.0"):RegisterProvider({
+                id = id,
+                order = 60,
+                Usable = function()
+                    return true
+                end,
+                Navigate = function()
+                    taken[#taken + 1] = id
+                    return true
+                end,
+            })
+        end
+        Take("tomtom")
+        Take("waypoint")
+        client:hover(501)
+        client.ns.db.route = "tomtom"
+        client:slash("route")
+        client.ns.db.route = "waypoint"
+        client:slash("route")
+        assert.same({ "tomtom", "waypoint" }, taken)
+        assert.equal(0, #client.mfStarted)
+        client.printed = {}
+        client.ns.db.route = "pinlink"
+        client:slash("route")
+        assert.equal(0, #client.mfStarted)
+        assert.truthy(client:printedContains("|Hworldmap:1429:"), "the map pin links, a few vendors per recipe")
+    end)
 end)
 
 describe("map pins", function()

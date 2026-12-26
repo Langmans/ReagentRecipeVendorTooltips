@@ -5,7 +5,7 @@ local ADDON_NAME, ns = ...
 --     link in the game cannot open a browser) when the .toc names one, and what the addon does;
 --   - the settings: checkboxes for /rrvt recipes and /rrvt knowntime; a matrix with a row per visibility setting
 --     (/rrvt known, altknown, knownby, canlearn, time, altfaction, faction) and a column per
---     visibility (always, with Shift, never); a slider for /rrvt max; a checkbox for /rrvt deals
+--     visibility (always, with Shift, never); a slider for /rrvt max, and beside it the route addon; a checkbox for /rrvt deals
 --     and sliders for /rrvt dealpercent and dealsilver.
 -- Everything is filled from ns.db every time the panel is shown, so a change made with /rrvt in
 -- the meantime shows up; a click writes straight to ns.db.
@@ -263,6 +263,51 @@ local function AddSlider(key, low, high, step, titleKey)
 end
 
 ns.MaxSlider = AddSlider("max", ns.MAX_LOW, ns.MAX_HIGH, 1, "OPTION_MAX")
+
+-- Which addon shows the way (Route.lua): a dropdown to the right of the slider, its title level with
+-- the slider's. The addons the player does not have are in it, greyed out. The menu is filled again
+-- each time the panel shows.
+local route = ns.RouteOption()
+local routeTitle = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+routeTitle:SetPoint("BOTTOMLEFT", ns.MaxSlider, "TOPRIGHT", 40, 4)
+routeTitle:SetText(route.name)
+local dropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
+dropdown:SetPoint("TOPLEFT", routeTitle, "BOTTOMLEFT", 0, -4)
+dropdown:SetWidth(230)
+
+---@param id string
+---@return boolean
+local function IsRoute(id)
+    return route.get() == id
+end
+
+---@param id string
+local function SetRoute(id)
+    route.set({}, id)
+end
+
+---@param _ Frame the dropdown
+---@param root ReagentRecipeVendorTooltipsMenu
+local function FillMenu(_, root)
+    local names, missing = route.values(), ns.MissingRoutes()
+    for _, id in ipairs(route.sorting()) do
+        root:CreateRadio(names[id], IsRoute, SetRoute, id):SetEnabled(not missing[id])
+    end
+end
+dropdown:SetupMenu(FillMenu)
+dropdown:HookScript("OnEnter", function()
+    GameTooltip:SetOwner(dropdown, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(route.name)
+    GameTooltip:AddLine(route.desc, 1, 1, 1, true)
+    GameTooltip:Show()
+end)
+dropdown:HookScript("OnLeave", function()
+    GameTooltip:Hide()
+end)
+syncs[#syncs + 1] = function()
+    dropdown:GenerateMenu()
+end
+ns.RouteDropdown = dropdown
 
 -- Recipes cheaper on the AH (Deals.lua): on or off, and how cheap.
 ---@type CheckButton

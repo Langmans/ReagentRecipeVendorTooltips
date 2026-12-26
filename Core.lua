@@ -55,6 +55,7 @@ ns.DEFAULTS = {
     deals = true, -- gold AH lines and a tooltip line for recipes cheaper on the AH: /rrvt deals on|off
     dealPercent = 100, -- a deal costs at most this share of the vendor price: /rrvt dealpercent <50-150>
     dealSilver = 5, -- plus this much silver: /rrvt dealsilver <0-100>
+    route = "auto", -- which addon shows the way, a provider's id of LibGoThere: the options panel
 }
 
 ---The settings: the defaults until LoadSettings replaces them with the saved table on

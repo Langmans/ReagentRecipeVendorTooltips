@@ -125,6 +125,11 @@ Each command takes `always`, `shift` or `off`. Besides those:
 - **Travel time on recipes you know** (`/rrvt knowntime on|off`, default off).
 - **With Shift: up to N vendors per recipe** (`/rrvt max <1-20>`, default 10).
   Also caps how many recipes Shift lists.
+- **Route addon** (in the panel, default "The best one I have"): which addon
+  `/rrvt route` and the travel times go through. The ones you do not have are
+  greyed out; if you remove the one you chose, the best of the others takes over
+  until it is back. "A link in the chat" gives the map pin links also with a
+  route addon.
 - **Cheap recipes on the AH** (`/rrvt deals on|off`, default on), **Cheap at
   up to N% of the vendor price** (`/rrvt dealpercent <50-150>`, default 100)
   and **plus N silver** (`/rrvt dealsilver <0-100>`, default 5).
