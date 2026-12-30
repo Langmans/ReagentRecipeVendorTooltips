@@ -1,7 +1,7 @@
 ## Interface: 11509
 ## Title: RecipeHound
 ## Category: Professions
-## Notes: Sniffs out recipes: the nearest vendor in the tooltip of a recipe and its reagents, bargains and filters on the auction house, and where drops come from.
+## Notes: Sniffs out recipes, in the tooltip: the nearest vendor, whether the auction house is cheaper, and what crafting costs and earns.
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: RecipeHoundDB

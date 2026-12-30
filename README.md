@@ -10,16 +10,23 @@
 RecipeHound sniffs out recipes: at a vendor, on the auction house or on the
 boss that drops them.
 
-Hover over a reagent, say Raw Bristle Whisker Catfish, and its tooltip tells
-you which recipes use it and where the nearest vendor sells each recipe. Hold
-Shift for every vendor of every recipe (up to 10 each, nearest first), and for
-the parts you set to show only with Shift.
+![Four tooltips. Raw Bristle Whisker Catfish: the recipe Bristle Whisker Catfish is sold by Catherine Leland in Stormwind City, 150 yards away. Recipe: Curiously Tasty Omelet: 25% cheaper on the AH, 12s against 16s at the vendor. Elixir of Lion's Strength: reagents 3s 20c, sells for 5s on the AH, a profit of 1s 55c after the 5% cut. Plans: Golden Iron Destroyer: drops from Caverndeep Ambusher in Gnomeregan, 3.4%, and Defias Captive in Stormwind Stockades, 2.9%.](media/overview.svg)
+
+Everything is in the tooltip, on the item it is about:
+
+- **A reagent:** which recipes use it, and the nearest vendor for each.
+- **A recipe:** where it is sold or what drops it, what it costs on the auction
+  house against the vendor, and which of your characters can learn it.
+- **Something you can craft:** [what the reagents cost](#what-crafting-costs)
+  and what selling it leaves.
+
+The auction house itself gets [gold lines](#cheap-recipes-on-the-auction-house)
+for cheap recipes and [filters](#filters), and one key press
+[takes you to a vendor](#getting-there).
 
 > [!NOTE]
 > **Inspiration:** standing with a stack of Raw Bristle Whisker Catfish and no idea where to buy
 > the recipe that cooks it.
-
-![Tooltips of Raw Bristle Whisker Catfish, Fine Thread and Heavy Leather, without Shift (three recipes, the nearest vendor each) and with Shift (more recipes and vendors).](media/tooltip-examples.svg)
 
 > **Recommended: install
 > [ProfessionDB](https://www.curseforge.com/wow/addons/libprofessiondb) and
@@ -33,6 +40,15 @@ the parts you set to show only with Shift.
 > faction a vendor sells to, and what a recipe costs.
 
 ![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand. Built in on WoW: Forever, LibForeverProfessions: every profession with vendors and their places, and where a recipe without a vendor comes from, such as Caverndeep Ambusher in Gnomeregan, 3.4%.](media/optional-addons.svg)
+
+## Where recipes are sold
+
+Hover over a reagent, say Raw Bristle Whisker Catfish: its tooltip lists the
+recipes that use it, each with its nearest vendor. Hold Shift for every vendor
+of every recipe (up to 10 each, nearest first), and for the parts you set to
+show only with Shift.
+
+![Tooltips of Raw Bristle Whisker Catfish, Fine Thread and Heavy Leather, without Shift (three recipes, the nearest vendor each) and with Shift (more recipes and vendors).](media/tooltip-examples.svg)
 
 - **Distance** is as the crow flies, in yards, from where you stand to the
   vendor's nearest spawn point. Vendors on another continent, or anywhere while
