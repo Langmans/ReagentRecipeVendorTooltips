@@ -6,7 +6,7 @@
 ## Version: 1.0.0
 ## SavedVariables: RecipeHoundDB
 ## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, SourceSeekDB, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
-## IconTexture: Interface\Icons\INV_Misc_Food_15
+## IconTexture: Interface\Icons\Ability_Tracking
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/RecipeHound
 ## X-Recommended-Addons: HandyNotes_LearnableRecipes
