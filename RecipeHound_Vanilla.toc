@@ -1,7 +1,7 @@
 ## Interface: 11509
 ## Title: RecipeHound
 ## Category: Professions
-## Notes: Sniffs out recipes, in the tooltip: the nearest vendor, whether the auction house is cheaper, and what crafting costs and earns.
+## Notes: Sniffs out recipes, in the tooltip: the nearest vendor, whether the auction house is cheaper, what crafting costs and earns, and on WoW: Forever what drops them.
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: RecipeHoundDB
