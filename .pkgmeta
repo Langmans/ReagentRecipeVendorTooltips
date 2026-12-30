@@ -16,7 +16,7 @@ externals:
     tag: 5
   Libs/LibAskAround-1.0:
     url: https://github.com/Langmans/LibAskAround-1.0.git
-    tag: 1
+    tag: 2
   Libs/LibForeverProfessions:
     url: https://github.com/Danpiel/LibForeverProfessions.git
     tag: v2026.12.30.2
