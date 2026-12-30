@@ -102,6 +102,7 @@ ns.Locales.frFR = {
         SOURCE_WORLD = "%d créatures différentes",
         SOURCE_SHARED = "Butin commun des boss",
         SOURCE_TRASH = "Butin des autres ennemis",
+        SOURCE_WORLD_DROP = "Butin mondial, les meilleures chances :",
         DEALS_STATUS = "Recettes bon marché à l'HV %s : jusqu'à %d%% du prix du vendeur + %d argent.",
         DEALS_ON = "Les recettes bon marché ont une ligne dorée à l'HV ; l'infobulle d'une recette compare "
             .. "l'HV à son vendeur.",

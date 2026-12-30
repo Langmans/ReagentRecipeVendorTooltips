@@ -102,6 +102,7 @@ ns.Locales.esES = {
         SOURCE_WORLD = "%d criaturas distintas",
         SOURCE_SHARED = "Botín común de los jefes",
         SOURCE_TRASH = "Botín de otros enemigos",
+        SOURCE_WORLD_DROP = "Botín de mundo, las mejores probabilidades:",
         DEALS_STATUS = "Recetas baratas en la casa de subastas %s: hasta el %d%% del precio del vendedor + %d de plata.",
         DEALS_ON = "Las recetas baratas tienen una línea dorada en la subasta; la descripción de una receta "
             .. "compara la subasta con su vendedor.",

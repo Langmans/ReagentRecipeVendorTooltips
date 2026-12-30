@@ -100,6 +100,7 @@ ns.Locales.koKR = {
         SOURCE_WORLD = "서로 다른 생물 %d종",
         SOURCE_SHARED = "우두머리 공용 전리품",
         SOURCE_TRASH = "다른 적의 전리품",
+        SOURCE_WORLD_DROP = "월드 드롭, 확률이 가장 높은 곳:",
         DEALS_STATUS = "경매장의 저렴한 제조법 %s: 상인 가격의 최대 %d%% + %d실버.",
         DEALS_ON = "저렴한 제조법은 경매장 목록에서 금색 줄로 표시되고, 제조법 툴팁은 경매장과 상인의 가격을 비교합니다.",
         DEALS_OFF = "경매장의 금색 줄과 제조법 툴팁의 가격 비교를 표시하지 않습니다.",

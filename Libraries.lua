@@ -94,11 +94,27 @@ function ns.ProfessionDB()
     return nil
 end
 
+---@return boolean
+local function IsForever()
+    local interface = select(4, GetBuildInfo())
+    return interface >= FOREVER_LOW and interface <= FOREVER_HIGH
+end
+
+---LibItemDB for what drops an item; nil on WoW: Forever, where it only knows Classic's drops.
+---@return RecipeHoundDropDB?
+function ns.DropDB()
+    ---@type RecipeHoundItemDB?
+    local itemDB = not IsForever() and LibStub("LibItemDB-1.0", true) or nil
+    if itemDB and itemDB.GetItemPlaces and itemDB.GetSources and itemDB:IsReady() then
+        return itemDB --[[@as RecipeHoundDropDB]]
+    end
+    return nil
+end
+
 ---LibForeverProfessions; nil on any other client than the one it is about.
 ---@return RecipeHoundForeverProfessions?
 function ns.ForeverProfessions()
-    local interface = select(4, GetBuildInfo())
-    if interface < FOREVER_LOW or interface > FOREVER_HIGH then return nil end
+    if not IsForever() then return nil end
     ---@type RecipeHoundForeverProfessions?
     local lib = LibStub("LibForeverProfessions-1.0", true)
     return lib

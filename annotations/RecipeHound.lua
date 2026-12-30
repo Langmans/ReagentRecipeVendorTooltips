@@ -176,7 +176,22 @@
 ---@field GetVendorBasePrice? fun(self: RecipeHoundItemDB, itemID: number): number? copper, only for items a vendor sells without a stock limit
 ---@field GetVendorBuyPrice? fun(self: RecipeHoundItemDB, itemID: number): number? copper: a price seen at a merchant (reputation discount included), else Auctionator's vendor cache, else the base price
 ---@field GetPrice? fun(self: RecipeHoundItemDB, itemID: number, statistic?: string): number? copper on the AH, from the price source the player picked in ItemDB
+---@field GetItemPlaces? fun(self: RecipeHoundItemDB, itemID: number): RecipeHoundItemPlace[]? MINOR 36 and later
+---@field GetSources? fun(self: RecipeHoundItemDB, itemID: number): RecipeHoundItemSource[]
 ---@field IsReady fun(self: RecipeHoundItemDB): boolean
+
+---A creature, vendor or object LibItemDB says an item comes from.
+---@class RecipeHoundItemPlace
+---@field kind "drop"|"vendor"|"object"|"quest"
+---@field name string
+---@field chance? number percent
+---@field places RecipeHoundNpcPlace[]
+
+---A boss that has an item, or a general place such as "World Drop" (then without a boss).
+---@class RecipeHoundItemSource
+---@field boss? string
+---@field instance? string
+---@field rate? number percent
 
 ---The parts of Auctionator's API v1 Deals.lua uses; the first argument is the caller's name.
 ---@class RecipeHoundAuctionatorAPI
@@ -253,6 +268,21 @@ BugGrabber = nil
 ---@class RecipeHoundAuctionFilter
 ---@field text string
 ---@field passes fun(itemID: number, price: number): boolean
+
+---LibItemDB with what drops an item, as ns.DropDB gives it.
+---@class RecipeHoundDropDB
+---@field GetItemPlaces fun(self: RecipeHoundDropDB, itemID: number): RecipeHoundItemPlace[]?
+---@field GetSources fun(self: RecipeHoundDropDB, itemID: number): RecipeHoundItemSource[]
+
+---A source of a recipe item, before it is a line.
+---@class RecipeHoundFoundSource
+---@field name string
+---@field where? string
+---@field chance? number percent
+---@field order number its place in LibItemDB's answer, which decides between equal chances
+
+---A line of a recipe item's sources: the name, and the place with the chance.
+---@alias RecipeHoundSourceLine {[1]: string, [2]: string?}
 
 ---Where LibItemDB says a creature stands.
 ---@class RecipeHoundNpcPlaces

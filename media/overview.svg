@@ -61,7 +61,7 @@
 
   <!-- 4: a recipe nobody sells -->
   <text class="col" x="450" y="242">Who drops it?</text>
-  <text class="sub" x="450" y="261">On a recipe no vendor sells, with the chance (WoW: Forever)</text>
+  <text class="sub" x="450" y="261">On a recipe no vendor sells: where, and with what chance</text>
   <rect class="box" x="450" y="274" width="410" height="130" rx="4"/>
   <text class="item" x="464" y="298" fill="#1eff00">Plans: Golden Iron Destroyer</text>
   <text class="head" x="464" y="322">Where it comes from</text>

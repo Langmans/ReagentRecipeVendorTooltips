@@ -45,6 +45,14 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   runs CI with it (`tests/foreverlib_spec.lua` tests the real library, in an
   environment of its own) and commits the new tag to `.pkgmeta` when that
   passes; else it opens an issue. Players get it with this addon's next release.
+- `Sources.lua` — where a recipe item without a vendor comes from
+  (`ns.AddSourceLines`), made once per item. On Forever from
+  LibForeverProfessions; on Classic Era from ItemDB (`ns.DropDB`):
+  `GetItemPlaces` gives the creatures and chests, at most 8 and 6 per item, and
+  `GetSources` whether it is a world drop, and the bosses for items without
+  places. ItemDB's drops on Forever are Classic's, so they are not used there.
+  Its chances come from the [CMaNGOS](https://github.com/cmangos) Classic
+  database (the header of its `ItemPlaces.lua` says so).
 - `Deals.lua` — recipe items' AH price next to their vendor's
   (`ns.VendorPrice`, `ns.AuctionPrice`). The tooltip compares the two
   (`ns.AddPriceComparison`): the bars are inline textures in the line's text,

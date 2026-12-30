@@ -43,6 +43,8 @@
 - On Forever every profession works without other addons:
   LibForeverProfessions is built in. A recipe item no vendor sells says where it
   comes from, with the drop chance.
+- On Classic Era a recipe item no vendor sells says where it comes from as well:
+  creatures, chests and bosses with their chance, with ProfessionDB and ItemDB.
 - Reagents vendors sell without a stock limit, such as Fine Thread, show
   their block only with Shift (`/recipe vendorsold`; needs ItemDB).
 - English, German, French, Spanish, Korean and Russian.

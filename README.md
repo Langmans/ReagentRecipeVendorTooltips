@@ -33,13 +33,13 @@ for cheap recipes and [filters](#filters), and one key press
 > [ItemDB](https://www.curseforge.com/wow/addons/libitemdb).** On Classic Era the
 > addon on its own knows Cooking. With ProfessionDB it knows the vendor recipes of every
 > profession, Alchemy to Tailoring; with ItemDB as well, it shows where those
-> vendors stand, with distance and coordinates.
+> vendors stand, with distance and coordinates, and what drops the other recipes.
 > On WoW: Forever the addon already knows every profession by itself, with
 > [LibForeverProfessions](https://www.curseforge.com/wow/addons/libforeverprofessions)
 > (by Danpiel) built in. There the two add more vendors per recipe, which
 > faction a vendor sells to, and what a recipe costs.
 
-![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand. Built in on WoW: Forever, LibForeverProfessions: every profession with vendors and their places, and where a recipe without a vendor comes from, such as Caverndeep Ambusher in Gnomeregan, 3.4%.](media/optional-addons.svg)
+![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand and, on Classic Era, what drops the rest. Built in on WoW: Forever, LibForeverProfessions: every profession with vendors and their places, and where a recipe without a vendor comes from, such as Caverndeep Ambusher in Gnomeregan, 3.4%.](media/optional-addons.svg)
 
 ## Where recipes are sold
 
@@ -187,6 +187,13 @@ chance, dungeons, chests, quests, the likeliest first. Its data is rebuilt daily
 from what players see; for the very newest, install it as an addon of its own
 too. It does not say which faction a vendor belongs to: one
 that ItemDB does not know either is listed as if it sells to everyone.
+
+On Classic Era, a recipe item that no vendor sells says **Where it comes from**
+too, with ProfessionDB and ItemDB installed: the creatures, chests and bosses
+with the best chance. ItemDB takes those from the
+[CMaNGOS](https://github.com/cmangos) emulator's database, so they are its
+estimate, not counts from the game. A **World drop** can come from many more
+creatures than the ones listed.
 
 ## Settings
 

@@ -102,6 +102,7 @@ ns.Locales.deDE = {
         SOURCE_WORLD = "%d verschiedene Kreaturen",
         SOURCE_SHARED = "Gemeinsame Beute der Bosse",
         SOURCE_TRASH = "Beute anderer Gegner",
+        SOURCE_WORLD_DROP = "Weltweite Beute, die besten Chancen:",
         DEALS_STATUS = "Günstige Rezepte im AH %s: bis zu %d%% des Händlerpreises + %d Silber.",
         DEALS_ON = "Günstige Rezepte bekommen eine goldene Zeile im AH; der Tooltip eines Rezepts vergleicht "
             .. "das AH mit dem Händler.",

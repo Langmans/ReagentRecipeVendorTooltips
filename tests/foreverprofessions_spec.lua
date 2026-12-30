@@ -79,7 +79,7 @@ describe("LibForeverProfessions", function()
                 "Item 953",
                 "Where it comes from",
                 "  Edwin | Deadmines, 12.5%",
-                "  Bandit | Elwynn Forest 10.0, 20.0, 0.8%",
+                "  Bandit | Elwynn Forest 10.0, 20.0, 0.80%",
                 "  Old Chest",
                 "  Quest: A Bitter Brew",
                 "  40 different creatures",
@@ -93,7 +93,7 @@ describe("LibForeverProfessions", function()
             client.ns.db.max = 2
             local lines = client:hover(953)
             assert.equal(4, #lines)
-            assert.equal("  Bandit | Elwynn Forest 10.0, 20.0, 0.8%", lines[4])
+            assert.equal("  Bandit | Elwynn Forest 10.0, 20.0, 0.80%", lines[4])
         end)
 
         it("names a vendor without a place", function()

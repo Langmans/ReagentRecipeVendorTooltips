@@ -68,6 +68,7 @@ ns.Locales.enUS = {
         SOURCE_WORLD = "%d different creatures",
         SOURCE_SHARED = "Shared by the bosses",
         SOURCE_TRASH = "Dropped by other enemies",
+        SOURCE_WORLD_DROP = "World drop, the best chances:",
 
         -- Getting there (Route.lua). PIN_LINE: a vendor, its map pin link, its place.
         MAP_PIN = "Map Pin Location",

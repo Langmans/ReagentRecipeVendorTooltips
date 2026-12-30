@@ -36,7 +36,8 @@
   <text x="650" y="80" font-size="14" fill="#ffd100">where they stand</text>
   <text x="650" y="108" font-size="13" fill="#d8d8e0">those vendors with zone,</text>
   <text x="650" y="130" font-size="13" fill="#d8d8e0">x/y and distance, and a</text>
-  <text x="650" y="152" font-size="13" fill="#d8d8e0">route or map pin to them</text>
+  <text x="650" y="152" font-size="13" fill="#d8d8e0">route or map pin to them;</text>
+  <text x="650" y="174" font-size="13" fill="#d8d8e0">on Era: what drops the rest</text>
   <text x="650" y="200" font-size="12" fill="#8a8fa3">LibItemDB-1.0</text>
 
   <!-- LibForeverProfessions, built in on WoW: Forever -->
