@@ -43,11 +43,12 @@ ns.Locales.enUS = {
         COMPARE_RESELL = "Resell on the AH",
         COMPARE_CUT = "after the %d%% cut",
         -- The recipe filters in the AH's filter menu (AuctionFilters.lua): a title, a checkbox each.
-        FILTER_TITLE = "Recipes sold by vendors",
+        FILTER_TITLE = "Recipes",
         FILTER_CHEAP = "Cheaper than the vendor",
         FILTER_RESELL = "Worth reselling",
         FILTER_UNKNOWN = "Not known yet",
         FILTER_LEARN = "One of my characters can learn it",
+        FILTER_DROP = "Drops and others without a vendor",
 
         -- Getting there (Route.lua). PIN_LINE: a vendor, its map pin link, its place.
         MAP_PIN = "Map Pin Location",

@@ -127,6 +127,17 @@ end
 local skillByName = {}
 local namesComplete = false
 
+---Calls a function for every recipe the addon knows, sold by a vendor or not.
+---@param fn fun(recipeID: number, skill: number)
+local function ForEveryRecipe(fn)
+    for recipeID, recipe in pairs(ns.Data.recipes) do
+        fn(recipeID, recipe.skill)
+    end
+    for recipeID, recipe in pairs(ns.Data.others) do
+        fn(recipeID, recipe.skill)
+    end
+end
+
 ---The skill line of the data's profession with this name, or nil.
 ---@param name string
 ---@return number?
@@ -178,9 +189,9 @@ end
 function ns.ScanSpellbook()
     local isKnown = C_SpellBook and C_SpellBook.IsSpellKnown or IsSpellKnown
     if not isKnown then return end
-    for recipeID in pairs(ns.Data.recipes) do
+    ForEveryRecipe(function(recipeID)
         if isKnown(recipeID) then ns.me.known[recipeID] = true end
-    end
+    end)
 end
 
 ---Classic Era's profession window lists only the recipes the character knows, each with a link
@@ -196,7 +207,7 @@ local function ScanOldTradeSkill()
         ---@diagnostic disable-next-line: wrong-flavor-api
         local link = GetTradeSkillRecipeLink(index)
         local recipeID = link and tonumber(link:match("enchant:(%d+)"))
-        if recipeID and ns.Data.recipes[recipeID] then ns.me.known[recipeID] = true end
+        if recipeID and (ns.Data.recipes[recipeID] or ns.Data.others[recipeID]) then ns.me.known[recipeID] = true end
     end
 end
 
@@ -218,13 +229,13 @@ function ns.ScanTradeSkill()
     ---@diagnostic disable-next-line: wrong-flavor-api
     local info = api.GetBaseProfessionInfo()
     if not info then return end
-    for recipeID, recipe in pairs(ns.Data.recipes) do
-        if recipe.skill == info.professionID or recipe.skill == info.parentProfessionID then
+    ForEveryRecipe(function(recipeID, skill)
+        if skill == info.professionID or skill == info.parentProfessionID then
             ---@diagnostic disable-next-line: wrong-flavor-api
             local data = api.GetRecipeInfo(recipeID)
             if data and type(data.learned) == "boolean" then ns.me.known[recipeID] = data.learned end
         end
-    end
+    end)
 end
 
 ---@param recipeID number
@@ -291,7 +302,7 @@ end
 ---@param recipeID number
 ---@return boolean
 function ns.AnyoneCanLearn(recipeID)
-    local recipe = ns.Data.recipes[recipeID]
+    local recipe = ns.Data.recipes[recipeID] or ns.Data.others[recipeID]
     for _, character in pairs(ns.Characters()) do
         local profession = character.professions[recipe.skill]
         local rank = type(profession) == "table" and profession.rank

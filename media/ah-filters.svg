@@ -26,21 +26,23 @@
   <rect x="545" y="20" width="335" height="220" rx="6" fill="#0b0f1e" stroke="#5b6075" stroke-width="2"/>
   <text x="562" y="48" font-size="13" fill="#8a8fa3">... the AH's own filters</text>
   <line x1="562" y1="62" x2="863" y2="62" stroke="#2a2e3f"/>
-  <text x="562" y="88" font-size="14" fill="#ffd100">Recipes sold by vendors</text>
+  <text x="562" y="84" font-size="14" fill="#ffd100">Recipes</text>
   <g fill="#232840" stroke="#8c96b4">
-    <rect x="562" y="104" width="15" height="15" rx="2"/>
-    <rect x="562" y="134" width="15" height="15" rx="2"/>
-    <rect x="562" y="164" width="15" height="15" rx="2"/>
-    <rect x="562" y="194" width="15" height="15" rx="2"/>
+    <rect x="562" y="96" width="15" height="15" rx="2"/>
+    <rect x="562" y="123" width="15" height="15" rx="2"/>
+    <rect x="562" y="150" width="15" height="15" rx="2"/>
+    <rect x="562" y="177" width="15" height="15" rx="2"/>
+    <rect x="562" y="204" width="15" height="15" rx="2"/>
   </g>
   <g fill="none" stroke="#ffd100" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M565 111l4 4 7-9"/>
-    <path d="M565 201l4 4 7-9"/>
+    <path d="M565 103l4 4 7-9"/>
+    <path d="M565 184l4 4 7-9"/>
   </g>
   <g font-size="14" fill="#ffffff">
-    <text x="588" y="117">Cheaper than the vendor</text>
-    <text x="588" y="147">Worth reselling</text>
-    <text x="588" y="177">Not known yet</text>
-    <text x="588" y="207">One of my characters can learn it</text>
+    <text x="588" y="109">Cheaper than the vendor</text>
+    <text x="588" y="136">Worth reselling</text>
+    <text x="588" y="163">Not known yet</text>
+    <text x="588" y="190">One of my characters can learn it</text>
+    <text x="588" y="217">Drops and others without a vendor</text>
   </g>
 </svg>

@@ -5,4 +5,4 @@ local _, ns = ...
 -- shape is in annotations\ReagentRecipeVendorTooltips.lua.
 
 ---@type ReagentRecipeVendorTooltipsData
-ns.Data = { recipes = {}, npcs = {} }
+ns.Data = { recipes = {}, npcs = {}, others = {} }

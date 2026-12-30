@@ -52,6 +52,9 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   again after `AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED`. An addon that sorts
   the list out too (DeltaSim) puts its own table in `browseResults` later on:
   a hook on the list's `DirtyScrollFrame` filters that one as well.
+  The recipes LibProfessionDB has an item for but no vendor the addon can
+  place are in `ns.Data.others` (skill, level, item, and `sold` when it does
+  name a vendor); only the filters and the known-recipe scans read them.
 - `InGame\AuctionCheck.lua` — checks in the running game, not in a release (the
   .toc names it between `#@debug@` lines). `/rrvt check` on the AH's Buy tab
   goes through the filters, the gold lines and the tooltips, about a minute,

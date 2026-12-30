@@ -144,7 +144,7 @@ describe("the checks in the game", function()
         assert.truthy(found, client:printedText())
         assert.equal(true, found.ok, found.info)
         assert.equal(1, AuctionHouseFrame.CategoriesList.category)
-        for i = 2, 5 do
+        for i = 2, 6 do
             assert.equal(false, client:auctionFilterMenu()[i].checked)
         end
         assert.same({ 900, 900, 901 }, client:auctionItems())

@@ -74,6 +74,15 @@
 ---@class ReagentRecipeVendorTooltipsData
 ---@field recipes table<number, ReagentRecipeVendorTooltipsRecipe> by recipe spell ID
 ---@field npcs table<number, ReagentRecipeVendorTooltipsNPC> by NPC ID
+---@field others table<number, ReagentRecipeVendorTooltipsOtherRecipe> the recipes with an item that are not in recipes, by recipe spell ID; from LibProfessionDB
+
+---A recipe with a recipe item and no vendor to send the player to, mostly a drop: only the auction
+---house's filters know it.
+---@class ReagentRecipeVendorTooltipsOtherRecipe
+---@field skill number the profession's skill line
+---@field learnedAt number the skill it is learned at
+---@field item number the recipe item that teaches it
+---@field sold true? a vendor does sell it, one the addon has no place for
 
 ---A recipe that NPCs sell.
 ---@class ReagentRecipeVendorTooltipsRecipe

@@ -5,8 +5,9 @@ local _, ns = ...
 -- filters look at it does not know, so they thin out the results the client has: after every page
 -- Blizzard's browse frame takes in, and at once when a filter is switched. While one is on, the
 -- pages that are left are fetched too, as the list alone only asks for more on scrolling.
--- They know the recipes vendors sell (ns.Data), so any other item is left out. Not saved: a list
--- that still hides things a day later is a riddle.
+-- They know the recipes vendors sell and, with ProfessionDB, the others that have an item (mostly
+-- drops); any other item is left out. The two that look at the vendor's price only let through
+-- what a vendor sells. Not saved: a list that still hides things a day later is a riddle.
 
 local L = ns.L
 
@@ -46,8 +47,8 @@ end
 ---@param price number copper
 ---@return boolean
 local function IsWorthReselling(itemID, price)
-    local vendorPrice = ns.VendorPrice(itemID)
-    return vendorPrice ~= nil and ns.ResaleProfit(price, vendorPrice) > 0
+    local vendorPrice = ns.IsRecipeItem(itemID) and ns.VendorPrice(itemID)
+    return vendorPrice and ns.ResaleProfit(price, vendorPrice) > 0 or false
 end
 
 ---@param itemID number
@@ -62,6 +63,19 @@ local function IsLearnable(itemID)
     return TeachesOne(itemID, ns.AnyoneCanLearn)
 end
 
+---@param recipeID number
+---@return boolean
+local function Unsold(recipeID)
+    local recipe = ns.Data.others[recipeID]
+    return recipe ~= nil and not recipe.sold
+end
+
+---@param itemID number
+---@return boolean
+local function IsDrop(itemID)
+    return TeachesOne(itemID, Unsold)
+end
+
 ---The filters in the menu's order.
 ---@type ReagentRecipeVendorTooltipsAuctionFilter[]
 local FILTERS = {
@@ -69,6 +83,7 @@ local FILTERS = {
     { text = L.FILTER_RESELL, passes = IsWorthReselling },
     { text = L.FILTER_UNKNOWN, passes = IsUnknown },
     { text = L.FILTER_LEARN, passes = IsLearnable },
+    { text = L.FILTER_DROP, passes = IsDrop },
 }
 
 ---The filters that are on, and how many.
@@ -80,7 +95,7 @@ local activeCount = 0
 ---@return boolean
 local function Passes(result)
     local itemID = result.itemKey and result.itemKey.itemID
-    if not itemID or not ns.IsRecipeItem(itemID) then return false end
+    if not itemID or not ns.RecipesTaught(itemID) then return false end
     for filter in pairs(active) do
         if not filter.passes(itemID, result.minPrice or 0) then return false end
     end

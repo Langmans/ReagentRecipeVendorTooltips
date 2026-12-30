@@ -14,8 +14,11 @@ local _, ns = ...
 local byReagent
 ---@type table<number, number[]>?
 local byRecipeItem
+-- The recipe items of ns.Data.others.
+---@type table<number, number[]>
+local byOtherItem = {}
 
----Builds both indexes. Each list is sorted by the skill the recipe is learned at, then by name,
+---Builds the indexes. Each list of the first two is sorted by the skill the recipe is learned at, then by name,
 ---so the tooltip lists recipes in the order a cook meets them.
 local function BuildIndex()
     local recipes = ns.Data.recipes
@@ -37,6 +40,9 @@ local function BuildIndex()
             add(reagents, itemID, recipeID)
         end
         add(recipeItems, recipe.item, recipeID)
+    end
+    for recipeID, recipe in pairs(ns.Data.others) do
+        add(byOtherItem, recipe.item, recipeID)
     end
     ---@param a number
     ---@param b number
@@ -79,16 +85,19 @@ end
 ---@param itemID number
 ---@return boolean
 function ns.IsRecipeItem(itemID)
-    return ns.RecipesTaught(itemID) ~= nil
+    if not byRecipeItem then BuildIndex() end
+    ---@cast byRecipeItem table<number, number[]>
+    return byRecipeItem[itemID] ~= nil
 end
 
----The recipes a recipe item teaches, or nil for any other item.
+---The recipes a recipe item teaches, sold by vendors or not (ns.Data.others), or nil for any other
+---item.
 ---@param itemID number
 ---@return number[]?
 function ns.RecipesTaught(itemID)
     if not byRecipeItem then BuildIndex() end
     ---@cast byRecipeItem table<number, number[]>
-    return byRecipeItem[itemID]
+    return byRecipeItem[itemID] or byOtherItem[itemID]
 end
 
 ---A point on a map in world coordinates, or nil when the client cannot place it.

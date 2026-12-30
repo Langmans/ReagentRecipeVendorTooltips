@@ -64,10 +64,10 @@ expensive, it also says what is left if you buy the recipe from the vendor and
 
 ### Filters
 
-The AH's own **Filter** menu gets four more checkboxes, under "Recipes sold by
-vendors" (WoW: Forever):
+The AH's own **Filter** menu gets five more checkboxes, under "Recipes" (WoW:
+Forever):
 
-![The filter menu with the title "Recipes sold by vendors" and four checkboxes: Cheaper than the vendor (on), Worth reselling, Not known yet and One of my characters can learn it (on). The list beside it shows the two recipes that pass both.](media/ah-filters.svg)
+![The filter menu with the title "Recipes" and five checkboxes: Cheaper than the vendor (on), Worth reselling, Not known yet, One of my characters can learn it (on) and Drops and others without a vendor. The list beside it shows the two recipes that pass both.](media/ah-filters.svg)
 
 - **Cheaper than the vendor**: the gold lines alone.
 - **Worth reselling**: the AH price leaves a profit over the vendor's, after
@@ -75,11 +75,15 @@ vendors" (WoW: Forever):
 - **Not known yet**: what this character does not know.
 - **One of my characters can learn it**: any of your characters, this one too,
   has the profession and the skill and does not know it.
+- **Drops and others without a vendor**: what no vendor is known to sell,
+  mostly drops.
 
 Tick more than one and a recipe has to pass them all. A filter picks the AH's
 **Recipes** category, so the server sends recipes alone, and the addon fetches
 the pages that are left by itself; the list fills up while it does. Recipes
-that no vendor sells are left out. The filters are off again after a `/reload`,
+without a vendor come from ProfessionDB: without that addon the filters know
+only what vendors sell. For what a character already knows of them, open its
+profession window once. The filters are off again after a `/reload`,
 and the red cross on the Filter button clears them.
 
 ### Where the prices come from

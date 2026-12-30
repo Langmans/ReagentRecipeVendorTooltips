@@ -67,8 +67,10 @@ local function Vendors(itemDB, sellers)
 end
 
 ---Adds to ns.Data every recipe LibProfessionDB knows a vendor and a recipe item for, of the
----professions the addon has no data of its own for, with the NPCs that sell them. Called once, on
----ADDON_LOADED: the libraries are optional dependencies, loaded before this addon when installed.
+---professions the addon has no data of its own for, with the NPCs that sell them. The other
+---recipes with an item, of every profession, go into ns.Data.others: mostly drops, for the auction
+---house's filters. Books that raise a skill's maximum teach no recipe, and a recipe that never
+---existed in the game is no use. Called once, on ADDON_LOADED: the libraries are optional dependencies, loaded before this addon when installed.
 function ns.LoadLibraryRecipes()
     ---@type ReagentRecipeVendorTooltipsProfessionDB?
     local professionDB = LibStub("LibProfessionDB-1.0", true)
@@ -82,7 +84,7 @@ function ns.LoadLibraryRecipes()
     if not itemDB then ns.Log("data", "ItemDB", UNUSABLE) end
     local added = 0
 
-    local recipes, npcs = ns.Data.recipes, ns.Data.npcs
+    local recipes, others = ns.Data.recipes, ns.Data.others
     ---@type table<number, true>
     local own = {}
     for _, recipe in pairs(recipes) do
@@ -91,11 +93,15 @@ function ns.LoadLibraryRecipes()
     ---@type fun(): number, number, ReagentRecipeVendorTooltipsProfessionRecipe
     local nextRecipe = professionDB:Iterate()
     for profId, recipeId, entry in nextRecipe do
-        local item = not own[profId] and not recipes[recipeId] and professionDB:GetRecipeItem(recipeId)
+        ---@type number?, boolean?
+        local item, isBook
+        if not recipes[recipeId] then
+            item, isBook = professionDB:GetRecipeItem(recipeId)
+        end
         local sources = item and professionDB:GetRecipeSources(recipeId)
         local sellers = sources and sources.vendor
-        local vendors = item and sellers and entry.reagents and Vendors(itemDB, sellers)
-        if vendors and #vendors > 0 then
+        local vendors = not own[profId] and sellers and entry.reagents and Vendors(itemDB, sellers)
+        if item and vendors and #vendors > 0 then
             ---@type number[]
             local reagents = {}
             for reagent in pairs(entry.reagents) do
@@ -112,6 +118,13 @@ function ns.LoadLibraryRecipes()
                 vendors = vendors,
             }
             added = added + 1
+        elseif item and not isBook and not (professionDB.IsHiddenRecipe and professionDB:IsHiddenRecipe(recipeId)) then
+            others[recipeId] = {
+                skill = profId,
+                learnedAt = entry.requiredSkill or 0,
+                item = item,
+                sold = sellers and #sellers > 0 or nil,
+            }
         end
     end
     ns.Log("data", added .. " recipes from ProfessionDB")

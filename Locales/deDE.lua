@@ -80,11 +80,12 @@ ns.Locales.deDE = {
         COMPARE_VENDOR = "Beim Händler kaufen",
         COMPARE_RESELL = "Im AH weiterverkaufen",
         COMPARE_CUT = "nach %d%% Gebühr",
-        FILTER_TITLE = "Rezepte von Händlern",
+        FILTER_TITLE = "Rezepte",
         FILTER_CHEAP = "Günstiger als beim Händler",
         FILTER_RESELL = "Weiterverkauf lohnt sich",
         FILTER_UNKNOWN = "Noch nicht bekannt",
         FILTER_LEARN = "Einer meiner Charaktere kann es lernen",
+        FILTER_DROP = "Beute und anderes ohne Händler",
         DEALS_STATUS = "Günstige Rezepte im AH %s: bis zu %d%% des Händlerpreises + %d Silber.",
         DEALS_ON = "Günstige Rezepte bekommen eine goldene Zeile im AH; der Tooltip eines Rezepts vergleicht "
             .. "das AH mit dem Händler.",

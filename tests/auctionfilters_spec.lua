@@ -4,6 +4,7 @@
 
 local CHEAP, RESELL = "Cheaper than the vendor", "Worth reselling"
 local UNKNOWN, LEARN = "Not known yet", "One of my characters can learn it"
+local DROP = "Drops and others without a vendor"
 
 describe("the auction house's recipe filters", function()
     ---A client with an open AH, on a character with this Cooking skill (none without).
@@ -15,12 +16,12 @@ describe("the auction house's recipe filters", function()
 
     it("are checkboxes under their own title in the filter menu, all off", function()
         local entries = atAuctionHouse():auctionFilterMenu()
-        assert.same({ text = "Recipes sold by vendors", title = true }, entries[1])
-        for i, text in ipairs({ CHEAP, RESELL, UNKNOWN, LEARN }) do
+        assert.same({ text = "Recipes", title = true }, entries[1])
+        for i, text in ipairs({ CHEAP, RESELL, UNKNOWN, LEARN, DROP }) do
             assert.equal(text, entries[i + 1].text)
             assert.equal(false, entries[i + 1].checked)
         end
-        assert.equal(5, #entries)
+        assert.equal(6, #entries)
     end)
 
     it("leave the list alone when none is on", function()
@@ -66,6 +67,43 @@ describe("the auction house's recipe filters", function()
         assert.same({ 900, 901 }, client:searchAuctionHouse(rows):auctionItems())
         client.ns.db.characters.Alt.professions[185] = { max = 150 }
         assert.same({}, client:searchAuctionHouse(rows):auctionItems(), "a skill that was never read")
+    end)
+
+    -- With ProfessionDB: item 950 is sold by a vendor, 951 is not, 952 is sold but not in the
+    -- addon's own Cooking data (FakeProfessionDB in tests/wow.lua).
+    describe("with recipes no vendor sells", function()
+        local ROWS = { { 900, 1 }, { 950, 1 }, { 951, 1 }, { 952, 1 }, { 501, 1 } }
+
+        local function withDrops(filter)
+            local client = NewClient({ itemDB = true, professionDB = true }):login():openAuctionHouse({})
+            return client:toggleAuctionFilter(filter)
+        end
+
+        it("drop: those alone", function()
+            assert.same({ 951 }, withDrops(DROP):searchAuctionHouse(ROWS):auctionItems())
+        end)
+
+        it("not known yet: they are in it, until the character knows them", function()
+            local client = withDrops(UNKNOWN):searchAuctionHouse(ROWS)
+            assert.same({ 900, 950, 951, 952 }, client:auctionItems())
+            client.ns.Learned(201)
+            assert.same({ 900, 950, 952 }, client:searchAuctionHouse(ROWS):auctionItems())
+        end)
+
+        it("can learn: they are in it, for a character with the skill", function()
+            local client = withDrops(LEARN)
+            client.ns.me.professions = { [171] = { rank = 1, max = 75 } }
+            assert.same({ 951 }, client:searchAuctionHouse(ROWS):auctionItems())
+        end)
+
+        it("resell: they are not, even with a vendor price", function()
+            local client = withDrops(RESELL)
+            local itemDB = LibStub.libs["LibItemDB-1.0"]
+            itemDB.GetVendorBuyPrice = function()
+                return 10
+            end
+            assert.same({ 950 }, client:searchAuctionHouse({ { 950, 900 }, { 951, 900 } }):auctionItems())
+        end)
     end)
 
     it("together: only what passes them all", function()

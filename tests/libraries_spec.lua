@@ -37,6 +37,38 @@ describe("recipes from the libraries", function()
         assert.equal("Fish Stew", ns.Data.recipes[100].name)
     end)
 
+    it("keeps the other recipes with an item apart, for the auction house's filters", function()
+        local client = NewClient({ professionDB = true, itemDB = true }):login()
+        local ns = client.ns
+        assert.same({ skill = 171, learnedAt = 1, item = 951 }, ns.Data.others[201])
+        assert.same({ skill = 185, learnedAt = 1, item = 952, sold = true }, ns.Data.others[199])
+        assert.is_nil(ns.Data.others[200], "a vendor we can point to sells it")
+        assert.is_nil(ns.Data.others[202], "no recipe item")
+        assert.same({ "Item 951" }, client:hover(951), "nothing in its tooltip")
+        assert.is_false(ns.IsRecipeItem(951))
+    end)
+
+    it("leaves out books that raise a skill's maximum and recipes that never existed", function()
+        local client = NewClient({ professionDB = true, itemDB = true })
+        local lib = LibStub.libs["LibProfessionDB-1.0"]
+        local getItem = lib.GetRecipeItem
+        lib.GetRecipeItem = function(self, spellID)
+            return getItem(self, spellID), spellID == 201
+        end
+        lib.IsHiddenRecipe = function(_, spellID)
+            return spellID == 199
+        end
+        assert.same({}, client:login().ns.Data.others)
+    end)
+
+    it("knows which of them the character has learned from the spellbook", function()
+        local client = NewClient({ professionDB = true, itemDB = true })
+        C_SpellBook.IsSpellKnown = function(spellID)
+            return spellID == 201
+        end
+        assert.is_true(client:login().ns.KnowsSelf(201))
+    end)
+
     it("shows them in the reagent's tooltip", function()
         local client = NewClient({ professionDB = true, itemDB = true, faction = "Horde" }):login()
         client.shift = true
