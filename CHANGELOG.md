@@ -7,9 +7,11 @@
   Shift for up to 10 vendors per recipe (`/rrvt max`).
 - A recipe item's own tooltip lists its vendors too (`/rrvt recipes`).
 - Recipes cheaper on the auction house than at their vendor get a gold line
-  in the AH (Forever) and a tooltip line; by default at most the vendor price
-  plus 5 silver (`/rrvt deals`, `dealpercent`, `dealsilver`). Prices from
-  ItemDB or Auctionator.
+  in the AH (Forever); by default at most the vendor price plus 5 silver
+  (`/rrvt deals`, `dealpercent`, `dealsilver`). Prices from ItemDB or
+  Auctionator.
+- A recipe's tooltip compares its AH price with its vendor's, a bar for each,
+  and says what reselling it on the AH leaves after the 5% cut.
 - Each recipe's line starts with the icon of the dish it makes.
 - Choose which route addon shows you the way, in the options.
 - Remembers what each of your characters knows. Recipes you know hide until

@@ -71,13 +71,19 @@ ns.Locales.koKR = {
             .. "/rrvt knowntime on, off 와 같습니다.",
         OPTION_MATRIX = "툴팁에 표시",
         OPTION_MAX = "Shift: 제조법마다 상인 최대 %d명",
-        DEAL_LINE = "경매장이 더 저렴: %s (상인 %s)",
+        COMPARE_CHEAPER = "경매장이 %d%% 더 저렴",
+        COMPARE_DEARER = "경매장이 %d%% 더 비쌈",
+        COMPARE_SAME = "경매장과 같은 가격",
+        COMPARE_AH = "경매장에서 구매",
+        COMPARE_VENDOR = "상인에게서 구매",
+        COMPARE_RESELL = "경매장에서 되팔기",
+        COMPARE_CUT = "수수료 %d%% 제외",
         DEALS_STATUS = "경매장의 저렴한 제조법 %s: 상인 가격의 최대 %d%% + %d실버.",
-        DEALS_ON = "상인보다 경매장에서 더 저렴한 제조법은 경매장 목록에서 금색 줄과 툴팁 줄을 받습니다.",
-        DEALS_OFF = "경매장에서 더 저렴한 제조법에 금색 줄과 툴팁 줄을 표시하지 않습니다.",
+        DEALS_ON = "저렴한 제조법은 경매장 목록에서 금색 줄로 표시되고, 제조법 툴팁은 경매장과 상인의 가격을 비교합니다.",
+        DEALS_OFF = "경매장의 금색 줄과 제조법 툴팁의 가격 비교를 표시하지 않습니다.",
         OPTION_DEALS = "경매장의 저렴한 제조법",
-        OPTION_DEALS_NOTE = "상인보다 경매장에서 더 저렴한 제조법은 경매장 목록에서 금색 줄로, 툴팁에서는 한 줄로 "
-            .. "표시됩니다. 가격은 ItemDB 또는 Auctionator에서 가져옵니다. "
+        OPTION_DEALS_NOTE = "상인보다 경매장에서 더 저렴한 제조법은 경매장 목록에서 금색 줄로 표시되고, 툴팁은 두 가격을 "
+            .. "비교합니다. 가격은 ItemDB 또는 Auctionator에서 가져옵니다. "
             .. "/rrvt deals on 및 off와 같습니다.",
         OPTION_DEAL_PERCENT = "상인 가격의 최대 %d%%이면 저렴",
         OPTION_DEAL_SILVER = "추가 %d실버",

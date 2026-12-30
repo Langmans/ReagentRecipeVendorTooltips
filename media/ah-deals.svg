@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Recipes cheaper on the auction house than at their vendor: a gold line in the AH's list and a tooltip line</title>
+  <title>Recipes cheaper on the auction house than at their vendor: a gold line in the AH's list, and tooltips comparing both prices</title>
   <rect width="900" height="300" rx="12" fill="#14161f"/>
 
   <!-- The AH's browse list -->
@@ -36,12 +36,30 @@
   <text x="40" y="266" font-size="12" font-style="italic" fill="#8a8fa3">* for comparison here; the AH itself has no such column</text>
 
   <!-- The tooltip of the omelet recipe -->
-  <rect x="545" y="60" width="335" height="150" rx="6" fill="#0b0f1e" stroke="#5b6075" stroke-width="2"/>
-  <text x="562" y="88" font-size="15" fill="#1eff00">Recipe: Curiously Tasty Omelet</text>
-  <text x="562" y="110" font-size="13" fill="#ffffff">Requires Cooking (130)</text>
-  <text x="562" y="138" font-size="13" fill="#ffd100">Cheaper on the AH: 12s (vendor 16s)</text>
-  <text x="562" y="166" font-size="13" fill="#ffd100">Recipe vendors</text>
-  <text x="562" y="188" font-size="13" fill="#d8d8e0">Curiously Tasty Omelet (130)</text>
-  <text x="545" y="236" font-size="12" fill="#8a8fa3">AH price: ItemDB, else Auctionator's last scan</text>
-  <text x="545" y="256" font-size="12" fill="#8a8fa3">vendor price: ItemDB (your rep), else Auctionator</text>
+  <rect x="545" y="20" width="335" height="98" rx="6" fill="#0b0f1e" stroke="#5b6075" stroke-width="2"/>
+  <text x="562" y="44" font-size="15" fill="#1eff00">Recipe: Curiously Tasty Omelet</text>
+  <text x="562" y="65" font-size="13" fill="#ffd100">25% cheaper on the AH</text>
+  <rect x="562" y="77" width="60" height="8" fill="#ffd100"/>
+  <rect x="622" y="77" width="20" height="8" fill="#323646"/>
+  <text x="650" y="86" font-size="13" fill="#ffffff">Buy on the AH</text>
+  <text x="864" y="86" font-size="13" fill="#ffffff" text-anchor="end">12s</text>
+  <rect x="562" y="97" width="80" height="8" fill="#8c96b4"/>
+  <text x="650" y="106" font-size="13" fill="#ffffff">Buy from the vendor</text>
+  <text x="864" y="106" font-size="13" fill="#ffffff" text-anchor="end">16s</text>
+
+  <!-- The tooltip of the bear steak recipe: worth reselling -->
+  <rect x="545" y="130" width="335" height="138" rx="6" fill="#0b0f1e" stroke="#5b6075" stroke-width="2"/>
+  <text x="562" y="154" font-size="15" fill="#1eff00">Recipe: Big Bear Steak</text>
+  <text x="562" y="175" font-size="13" fill="#ff7a70">119% more expensive on the AH</text>
+  <rect x="562" y="187" width="80" height="8" fill="#e65a50"/>
+  <text x="650" y="196" font-size="13" fill="#ffffff">Buy on the AH</text>
+  <text x="864" y="196" font-size="13" fill="#ffffff" text-anchor="end">35s</text>
+  <rect x="562" y="207" width="37" height="8" fill="#8c96b4"/>
+  <rect x="599" y="207" width="43" height="8" fill="#323646"/>
+  <text x="650" y="216" font-size="13" fill="#ffffff">Buy from the vendor</text>
+  <text x="864" y="216" font-size="13" fill="#ffffff" text-anchor="end">16s</text>
+  <text x="562" y="236" font-size="13" fill="#4be04b">Resell on the AH</text>
+  <text x="864" y="236" font-size="13" fill="#4be04b" text-anchor="end">+17s 25c</text>
+  <text x="562" y="256" font-size="13" fill="#c7c7cf">after the 5% cut</text>
+  <text x="545" y="286" font-size="12" fill="#8a8fa3">prices: ItemDB (vendor with your rep), else Auctionator</text>
 </svg>

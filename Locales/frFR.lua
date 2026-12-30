@@ -73,14 +73,20 @@ ns.Locales.frFR = {
             .. "connaît déjà. Comme /rrvt knowntime on et off.",
         OPTION_MATRIX = "Afficher dans l'infobulle",
         OPTION_MAX = "Avec Maj : jusqu'à %d vendeurs par recette",
-        DEAL_LINE = "Moins cher à l'HV : %s (vendeur %s)",
+        COMPARE_CHEAPER = "%d%% moins cher à l'HV",
+        COMPARE_DEARER = "%d%% plus cher à l'HV",
+        COMPARE_SAME = "Le même prix à l'HV",
+        COMPARE_AH = "Acheter à l'HV",
+        COMPARE_VENDOR = "Acheter au vendeur",
+        COMPARE_RESELL = "Revendre à l'HV",
+        COMPARE_CUT = "après la commission de %d%%",
         DEALS_STATUS = "Recettes bon marché à l'HV %s : jusqu'à %d%% du prix du vendeur + %d argent.",
-        DEALS_ON = "Les recettes moins chères à l'HV que chez leur vendeur ont une ligne dorée à l'HV "
-            .. "et une ligne dans l'infobulle.",
-        DEALS_OFF = "Pas de ligne dorée ni de ligne d'infobulle pour les recettes moins chères à l'HV.",
+        DEALS_ON = "Les recettes bon marché ont une ligne dorée à l'HV ; l'infobulle d'une recette compare "
+            .. "l'HV à son vendeur.",
+        DEALS_OFF = "Pas de ligne dorée à l'HV ni de comparaison des prix dans l'infobulle d'une recette.",
         OPTION_DEALS = "Recettes bon marché à l'HV",
         OPTION_DEALS_NOTE = "Une recette moins chère à l'hôtel des ventes que chez son vendeur a une ligne dorée "
-            .. "dans la liste de l'HV et une ligne dans son infobulle. Les prix viennent d'ItemDB ou "
+            .. "dans la liste de l'HV ; son infobulle compare les deux prix. Ils viennent d'ItemDB ou "
             .. "d'Auctionator. Comme /rrvt deals on et off.",
         OPTION_DEAL_PERCENT = "Bon marché jusqu'à %d%% du prix du vendeur",
         OPTION_DEAL_SILVER = "plus %d argent",

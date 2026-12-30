@@ -1,6 +1,6 @@
 -- Recipe items cheaper on the auction house than at their vendor: the price check, the gold lines
--- in the AH's browse list and the tooltip line. Item 900 is Fish Stew's recipe item; FakeItemDB
--- sells it for 16s (base) or 12s (seen at a merchant); see tests/wow.lua.
+-- in the AH's browse list and the comparison in the tooltip. Item 900 is Fish Stew's recipe item;
+-- FakeItemDB sells it for 16s (base) or 12s (seen at a merchant); see tests/wow.lua.
 
 describe("a recipe item's vendor price", function()
     it("comes from ItemDB's buy price first: a merchant's price knows the reputation discount", function()
@@ -115,36 +115,72 @@ describe("the auction house's browse list", function()
     end)
 end)
 
-describe("the tooltip line", function()
-    it("a recipe item cheaper on the AH (Auctionator's last scan) says so", function()
-        local client = NewClient({ itemDB = true, auctionator = { auction = { [900] = 1000 } } }):login()
-        assert.truthy(HasLine(client:hover(900), "Cheaper on the AH: 10s (vendor 12s)"))
+describe("the price comparison in the tooltip", function()
+    ---Item 900 (12s at the vendor) hovered with an AH price, in copper: the tooltip's lines.
+    local function hoverAt(price, opts)
+        opts = opts or {}
+        opts.itemDB, opts.auctionator = true, { auction = { [900] = price } }
+        return NewClient(opts):login():hover(900)
+    end
+
+    ---One stretch of a bar, as the client draws it in a line of text.
+    local function stretch(width, r, g, b)
+        local color = r .. ":" .. g .. ":" .. b
+        return "|TInterface\\Buttons\\WHITE8X8:8:" .. width .. ":0:0:8:8:0:8:0:8:" .. color .. "|t"
+    end
+
+    it("says how much cheaper the AH is, with a bar per price to buy at", function()
+        local lines = hoverAt(1000)
+        assert.equal("17% cheaper on the AH", lines[2])
+        assert.equal(stretch(67, 255, 209, 0) .. stretch(13, 50, 54, 70) .. " Buy on the AH | 10s", lines[3])
+        assert.equal(stretch(80, 140, 150, 180) .. " Buy from the vendor | 12s", lines[4])
+    end)
+
+    it("says how much dearer it is, in red: also within the silver a deal may cost on top", function()
+        local lines = hoverAt(3600)
+        assert.equal("200% more expensive on the AH", lines[2])
+        assert.equal(stretch(80, 230, 90, 80) .. " Buy on the AH | 36s", lines[3])
+        assert.equal(stretch(27, 140, 150, 180) .. stretch(53, 50, 54, 70) .. " Buy from the vendor | 12s", lines[4])
+        assert.equal("25% more expensive on the AH", hoverAt(1500)[2])
+    end)
+
+    it("says what buying at the vendor and selling on the AH leaves, after the AH's cut", function()
+        local lines = hoverAt(3600)
+        assert.equal("Resell on the AH | +22s 20c", lines[5])
+        assert.equal("after the 5% cut", lines[6])
+        lines = hoverAt(1250)
+        assert.equal("4% more expensive on the AH", lines[2])
+        assert.equal("Resell on the AH | -13c", lines[5], "the cut eats the difference")
+    end)
+
+    it("says nothing about reselling when the AH is not dearer", function()
+        assert.falsy(HasLine(hoverAt(1000), "Resell"))
+        assert.falsy(HasLine(hoverAt(1200), "Resell"))
+    end)
+
+    it("a difference that rounds to nothing is the same price, and a tiny price keeps a sliver of bar", function()
+        assert.equal("The same price on the AH", hoverAt(1201)[2])
+        assert.truthy(HasLine(hoverAt(1), stretch(1, 255, 209, 0)))
     end)
 
     it("ItemDB's auction price comes first: the source the player picked there", function()
-        local opts = { itemDB = true, itemDBPrices = { [900] = 1100 }, auctionator = { auction = { [900] = 1000 } } }
-        assert.truthy(HasLine(NewClient(opts):login():hover(900), "Cheaper on the AH: 11s (vendor 12s)"))
-        opts.itemDBPrices = { [900] = 9000 }
-        assert.falsy(HasLine(NewClient(opts):login():hover(900), "Cheaper on the AH"), "dearer there")
-        opts.itemDBPrices = {}
-        assert.truthy(HasLine(NewClient(opts):login():hover(900), "Cheaper on the AH: 10s"), "no price there")
+        assert.equal("8% cheaper on the AH", hoverAt(1000, { itemDBPrices = { [900] = 1100 } })[2])
+        assert.equal("17% cheaper on the AH", hoverAt(1000, { itemDBPrices = {} })[2], "no price there")
     end)
 
-    it("not when the AH is dearer, without a scan, or with /rrvt deals off", function()
-        local dear = NewClient({ itemDB = true, auctionator = { auction = { [900] = 9000 } } }):login()
-        assert.falsy(HasLine(dear:hover(900), "Cheaper on the AH"))
-        assert.falsy(HasLine(NewClient({ itemDB = true }):login():hover(900), "Cheaper on the AH"))
-        local off = NewClient({ itemDB = true, auctionator = { auction = { [900] = 1000 } } }):login()
-        off:slash("deals off")
-        assert.falsy(HasLine(off:hover(900), "Cheaper on the AH"))
+    it("not without both prices, on a reagent, or with /rrvt deals off", function()
+        assert.falsy(HasLine(NewClient({ itemDB = true }):login():hover(900), "on the AH"), "no scan")
+        local opts = { itemDB = true, auctionator = { auction = { [900] = 1000, [901] = 1000, [501] = 1 } } }
+        local client = NewClient(opts):login()
+        assert.falsy(HasLine(client:hover(901), "on the AH"), "no vendor price")
+        assert.falsy(HasLine(client:hover(501), "on the AH"), "a reagent")
+        client:slash("deals off")
+        assert.falsy(HasLine(client:hover(900), "on the AH"))
     end)
 
     it("on Classic Era too, and on clients with the old tooltip hook", function()
-        local opts = { itemDB = true, auctionator = { auction = { [900] = 1000 } } }
-        opts.era = true
-        assert.truthy(HasLine(NewClient(opts):login():hover(900), "Cheaper on the AH"))
-        opts.era, opts.oldTooltips = nil, true
-        assert.truthy(HasLine(NewClient(opts):login():hover(900), "Cheaper on the AH"))
+        assert.equal("17% cheaper on the AH", hoverAt(1000, { era = true })[2])
+        assert.equal("17% cheaper on the AH", hoverAt(1000, { oldTooltips = true })[2])
     end)
 end)
 

@@ -252,7 +252,7 @@ end
 local function OnItemData(tooltip, data)
     local itemID = data and data.id
     if type(itemID) ~= "number" then return end
-    ns.AddDealLine(tooltip, itemID)
+    ns.AddPriceComparison(tooltip, itemID)
     ns.AddVendorLines(tooltip, itemID)
 end
 
@@ -262,7 +262,7 @@ local function OnTooltipSetItem(tooltip)
     local _, link = tooltip:GetItem()
     local itemID = ItemIDFromLink(link)
     if not itemID then return end
-    ns.AddDealLine(tooltip, itemID)
+    ns.AddPriceComparison(tooltip, itemID)
     ns.AddVendorLines(tooltip, itemID)
 end
 

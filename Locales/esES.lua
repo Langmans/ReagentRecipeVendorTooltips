@@ -73,14 +73,20 @@ ns.Locales.esES = {
             .. "conoce. Igual que /rrvt knowntime on y off.",
         OPTION_MATRIX = "Mostrar en la descripción",
         OPTION_MAX = "Con Mayús: hasta %d vendedores por receta",
-        DEAL_LINE = "Más barata en la casa de subastas: %s (vendedor %s)",
+        COMPARE_CHEAPER = "%d%% más barata en la subasta",
+        COMPARE_DEARER = "%d%% más cara en la subasta",
+        COMPARE_SAME = "El mismo precio en la subasta",
+        COMPARE_AH = "Comprar en la subasta",
+        COMPARE_VENDOR = "Comprar al vendedor",
+        COMPARE_RESELL = "Revender en la subasta",
+        COMPARE_CUT = "tras la comisión del %d%%",
         DEALS_STATUS = "Recetas baratas en la casa de subastas %s: hasta el %d%% del precio del vendedor + %d de plata.",
-        DEALS_ON = "Las recetas más baratas en la casa de subastas que en su vendedor tienen una línea dorada "
-            .. "en la subasta y una línea en la descripción.",
-        DEALS_OFF = "Sin líneas doradas ni líneas en la descripción para recetas más baratas en la casa de subastas.",
+        DEALS_ON = "Las recetas baratas tienen una línea dorada en la subasta; la descripción de una receta "
+            .. "compara la subasta con su vendedor.",
+        DEALS_OFF = "Sin líneas doradas en la subasta ni comparación de precios en la descripción de una receta.",
         OPTION_DEALS = "Recetas baratas en la casa de subastas",
         OPTION_DEALS_NOTE = "Una receta más barata en la casa de subastas que en su vendedor tiene una línea dorada "
-            .. "en la lista de la subasta y una línea en su descripción. Los precios vienen de ItemDB o "
+            .. "en la lista de la subasta; su descripción compara ambos precios. Vienen de ItemDB o "
             .. "Auctionator. Igual que /rrvt deals on y off.",
         OPTION_DEAL_PERCENT = "Barata hasta el %d%% del precio del vendedor",
         OPTION_DEAL_SILVER = "más %d de plata",

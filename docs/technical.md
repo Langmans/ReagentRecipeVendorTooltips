@@ -32,11 +32,12 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   are separate, optional addons (`## OptionalDeps`, so they load first when
   installed; CurseForge `optional-dependencies` in `.pkgmeta`); they have no
   public repository to embed from.
-- `Deals.lua` — recipe items cheaper on the AH than at their vendor
-  (`ns.VendorPrice`, `ns.AuctionPrice`, `ns.IsDeal`, `ns.AddDealLine`): a
-  tint on each such line of the AH's browse list, hooked on the ScrollBox's
-  `Update` once `Blizzard_AuctionHouseUI` loads (`ns.HookAuctionHouse`), and a
-  tooltip line. A line is read through its `rowData`, never its cells, so
+- `Deals.lua` — recipe items' AH price next to their vendor's
+  (`ns.VendorPrice`, `ns.AuctionPrice`). The tooltip compares the two
+  (`ns.AddPriceComparison`): the bars are inline textures in the line's text,
+  so no frames are added to the tooltip. A deal (`ns.IsDeal`) gets a tint on
+  its line of the AH's browse list, hooked on the ScrollBox's `Update` once
+  `Blizzard_AuctionHouseUI` loads (`ns.HookAuctionHouse`). A line is read through its `rowData`, never its cells, so
   addons that add columns (CaerdonWardrobe) do not matter. The ScrollBox's
   element data is only the line's index: the list's data provider holds
   indexes and its table builder fills `rowData`.

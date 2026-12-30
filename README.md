@@ -52,13 +52,23 @@ the parts you set to show only with Shift.
 ## Cheap recipes on the auction house
 
 A recipe that costs less on the auction house than at its vendor gets a
-**gold line** in the AH's list, and its tooltip says so: "Cheaper on the AH:
-10s (vendor 12s)". By default a deal costs at most the vendor price plus 5
-silver (`/rrvt dealpercent`, `/rrvt dealsilver`). Turn it off with
-`/rrvt deals off`.
+**gold line** in the AH's list. By default a deal costs at most the vendor
+price plus 5 silver (`/rrvt dealpercent`, `/rrvt dealsilver`).
 
-![The AH's list with two recipes in gold, Curiously Tasty Omelet at 12s against 16s at the vendor and Barbecued Buzzard Wing at 14s 80c against 10s plus 5 silver; the omelet's tooltip reads "Cheaper on the AH: 12s (vendor 16s)".](media/ah-deals.svg)
+A recipe's **tooltip compares the two prices**, cheap or not: how much cheaper
+or more expensive the AH is, and a bar for each. When the AH is more
+expensive, it also says what is left if you buy the recipe from the vendor and
+**resell it on the AH**. `/rrvt deals off` turns all of this off.
 
+![The AH's list with two recipes in gold, Curiously Tasty Omelet at 12s against 16s at the vendor and Barbecued Buzzard Wing at 14s 80c against 10s plus 5 silver. The omelet's tooltip reads "25% cheaper on the AH", with a bar per price; that of Big Bear Steak reads "119% more expensive on the AH" and "Resell on the AH +17s 25c, after the 5% cut".](media/ah-deals.svg)
+
+- The vendor price is what the vendor charges you, not what it pays for the
+  recipe.
+- Reselling counts a 5% cut, what
+  [guides](https://epiccarry.com/blogs/wow-forever-auction-house-deposit/)
+  give for a faction's auction house; the neutral one takes 15%. The deposit
+  is not counted: you get it back when the recipe sells, and lose it when it
+  does not. The AH price is the last one known, no promise that someone buys.
 - The vendor price comes from **ItemDB**: a price your account saw at the
   vendor itself (with your reputation discount) when there is one, else the
   price a Neutral player pays; without ItemDB, from **Auctionator**'s vendor
@@ -68,7 +78,7 @@ silver (`/rrvt dealpercent`, `/rrvt dealsilver`). Turn it off with
   ItemDB's auction price (whichever price source you picked in ItemDB), else
   Auctionator's last scan.
 - The gold lines are in WoW: Forever's auction house; Classic Era has only
-  the tooltip line.
+  the comparison in the tooltip.
 - With **Already Known** (WindTools' module or the AlreadyKnown addon) the two
   go together: it colours a recipe you know green, this addon the cheap ones
   gold, and a cheap recipe you know gets both (still worth it for an alt).

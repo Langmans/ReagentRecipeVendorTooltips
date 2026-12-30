@@ -73,14 +73,20 @@ ns.Locales.deDE = {
             .. "kennt. Wie /rrvt knowntime on und off.",
         OPTION_MATRIX = "Im Tooltip zeigen",
         OPTION_MAX = "Mit Umschalt: bis zu %d Händler pro Rezept",
-        DEAL_LINE = "Im AH günstiger: %s (Händler %s)",
+        COMPARE_CHEAPER = "Im AH %d%% günstiger",
+        COMPARE_DEARER = "Im AH %d%% teurer",
+        COMPARE_SAME = "Im AH derselbe Preis",
+        COMPARE_AH = "Im AH kaufen",
+        COMPARE_VENDOR = "Beim Händler kaufen",
+        COMPARE_RESELL = "Im AH weiterverkaufen",
+        COMPARE_CUT = "nach %d%% Gebühr",
         DEALS_STATUS = "Günstige Rezepte im AH %s: bis zu %d%% des Händlerpreises + %d Silber.",
-        DEALS_ON = "Rezepte, die im AH günstiger sind als beim Händler, bekommen eine goldene Zeile im AH "
-            .. "und eine Tooltip-Zeile.",
-        DEALS_OFF = "Keine goldenen Zeilen und keine Tooltip-Zeilen für Rezepte, die im AH günstiger sind.",
+        DEALS_ON = "Günstige Rezepte bekommen eine goldene Zeile im AH; der Tooltip eines Rezepts vergleicht "
+            .. "das AH mit dem Händler.",
+        DEALS_OFF = "Keine goldenen Zeilen im AH und kein Preisvergleich im Tooltip eines Rezepts.",
         OPTION_DEALS = "Günstige Rezepte im AH",
         OPTION_DEALS_NOTE = "Ein Rezept, das im Auktionshaus günstiger ist als beim Händler, bekommt eine goldene "
-            .. "Zeile in der AH-Liste und eine Zeile im Tooltip. Die Preise kommen von ItemDB oder Auctionator. "
+            .. "Zeile in der AH-Liste; sein Tooltip vergleicht beide Preise. Sie kommen von ItemDB oder Auctionator. "
             .. "Wie /rrvt deals on und off.",
         OPTION_DEAL_PERCENT = "Günstig bei bis zu %d%% des Händlerpreises",
         OPTION_DEAL_SILVER = "plus %d Silber",

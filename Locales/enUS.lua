@@ -33,9 +33,15 @@ ns.Locales.enUS = {
         MORE_RECIPES = "%d more recipes",
         -- The travel time to the fastest vendor (Shortest Path Forever or MoveFast), in whole minutes.
         TRAVEL_TIME = "~%d min",
-        -- A recipe item cheaper on the auction house than at its vendor (Deals.lua): the AH price
-        -- and the vendor price, as money.
-        DEAL_LINE = "Cheaper on the AH: %s (vendor %s)",
+        -- A recipe item's price on the auction house next to its vendor's (Deals.lua): the
+        -- difference in percent, a label per price, what reselling leaves and the AH's cut.
+        COMPARE_CHEAPER = "%d%% cheaper on the AH",
+        COMPARE_DEARER = "%d%% more expensive on the AH",
+        COMPARE_SAME = "The same price on the AH",
+        COMPARE_AH = "Buy on the AH",
+        COMPARE_VENDOR = "Buy from the vendor",
+        COMPARE_RESELL = "Resell on the AH",
+        COMPARE_CUT = "after the %d%% cut",
 
         -- Getting there (Route.lua). PIN_LINE: a vendor, its map pin link, its place.
         MAP_PIN = "Map Pin Location",
@@ -79,8 +85,8 @@ ns.Locales.enUS = {
         -- /rrvt deals, dealpercent, dealsilver: on or off, the share of the vendor price in
         -- percent, the silver on top.
         DEALS_STATUS = "Cheap recipes on the AH %s: up to %d%% of the vendor price + %d silver.",
-        DEALS_ON = "Recipes cheaper on the AH than at their vendor get a gold line in the AH and a tooltip line.",
-        DEALS_OFF = "No gold lines or tooltip lines for recipes cheaper on the AH.",
+        DEALS_ON = "Cheap recipes get a gold line in the AH; a recipe's tooltip compares the AH with its vendor.",
+        DEALS_OFF = "No gold lines in the AH, and no prices compared in a recipe's tooltip.",
         -- /rrvt chars: the character's key, its professions with their skill, how many recipes
         -- it knows.
         CHARACTER_LINE = "%s: %s; %d recipes known.",
@@ -112,7 +118,7 @@ ns.Locales.enUS = {
         OPTION_MAX = "With Shift: up to %d vendors per recipe",
         OPTION_DEALS = "Cheap recipes on the AH",
         OPTION_DEALS_NOTE = "A recipe cheaper on the auction house than at its vendor gets a gold line in the "
-            .. "AH's list and a line in its tooltip. Prices come from ItemDB or Auctionator. "
+            .. "AH's list; its tooltip compares both prices. They come from ItemDB or Auctionator. "
             .. "Same as /rrvt deals on and off.",
         -- Slider titles: a whole number.
         OPTION_DEAL_PERCENT = "Cheap at up to %d%% of the vendor price",
