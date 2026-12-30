@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>What ProfessionDB, ItemDB and LibForeverProfessions add to Reagent Recipe Vendor Tooltips</title>
+  <title>What ProfessionDB, ItemDB and LibForeverProfessions add to RecipeHound</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#8a8fa3"/>
@@ -14,7 +14,7 @@
   <text x="40" y="108" font-size="13" fill="#d8d8e0">its own recipe data</text>
   <text x="40" y="130" font-size="13" fill="#d8d8e0">vendors with zone, x/y</text>
   <text x="40" y="152" font-size="13" fill="#d8d8e0">and distance</text>
-  <text x="40" y="200" font-size="12" fill="#8a8fa3">Reagent Recipe Vendor Tooltips</text>
+  <text x="40" y="200" font-size="12" fill="#8a8fa3">RecipeHound</text>
 
   <line x1="276" y1="125" x2="318" y2="125" stroke="#8a8fa3" stroke-width="2" marker-end="url(#arrow)"/>
 

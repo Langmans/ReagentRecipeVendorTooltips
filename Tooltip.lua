@@ -21,7 +21,7 @@ local ADDON_NAME, ns = ...
 
 local L = ns.L
 
----The last item a tooltip found recipes for: where /rrvt route and the key binding go (Route.lua).
+---The last item a tooltip found recipes for: where /recipe route and the key binding go (Route.lua).
 ---@type number?
 ns.lastItemID = nil
 
@@ -45,7 +45,7 @@ local showing = {}
 
 ---"Hillsbrad Foothills 50.4, 61.0, 320 yd": where a vendor stands, as on the map, with the
 ---distance when it is known; for a vendor summoned with an item, whether the bags hold one.
----@param vendor ReagentRecipeVendorTooltipsVendor
+---@param vendor RecipeHoundVendor
 ---@return string
 function ns.Place(vendor)
     -- A summoned vendor is wherever its item is used; whether that item is in the bags matters more.
@@ -62,7 +62,7 @@ end
 ---The visibility of a recipe: by knownSelf when this character knows it, by knownAlt when only
 ---another of the player's characters does, else always.
 ---@param recipeID number
----@return ReagentRecipeVendorTooltipsVisibility
+---@return RecipeHoundVisibility
 local function RecipeVisibility(recipeID)
     if ns.KnowsSelf(recipeID) then return ns.db.knownSelf end
     if ns.KnownByOther(recipeID) then return ns.db.knownAlt end
@@ -72,7 +72,7 @@ end
 ---Adds a grey line under a recipe naming characters, when there are any and the setting lets it
 ---show. Returns whether Shift would show it while it does not show now.
 ---@param tooltip GameTooltip
----@param visibility ReagentRecipeVendorTooltipsVisibility
+---@param visibility RecipeHoundVisibility
 ---@param expanded boolean
 ---@param key string the locale entry, with %s for the names
 ---@param names string[]
@@ -131,7 +131,7 @@ end
 ---"~4 min": the travel time to a recipe's fastest vendor, when it shows and a route addon has one
 ---(LibGoThere: Shortest Path Forever, MoveFast). Also whether Shift would show it while it does not show now. A recipe this character knows
 ---gets none unless the travelKnown setting says so: there is nothing to go to its vendor for (and
----/rrvt route leaves it out too).
+---/recipe route leaves it out too).
 ---@param recipeID number
 ---@param expanded boolean
 ---@param known boolean whether this character knows the recipe
@@ -154,7 +154,7 @@ end
 function ns.AddVendorLines(tooltip, itemID)
     local recipes = ns.RecipesForItem(itemID)
     if #recipes == 0 then return false end
-    -- What /rrvt route and the key binding go to; their recipe items loaded for its chat links.
+    -- What /recipe route and the key binding go to; their recipe items loaded for its chat links.
     ns.lastItemID = itemID
     ns.LoadRecipeItems(recipes)
     local expanded = IsShiftKeyDown() and true or false

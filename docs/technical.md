@@ -5,8 +5,8 @@ For people who want to change the addon.
 ## Files
 
 There is a `.toc` per client, which the client picks by its suffix:
-`ReagentRecipeVendorTooltips_Forever.toc` (WoW: Forever, interface 16001) and
-`ReagentRecipeVendorTooltips_Vanilla.toc` (Classic Era, 11509). They differ
+`RecipeHound_Forever.toc` (WoW: Forever, interface 16001) and
+`RecipeHound_Vanilla.toc` (Classic Era, 11509). They differ
 only in their interface and their data folder (`tests/toc_spec.lua` holds
 them to that). In `.toc` order; all share the addon namespace `ns`.
 
@@ -66,7 +66,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   vendor sells (`ns.AddSourceLines`), from LibForeverProfessions'
   `GetRecipeSources`; the lines are made once per item.
 - `InGame\AuctionCheck.lua` — checks in the running game, not in a release (the
-  .toc names it between `#@debug@` lines). `/rrvt check` on the AH's Buy tab
+  .toc names it between `#@debug@` lines). `/recipe check` on the AH's Buy tab
   goes through the filters, the gold lines and the tooltips, about a minute,
   takes screenshots and puts the filters and the category back. It only starts
   on that command, and stops when another addon or the player searches in
@@ -91,7 +91,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Libs\` — LibStub and LibGoThere-1.0, fetched from the `.pkgmeta` externals
   at their pinned commit or tag: by the packager for a release, by
   `tests/libs.lua` for the tests and the lint. Not committed.
-- `Commands.lua` — `/rrvt`: one function per subcommand in a `Commands`
+- `Commands.lua` — `/recipe`: one function per subcommand in a `Commands`
   table; anything unknown shows the status line. Also the key binding's
   function and names.
 - `Bindings.xml` — the route key binding. The client loads it from the addon
@@ -102,7 +102,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   `.wowluarc.json` gives the folder to WoW Lua LS as a library, and `.pkgmeta`
   leaves it out of the zip.
 
-`ReagentRecipeVendorTooltipsDB` holds the settings (only those that differ
+`RecipeHoundDB` holds the settings (only those that differ
 from their default; `ns.db` reads the rest through a metatable) and
 `characters`, keyed `"Name-Realm"`. WoW: Forever has no realms for addons
 (`GetRealmName()` returns `""`; players are grouped by ruleset and a full name
@@ -183,7 +183,7 @@ summoned one, `summonedBy` (an item ID).
   Polestar, Move Fast (all but PathLab with travel times), TomTom (an arrow)
   and others, the game's waypoint, a map pin link. `Route.lua` gives it every spawn point of the vendors the tooltip
   lists (`{ uiMapID, x, y, name }`, 0 to 1): `TravelTimeNearest` for the
-  tooltip's time, `NavigateNearest` for `/rrvt route`, which goes there only
+  tooltip's time, `NavigateNearest` for `/recipe route`, which goes there only
   through an addon, not through the game's waypoint or the single link
   (`Providers()` says which it would use); otherwise the map pin links below, which say more than one
   waypoint. A travel time is kept once per recipe for 60 seconds while the
@@ -199,7 +199,7 @@ summoned one, `summonedBy` (an item ID).
   the client's own link to a recipe item once it is loaded. A tooltip with a
   block asks for the recipe items of its reagent that are not loaded yet
   (`ns.LoadRecipeItems`, `C_Item.RequestLoadItemDataByID`, once per item), so
-  they are there by the time `/rrvt pins` prints. Still not loaded,
+  they are there by the time `/recipe pins` prints. Still not loaded,
   `ns.RecipeLink` writes `|Hitem:<id>|h[<recipe name>]|h` in white; both open
   the right item.
 - **Names.** Forever characters have a first name and a surname:
@@ -212,7 +212,7 @@ summoned one, `summonedBy` (an item ID).
 
 Needs Lua 5.1 with busted and luacov, StyLua, and git. On Windows,
 `tests/setup-lua.ps1` installs all of it into `.lua\` (gitignored), with the
-test rocks pinned in `reagentrecipevendortooltips-dev-1.rockspec`. Then, from the
+test rocks pinned in `recipehound-dev-1.rockspec`. Then, from the
 repository root:
 
 ```

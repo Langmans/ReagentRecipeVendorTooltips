@@ -1,11 +1,14 @@
-# Reagent Recipe Vendor Tooltips
+# RecipeHound
 
-[![CI](https://github.com/Langmans/ReagentRecipeVendorTooltips/actions/workflows/ci.yml/badge.svg)](https://github.com/Langmans/ReagentRecipeVendorTooltips/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Langmans/ReagentRecipeVendorTooltips?include_prereleases)](https://github.com/Langmans/ReagentRecipeVendorTooltips/releases)
+[![CI](https://github.com/Langmans/RecipeHound/actions/workflows/ci.yml/badge.svg)](https://github.com/Langmans/RecipeHound/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Langmans/RecipeHound?include_prereleases)](https://github.com/Langmans/RecipeHound/releases)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
 ![WoW: Forever](https://img.shields.io/badge/WoW-Forever%20%2816001%29-c79c6e)
 ![Classic Era](https://img.shields.io/badge/WoW-Classic%20Era%20%2811509%29-c79c6e)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/ReagentRecipeVendorTooltips/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/RecipeHound/blob/main/LICENSE)
+
+RecipeHound sniffs out recipes: at a vendor, on the auction house or on the
+boss that drops them.
 
 Hover over a reagent, say Raw Bristle Whisker Catfish, and its tooltip tells
 you which recipes use it and where the nearest vendor sells each recipe. Hold
@@ -56,12 +59,12 @@ the parts you set to show only with Shift.
 
 A recipe that costs less on the auction house than at its vendor gets a
 **gold line** in the AH's list. By default a deal costs at most the vendor
-price plus 5 silver (`/rrvt dealpercent`, `/rrvt dealsilver`).
+price plus 5 silver (`/recipe dealpercent`, `/recipe dealsilver`).
 
 A recipe's **tooltip compares the two prices**, cheap or not: how much cheaper
 or more expensive the AH is, and a bar for each. When the AH is more
 expensive, it also says what is left if you buy the recipe from the vendor and
-**resell it on the AH**. `/rrvt deals off` turns all of this off.
+**resell it on the AH**. `/recipe deals off` turns all of this off.
 
 ![The AH's list with two recipes in gold, Curiously Tasty Omelet at 12s against 16s at the vendor and Barbecued Buzzard Wing at 14s 80c against 10s plus 5 silver. The omelet's tooltip reads "25% cheaper on the AH", with a bar per price; that of Big Bear Steak reads "119% more expensive on the AH" and "Resell on the AH +17s 25c, after the 5% cut".](media/ah-deals.svg)
 
@@ -117,7 +120,7 @@ and the red cross on the Filter button clears them.
 ## Getting there
 
 Bind **Route to a recipe vendor of the reagent under the mouse** (Esc >
-Options > Keybindings > AddOns), or type `/rrvt route` for the last reagent
+Options > Keybindings > AddOns), or type `/recipe route` for the last reagent
 you hovered:
 
 - With **Shortest Path Forever** or
@@ -126,12 +129,12 @@ you hovered:
   boats, hearth and teleports you have, and that addon guides you there. The
   tooltip then also shows that travel time on the recipe line: "~4 min";
   for recipes you already know only when you ask for it (**Travel time on
-  recipes you know**, `/rrvt knowntime on`). With **TomTom** instead, an arrow
+  recipes you know**, `/recipe knowntime on`). With **TomTom** instead, an arrow
   to the nearest vendor.
 - Without them, your chat gets a **[Map Pin Location]** link for the nearest
   three vendors of each recipe, under a link to the recipe itself (hover over
   it, or Shift-click it into chat). Click one to set the game's waypoint; with
-  AzerothGPS it becomes a stop on your route. `/rrvt pins` gives these links
+  AzerothGPS it becomes a stop on your route. `/recipe pins` gives these links
   with a route addon too.
 
 Made for WoW: Forever (1.60) and Classic Era (1.15). Cooking comes from the
@@ -151,41 +154,41 @@ that ItemDB does not know either is listed as if it sells to everyone.
 
 ## Settings
 
-Open the panel with `/rrvt config`, or through Esc > Options > AddOns >
-Reagent Recipe Vendor Tooltips. Most settings are a matrix: for each part of
+Open the panel with `/recipe config`, or through Esc > Options > AddOns >
+RecipeHound. Most settings are a matrix: for each part of
 the tooltip, choose **Always**, **With Shift** or **Never**.
 
 | Row | Default | Command |
 | --- | --- | --- |
-| Recipes this character knows | With Shift | `/rrvt known` |
-| Recipes only another character knows | Always | `/rrvt altknown` |
-| Who knows it | With Shift | `/rrvt knownby` |
-| Who could learn it | Always | `/rrvt canlearn` |
-| Travel time (SPF/MoveFast) | Always | `/rrvt time` |
-| Vendors of your other characters' faction | With Shift | `/rrvt altfaction` |
-| Vendors of any other faction | Never | `/rrvt faction` |
-| Reagents sold by vendors (Fine Thread, Mild Spices; needs ItemDB) | With Shift | `/rrvt vendorsold` |
+| Recipes this character knows | With Shift | `/recipe known` |
+| Recipes only another character knows | Always | `/recipe altknown` |
+| Who knows it | With Shift | `/recipe knownby` |
+| Who could learn it | Always | `/recipe canlearn` |
+| Travel time (SPF/MoveFast) | Always | `/recipe time` |
+| Vendors of your other characters' faction | With Shift | `/recipe altfaction` |
+| Vendors of any other faction | Never | `/recipe faction` |
+| Reagents sold by vendors (Fine Thread, Mild Spices; needs ItemDB) | With Shift | `/recipe vendorsold` |
 
 Each command takes `always`, `shift` or `off`. Besides those:
 
-- **Vendors on recipe tooltips** (`/rrvt recipes on|off`, default on).
-- **Travel time on recipes you know** (`/rrvt knowntime on|off`, default off).
-- **With Shift: up to N vendors per recipe** (`/rrvt max <1-20>`, default 10).
+- **Vendors on recipe tooltips** (`/recipe recipes on|off`, default on).
+- **Travel time on recipes you know** (`/recipe knowntime on|off`, default off).
+- **With Shift: up to N vendors per recipe** (`/recipe max <1-20>`, default 10).
   Also caps how many recipes Shift lists.
 - **Route addon** (in the panel, default "The best one I have"): which addon
-  `/rrvt route` and the travel times go through. The ones you do not have are
+  `/recipe route` and the travel times go through. The ones you do not have are
   greyed out; if you remove the one you chose, the best of the others takes over
   until it is back. "A link in the chat" gives the map pin links also with a
   route addon.
-- **Cheap recipes on the AH** (`/rrvt deals on|off`, default on), **Cheap at
-  up to N% of the vendor price** (`/rrvt dealpercent <50-150>`, default 100)
-  and **plus N silver** (`/rrvt dealsilver <0-100>`, default 5).
-- `/rrvt chars` lists the characters the addon remembers, with their
+- **Cheap recipes on the AH** (`/recipe deals on|off`, default on), **Cheap at
+  up to N% of the vendor price** (`/recipe dealpercent <50-150>`, default 100)
+  and **plus N silver** (`/recipe dealsilver <0-100>`, default 5).
+- `/recipe chars` lists the characters the addon remembers, with their
   professions and how many recipes each knows.
-- `/rrvt forget <name>` drops one (a deleted or transferred character). The
+- `/recipe forget <name>` drops one (a deleted or transferred character). The
   first name is enough.
-- `/rrvt` alone shows the settings and the commands; `/recipevendors` and
-  `/recipe` work as well.
+- `/recipe` alone shows the settings and the commands; `/recipehound`
+  works as well.
 
 The settings and the characters are saved for the whole account.
 

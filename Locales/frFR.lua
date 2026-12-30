@@ -61,16 +61,16 @@ ns.Locales.frFR = {
             .. "vendeur le plus proche de chaque recette, avec la distance à vol d'oiseau. Maintenez Maj "
             .. "pour en voir plus.\n\nLes recettes connues de vos personnages sont retenues pour tout le "
             .. "compte ; ouvrez une fois la fenêtre de métier sur chaque personnage pour les remplir.\n\n"
-            .. "/rrvt route (ou son raccourci) mène à un vendeur : avec SPF/MoveFast, un itinéraire vers le plus "
+            .. "/recipe route (ou son raccourci) mène à un vendeur : avec SPF/MoveFast, un itinéraire vers le plus "
             .. "rapide et son temps de trajet dans l'infobulle ; sans eux, des repères de carte dans le chat, "
-            .. "dont AzerothGPS fait une étape. Tapez /rrvt pour les commandes.",
+            .. "dont AzerothGPS fait une étape. Tapez /recipe pour les commandes.",
         OPTION_SETTINGS = "Paramètres",
         OPTION_RECIPES = "Vendeurs sur les recettes",
         OPTION_RECIPES_NOTE = "L'infobulle d'une recette indique aussi où elle est vendue. "
-            .. "Comme /rrvt recipes on et off.",
+            .. "Comme /recipe recipes on et off.",
         OPTION_TRAVEL_KNOWN = "Temps de trajet sur les recettes connues",
         OPTION_TRAVEL_KNOWN_NOTE = "Le temps de trajet de SPF/MoveFast aussi sur les recettes que ce personnage "
-            .. "connaît déjà. Comme /rrvt knowntime on et off.",
+            .. "connaît déjà. Comme /recipe knowntime on et off.",
         OPTION_MATRIX = "Afficher dans l'infobulle",
         OPTION_MAX = "Avec Maj : jusqu'à %d vendeurs par recette",
         COMPARE_CHEAPER = "%d%% moins cher à l'HV",
@@ -98,7 +98,7 @@ ns.Locales.frFR = {
         OPTION_DEALS = "Recettes bon marché à l'HV",
         OPTION_DEALS_NOTE = "Une recette moins chère à l'hôtel des ventes que chez son vendeur a une ligne dorée "
             .. "dans la liste de l'HV ; son infobulle compare les deux prix. Ils viennent d'ItemDB ou "
-            .. "d'Auctionator. Comme /rrvt deals on et off.",
+            .. "d'Auctionator. Comme /recipe deals on et off.",
         OPTION_DEAL_PERCENT = "Bon marché jusqu'à %d%% du prix du vendeur",
         OPTION_DEAL_SILVER = "plus %d argent",
     },

@@ -709,7 +709,7 @@ function NewClient(opts)
     -- The .toc's "## Key: value" lines (read by tests/helper.lua), plus opts.metadata on top:
     -- through C_AddOns, or the global where C_AddOns does not have it (opts.noAddOnsAPI).
     local function getMetadata(name, key)
-        if name ~= "ReagentRecipeVendorTooltips" then return nil end
+        if name ~= "RecipeHound" then return nil end
         if opts.metadata and opts.metadata[key] ~= nil then return opts.metadata[key] or nil end
         return TOC_METADATA[key]
     end
@@ -823,7 +823,7 @@ function NewClient(opts)
     }
 
     SlashCmdList = {}
-    ReagentRecipeVendorTooltipsDB = opts.savedDB
+    RecipeHoundDB = opts.savedDB
 
     -- The files the client loads, from Classic Era's .toc with opts.era, else WoW: Forever's:
     -- client.loaded.
@@ -831,7 +831,7 @@ function NewClient(opts)
     client.loaded = opts.era and ERA_TOC_FILES or TOC_FILES
     for _, file in ipairs(client.loaded) do
         local chunk = assert(loadfile(file))
-        chunk("ReagentRecipeVendorTooltips", ns)
+        chunk("RecipeHound", ns)
     end
     if not opts.realData then
         local fixture = Fixture()
@@ -1091,7 +1091,7 @@ function NewClient(opts)
     ---What the client does at login: ADDON_LOADED for each addon, then PLAYER_LOGIN.
     function client:login()
         self:fire("ADDON_LOADED", "SomeOtherAddon")
-        self:fire("ADDON_LOADED", "ReagentRecipeVendorTooltips")
+        self:fire("ADDON_LOADED", "RecipeHound")
         return self:fire("PLAYER_LOGIN")
     end
 
@@ -1109,7 +1109,7 @@ function NewClient(opts)
     end
 
     function client:slash(message)
-        SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS(message)
+        SlashCmdList.RECIPEHOUND(message)
         return self
     end
 
@@ -1124,7 +1124,7 @@ function NewClient(opts)
 end
 
 function Saved()
-    return ReagentRecipeVendorTooltipsDB
+    return RecipeHoundDB
 end
 
 ---Whether a list holds `value`.

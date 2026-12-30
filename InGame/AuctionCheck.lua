@@ -2,7 +2,7 @@
 local ADDON_NAME, ns = ...
 
 -- Checks in the running game, for development: the packager leaves this file out of a release.
--- /rrvt check, at the auction house, goes through the recipe filters, the gold lines and the
+-- /recipe check, at the auction house, goes through the recipe filters, the gold lines and the
 -- tooltips by itself and takes screenshots of what only eyes can judge. It never starts on its
 -- own: it searches the auction house, and so do other addons. When one does so in between, the
 -- check stops and says which. A purchase, a vendor's prices and the AH's cut are only watched.
@@ -11,7 +11,7 @@ local ADDON_NAME, ns = ...
 
 local L = ns.L
 local Filters = ns.AuctionFilters
----@type ReagentRecipeVendorTooltipsAuctionFilter[]
+---@type RecipeHoundAuctionFilter[]
 local FilterList = Filters.list
 
 local TICK = 0.2
@@ -20,13 +20,13 @@ local JOURNAL_MAX = 50
 
 ---The check that is running: its steps as a coroutine, what it found wrong, what it could not
 ---check, and the addon that searched in between.
----@class ReagentRecipeVendorTooltipsCheck
+---@class RecipeHoundCheck
 ---@field routine thread
 ---@field problems string[]
 ---@field notes string[]
 ---@field intruder string?
 
----@type ReagentRecipeVendorTooltipsCheck?
+---@type RecipeHoundCheck?
 local running
 
 ---@param text string
@@ -38,8 +38,8 @@ end
 ---@param ok boolean
 ---@param info string?
 local function Record(step, ok, info)
-    ---@type ReagentRecipeVendorTooltipsSettings
-    local db = ReagentRecipeVendorTooltipsDB
+    ---@type RecipeHoundSettings
+    local db = RecipeHoundDB
     local journal = db.journal or {}
     db.journal = journal
     journal[#journal + 1] = { t = time(), step = step, ok = ok, info = info }
@@ -60,14 +60,14 @@ local function RecordChange(step, ok, info)
     Record(step, ok, info)
 end
 
----@return ReagentRecipeVendorTooltipsAuctionHouseFrame
+---@return RecipeHoundAuctionHouseFrame
 local function House()
-    ---@type ReagentRecipeVendorTooltipsAuctionHouseFrame
+    ---@type RecipeHoundAuctionHouseFrame
     local house = AuctionHouseFrame
     return house
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param text string
 local function Problem(check, text)
     check.problems[#check.problems + 1] = text
@@ -82,7 +82,7 @@ local function Stop(reason)
 end
 
 ---Lets the game go on until `done` says so; the check stops when that takes too long.
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param what string
 ---@param done fun(): boolean
 local function Wait(check, what, done)
@@ -95,7 +95,7 @@ local function Wait(check, what, done)
     end
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param seconds number
 local function Pause(check, seconds)
     local moment = GetTime() + seconds
@@ -135,8 +135,8 @@ local function WatchSearches()
 end
 
 ---Switches a filter and waits for the whole list. `search`: search anew when the switch did not.
----@param check ReagentRecipeVendorTooltipsCheck
----@param filter ReagentRecipeVendorTooltipsAuctionFilter
+---@param check RecipeHoundCheck
+---@param filter RecipeHoundAuctionFilter
 ---@param search boolean?
 local function Switch(check, filter, search)
     local before = searches
@@ -160,11 +160,11 @@ end
 -- ---- The checks ----
 
 ---Compares the list with everything the auction house sent.
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param what string
 ---@param unfiltered boolean?
 local function CheckList(check, what, unfiltered)
-    ---@type ReagentRecipeVendorTooltipsBrowseResult[]
+    ---@type RecipeHoundBrowseResult[]
     local sent = C_AuctionHouse.GetBrowseResults()
     local shown, expected = House().BrowseResultsFrame.browseResults, 0
     for _, result in ipairs(sent) do
@@ -176,7 +176,7 @@ local function CheckList(check, what, unfiltered)
 end
 
 ---The gold lines on the screen against the prices they show.
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param what string
 local function CheckGold(check, what)
     House().BrowseResultsFrame.ItemList.ScrollBox:ForEachFrame(function(line)
@@ -190,13 +190,13 @@ local function CheckGold(check, what)
     end)
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 local function CheckCategory(check)
     local index = House().CategoriesList:GetSelectedCategory()
     ---@type {name: string}?
     local category = AuctionCategories[index or 0]
     if not category or category.name ~= AUCTION_CATEGORY_RECIPES then Problem(check, "category: not Recipes") end
-    ---@type ReagentRecipeVendorTooltipsBrowseResult[]
+    ---@type RecipeHoundBrowseResult[]
     local sent = C_AuctionHouse.GetBrowseResults()
     if #sent == 0 then Stop("the auction house has no recipes for this search; empty the search box") end
     for _, result in ipairs(sent) do
@@ -209,7 +209,7 @@ local function CheckCategory(check)
     end
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 local function Photo(check)
     Pause(check, 0.5)
     Screenshot()
@@ -217,9 +217,9 @@ local function Photo(check)
 end
 
 ---Opens a result and goes back to the list.
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param what string
----@param result ReagentRecipeVendorTooltipsBrowseResult
+---@param result RecipeHoundBrowseResult
 local function CheckBack(check, what, result)
     ---@type ItemKey
     local key = result.itemKey
@@ -233,8 +233,8 @@ local function CheckBack(check, what, result)
     CheckList(check, what .. ", back from an item")
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
----@param filter ReagentRecipeVendorTooltipsAuctionFilter
+---@param check RecipeHoundCheck
+---@param filter RecipeHoundAuctionFilter
 local function CheckCross(check, filter)
     local bar = House().SearchBar
     local cross = bar.FilterButton.ClearFiltersButton
@@ -253,7 +253,7 @@ end
 ---@param expensive boolean
 ---@return number?
 local function FindRecipe(expensive)
-    ---@type ReagentRecipeVendorTooltipsBrowseResult[]
+    ---@type RecipeHoundBrowseResult[]
     local sent = C_AuctionHouse.GetBrowseResults()
     for _, result in ipairs(sent) do
         local itemID = result.itemKey and result.itemKey.itemID or 0
@@ -263,7 +263,7 @@ local function FindRecipe(expensive)
     end
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param expensive boolean
 local function CheckTooltip(check, expensive)
     local what = expensive and "tooltip of an expensive recipe" or "tooltip of a cheap recipe"
@@ -300,7 +300,7 @@ local function OwnErrors()
     return count
 end
 
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 local function Steps(check)
     local house, errors, opened = House(), OwnErrors(), false
     local bar, scrollBox = house.SearchBar, house.BrowseResultsFrame.ItemList.ScrollBox
@@ -338,7 +338,7 @@ end
 
 ---Goes on with the check, and again a moment later until it is through; then puts the filters and
 ---the category back. An error in a step counts as a problem.
----@param check ReagentRecipeVendorTooltipsCheck
+---@param check RecipeHoundCheck
 ---@param restore fun()
 local function Continue(check, restore)
     ---@type boolean, string|{stop: string}|nil
@@ -372,7 +372,7 @@ function ns.Commands.check()
     WatchSearches()
     local categories = house.CategoriesList
     local category, subCategory, subSubCategory = categories:GetSelectedCategory()
-    ---@type ReagentRecipeVendorTooltipsCheck
+    ---@type RecipeHoundCheck
     local check = { routine = coroutine.create(Steps), problems = {}, notes = {} }
     running = check
     Say("about a minute; leave the auction house open and the mouse still")

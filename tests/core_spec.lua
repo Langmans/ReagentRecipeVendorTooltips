@@ -56,7 +56,7 @@ describe("the shared helpers", function()
     it("chat lines carry the addon's name", function()
         local client = NewClient()
         client.ns.Print("hello")
-        local prefix = "|cffffd200Reagent Recipe Vendor Tooltips:|r hello"
+        local prefix = "|cffffd200RecipeHound:|r hello"
         assert.equal(prefix, client.printed[1]:sub(1, #prefix))
     end)
 end)

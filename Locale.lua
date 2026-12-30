@@ -6,9 +6,9 @@ local _, ns = ...
 -- through a metatable. A key missing from enUS as well returns the key itself, so a typo shows up
 -- in game instead of erroring on a nil concatenation.
 
----@type ReagentRecipeVendorTooltipsLocale
+---@type RecipeHoundLocale
 local enUS = ns.Locales.enUS
----@type ReagentRecipeVendorTooltipsLocale
+---@type RecipeHoundLocale
 local current = ns.Locales[GetLocale()] or enUS
 ns.LocaleCode = ns.Locales[GetLocale()] and GetLocale() or "enUS"
 

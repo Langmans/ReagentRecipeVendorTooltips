@@ -1,4 +1,4 @@
--- ReagentRecipeVendorTooltips' checks, run from the repository root with Lua 5.1:
+-- RecipeHound' checks, run from the repository root with Lua 5.1:
 --
 --   lua tests/check.lua           lint, then the tests with the coverage check
 --   lua tests/check.lua test      the tests; extra arguments go to busted, e.g.

@@ -2,7 +2,7 @@ local _, ns = ...
 
 -- Getting to a recipe's vendors, through LibGoThere-1.0 (Libs\, from the .pkgmeta): the travel
 -- time to the fastest vendor for the tooltip, from whichever route addon the player has that
--- knows travel times (Shortest Path Forever, Polestar, MoveFast), and /rrvt route: with a route or
+-- knows travel times (Shortest Path Forever, Polestar, MoveFast), and /recipe route: with a route or
 -- arrow addon (those, PathLab, TomTom, ...), to the vendor reached first; without one, map
 -- pin links in chat, a few vendors per recipe. Clicking a link sets the game's own waypoint, and
 -- AzerothGPS (option "Map pin links add stops", on by default) makes it a stop on its route.
@@ -10,7 +10,7 @@ local _, ns = ...
 local L, Print = ns.L, ns.Print
 local GoThere = LibStub("LibGoThere-1.0") --[[@as LibGoThere]]
 
-local OWNER = "ReagentRecipeVendorTooltips"
+local OWNER = "RecipeHound"
 
 ---How long a travel time is kept for a recipe while the player stays in the same zone. The time
 ---changes as the player walks, but within a zone by too little to plan again on every tooltip.
@@ -20,7 +20,7 @@ local TRAVEL_CACHE_SECONDS = 60
 local PIN_VENDORS = 3
 
 -- The providers that need no addon, the game's waypoint and a single link: the map pin links say
--- more. /rrvt route goes through any other, and through the waypoint for who chose that one.
+-- more. /recipe route goes through any other, and through the waypoint for who chose that one.
 local WAYPOINT, PIN_LINK = "waypoint", "pinlink"
 
 GoThere:Prefer(OWNER, function()
@@ -138,7 +138,7 @@ local function ItemLink(itemID)
 end
 
 ---Asks the client for the recipe items of these recipes that it has not loaded yet, once each. The
----tooltip calls this for the recipes it shows, so by the time /rrvt pins prints their links the
+---tooltip calls this for the recipes it shows, so by the time /recipe pins prints their links the
 ---client has them and the links carry the item's own name and quality colour.
 ---@param recipeIDs number[]
 function ns.LoadRecipeItems(recipeIDs)

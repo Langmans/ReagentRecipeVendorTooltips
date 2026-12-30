@@ -1,6 +1,6 @@
 local _, ns = ...
 
--- /rrvt and its subcommands. Commands: one function per subcommand, named after it (lower case)
+-- /recipe and its subcommands. Commands: one function per subcommand, named after it (lower case)
 -- and called with what was typed after it; the slash handler only splits the message and looks
 -- the subcommand up. Anything it does not know shows the status with the list of commands.
 -- Settings are read from ns.db, which exists once the addon has loaded (before anyone can type).
@@ -14,18 +14,18 @@ local L, Print = ns.L, ns.Print
 -- ("|t" a texture, "|a" an atlas icon), which eats the letter after it, so a "|" meant as text is
 -- written "||".
 local COMMAND_LIST = {
-    "/rrvt route",
-    "/rrvt pins",
-    "/rrvt known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off",
-    "/rrvt max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
-    "/rrvt recipes on||off",
-    "/rrvt knowntime on||off",
-    "/rrvt deals on||off",
-    "/rrvt dealpercent <" .. ns.DEAL_PERCENT_LOW .. "-" .. ns.DEAL_PERCENT_HIGH .. ">",
-    "/rrvt dealsilver <" .. ns.DEAL_SILVER_LOW .. "-" .. ns.DEAL_SILVER_HIGH .. ">",
-    "/rrvt chars",
-    "/rrvt forget <name>",
-    "/rrvt config",
+    "/recipe route",
+    "/recipe pins",
+    "/recipe known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off",
+    "/recipe max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
+    "/recipe recipes on||off",
+    "/recipe knowntime on||off",
+    "/recipe deals on||off",
+    "/recipe dealpercent <" .. ns.DEAL_PERCENT_LOW .. "-" .. ns.DEAL_PERCENT_HIGH .. ">",
+    "/recipe dealsilver <" .. ns.DEAL_SILVER_LOW .. "-" .. ns.DEAL_SILVER_HIGH .. ">",
+    "/recipe chars",
+    "/recipe forget <name>",
+    "/recipe config",
 }
 
 ---The first word of what was typed after the subcommand, lower case.
@@ -37,7 +37,7 @@ local function firstWord(rest)
 end
 
 -- How each visibility is named in chat.
----@type table<ReagentRecipeVendorTooltipsVisibility, string>
+---@type table<RecipeHoundVisibility, string>
 local VISIBILITY_NAMES = { always = L.VISIBILITY_ALWAYS, shift = L.VISIBILITY_SHIFT, off = L.VISIBILITY_OFF }
 
 -- The name of each visibility setting in chat, the same as its row in the options panel.
@@ -87,7 +87,7 @@ end
 local Commands = {}
 ns.Commands = Commands
 
----The command for one visibility setting: /rrvt known always|shift|off, and so on.
+---The command for one visibility setting: /recipe known always|shift|off, and so on.
 ---@param key string the setting
 ---@return fun(rest: string)
 local function VisibilityCommand(key)
@@ -125,11 +125,11 @@ local function SwitchCommand(key, onKey, offKey)
     return command
 end
 
--- /rrvt recipes on|off: list vendors on a recipe item's own tooltip as well.
+-- /recipe recipes on|off: list vendors on a recipe item's own tooltip as well.
 Commands.recipes = SwitchCommand("recipeItems", "RECIPES_ON", "RECIPES_OFF")
--- /rrvt knowntime on|off: the travel time on recipes this character knows as well.
+-- /recipe knowntime on|off: the travel time on recipes this character knows as well.
 Commands.knowntime = SwitchCommand("travelKnown", "TRAVEL_KNOWN_ON", "TRAVEL_KNOWN_OFF")
--- /rrvt deals on|off: gold AH lines and a tooltip line for recipes cheaper on the AH (Deals.lua).
+-- /recipe deals on|off: gold AH lines and a tooltip line for recipes cheaper on the AH (Deals.lua).
 Commands.deals = SwitchCommand("deals", "DEALS_ON", "DEALS_OFF")
 
 ---The command for a whole-number deal setting, kept between low and high; answered with the deal
@@ -150,11 +150,11 @@ local function DealCommand(key, low, high)
     return command
 end
 
--- /rrvt dealpercent <50-150> and /rrvt dealsilver <0-100>: how cheap a deal is.
+-- /recipe dealpercent <50-150> and /recipe dealsilver <0-100>: how cheap a deal is.
 Commands.dealpercent = DealCommand("dealPercent", ns.DEAL_PERCENT_LOW, ns.DEAL_PERCENT_HIGH)
 Commands.dealsilver = DealCommand("dealSilver", ns.DEAL_SILVER_LOW, ns.DEAL_SILVER_HIGH)
 
----/rrvt max <1-20>: how many vendors (and recipes) a tooltip lists with Shift held.
+---/recipe max <1-20>: how many vendors (and recipes) a tooltip lists with Shift held.
 function Commands.max(rest)
     local value = tonumber(firstWord(rest))
     if not value then return status() end
@@ -163,7 +163,7 @@ function Commands.max(rest)
     Print(ns.Format("MAX_SET", db.max))
 end
 
----/rrvt chars: the characters the addon knows, with their professions' skill.
+---/recipe chars: the characters the addon knows, with their professions' skill.
 function Commands.chars()
     ---@type string[]
     local keys = {}
@@ -188,7 +188,7 @@ function Commands.chars()
     end
 end
 
----/rrvt forget <name>: drops a character the addon remembers (one deleted or transferred). Not the
+---/recipe forget <name>: drops a character the addon remembers (one deleted or transferred). Not the
 ---one the player is on: it would be saved again at once.
 function Commands.forget(rest)
     local key = ns.FindCharacter(rest)
@@ -198,13 +198,13 @@ function Commands.forget(rest)
     Print(ns.Format("FORGOTTEN", key))
 end
 
----/rrvt route: to a recipe vendor of the last reagent a tooltip showed, through a route or arrow
+---/recipe route: to a recipe vendor of the last reagent a tooltip showed, through a route or arrow
 ---addon when there is one (Route.lua), else as map pin links in chat.
 function Commands.route()
     ns.Route(nil, false)
 end
 
----/rrvt pins: the map pin links, with a route addon or without.
+---/recipe pins: the map pin links, with a route addon or without.
 function Commands.pins()
     ns.Route(nil, true)
 end
@@ -214,11 +214,10 @@ function Commands.config()
 end
 Commands.options = Commands.config
 
-SLASH_REAGENTRECIPEVENDORTOOLTIPS1 = "/rrvt"
-SLASH_REAGENTRECIPEVENDORTOOLTIPS2 = "/recipevendors"
-SLASH_REAGENTRECIPEVENDORTOOLTIPS3 = "/recipe"
----@param message string? what was typed after /rrvt
-SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS = function(message)
+SLASH_RECIPEHOUND1 = "/recipe"
+SLASH_RECIPEHOUND2 = "/recipehound"
+---@param message string? what was typed after /recipe
+SlashCmdList.RECIPEHOUND = function(message)
     local typed = message or ""
     local name, rest = typed:match("^%s*(%S*)%s*(.-)%s*$")
     local key = name or ""
@@ -230,9 +229,9 @@ SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS = function(message)
     end
 end
 
--- The key binding: like /rrvt route, for the reagent under the mouse (the last tooltip with a block).
-BINDING_HEADER_REAGENTRECIPEVENDORTOOLTIPS = L.OPTIONS_TITLE
-BINDING_NAME_REAGENTRECIPEVENDORTOOLTIPS_ROUTE = L.BINDING_ROUTE
-function ReagentRecipeVendorTooltips_Route()
+-- The key binding: like /recipe route, for the reagent under the mouse (the last tooltip with a block).
+BINDING_HEADER_RECIPEHOUND = L.OPTIONS_TITLE
+BINDING_NAME_RECIPEHOUND_ROUTE = L.BINDING_ROUTE
+function RecipeHound_Route()
     Commands.route()
 end

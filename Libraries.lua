@@ -22,12 +22,12 @@ local FOREVER_LOW, FOREVER_HIGH = 16000, 16999
 
 ---An NPC that sells a recipe, placed where LibItemDB says it stands: every point of every zone
 ---as a spawn { uiMapID, x, y } in percent. A dungeon place has no map position and is left out.
----@param itemDB ReagentRecipeVendorTooltipsItemDB?
----@param seller ReagentRecipeVendorTooltipsRecipeSource
----@return ReagentRecipeVendorTooltipsNPC
+---@param itemDB RecipeHoundItemDB?
+---@param seller RecipeHoundRecipeSource
+---@return RecipeHoundNPC
 local function Seller(itemDB, seller)
     local row = itemDB and itemDB:GetNpcPlaces(seller.id)
-    ---@type ReagentRecipeVendorTooltipsNPC
+    ---@type RecipeHoundNPC
     local npc = { name = row and row.name or seller.name or ("NPC #" .. seller.id), spawns = {} }
     if not row then return npc end
     npc.side = SIDES[row.side]
@@ -47,7 +47,7 @@ end
 ---@param itemID number
 ---@return boolean
 function ns.VendorSold(itemID)
-    ---@type ReagentRecipeVendorTooltipsItemDB?
+    ---@type RecipeHoundItemDB?
     local itemDB = LibStub("LibItemDB-1.0", true)
     return itemDB ~= nil and itemDB.GetVendorBasePrice ~= nil and itemDB:GetVendorBasePrice(itemID) ~= nil
 end
@@ -55,12 +55,12 @@ end
 ---A recipe's sellers as sales, each NPC added to ns.Data.npcs. With LibItemDB, a seller it has no
 ---place for is left out: a creature borrowed from another expansion that this client lacks, or one
 ---with nowhere to send the player.
----@param itemDB ReagentRecipeVendorTooltipsItemDB?
----@param sellers ReagentRecipeVendorTooltipsRecipeSource[]
----@return ReagentRecipeVendorTooltipsSale[]
+---@param itemDB RecipeHoundItemDB?
+---@param sellers RecipeHoundRecipeSource[]
+---@return RecipeHoundSale[]
 local function Vendors(itemDB, sellers)
     local npcs = ns.Data.npcs
-    ---@type ReagentRecipeVendorTooltipsSale[]
+    ---@type RecipeHoundSale[]
     local vendors = {}
     for _, seller in ipairs(sellers) do
         local npc = npcs[seller.id] or Seller(itemDB, seller)
@@ -73,9 +73,9 @@ local function Vendors(itemDB, sellers)
 end
 
 ---LibItemDB, when it is installed and usable.
----@return ReagentRecipeVendorTooltipsItemDB?
+---@return RecipeHoundItemDB?
 local function UsableItemDB()
-    ---@type ReagentRecipeVendorTooltipsItemDB?
+    ---@type RecipeHoundItemDB?
     local itemDB = LibStub("LibItemDB-1.0", true)
     if itemDB and itemDB.GetNpcPlaces and itemDB:IsReady() then return itemDB end
     ns.Log("data", "ItemDB", UNUSABLE)
@@ -83,9 +83,9 @@ local function UsableItemDB()
 end
 
 ---LibProfessionDB, when it is installed and usable.
----@return ReagentRecipeVendorTooltipsProfessionDB?
+---@return RecipeHoundProfessionDB?
 local function UsableProfessionDB()
-    ---@type ReagentRecipeVendorTooltipsProfessionDB?
+    ---@type RecipeHoundProfessionDB?
     local professionDB = LibStub("LibProfessionDB-1.0", true)
     if professionDB and professionDB.GetRecipeSources and professionDB:IsReady() then return professionDB end
     ns.Log("data", "ProfessionDB", UNUSABLE)
@@ -93,17 +93,17 @@ local function UsableProfessionDB()
 end
 
 ---LibForeverProfessions, when it is installed; nil on any other client than the one it is about.
----@return ReagentRecipeVendorTooltipsForeverProfessions?
+---@return RecipeHoundForeverProfessions?
 function ns.ForeverProfessions()
     local interface = select(4, GetBuildInfo())
     if interface < FOREVER_LOW or interface > FOREVER_HIGH then return nil end
-    ---@type ReagentRecipeVendorTooltipsForeverProfessions?
+    ---@type RecipeHoundForeverProfessions?
     local lib = LibStub("LibForeverProfessions-1.0", true)
     return lib
 end
 
 ---Whether LibProfessionDB says a recipe never existed in the game.
----@param professionDB ReagentRecipeVendorTooltipsProfessionDB?
+---@param professionDB RecipeHoundProfessionDB?
 ---@param recipeID number
 ---@return boolean
 local function IsHidden(professionDB, recipeID)
@@ -111,13 +111,13 @@ local function IsHidden(professionDB, recipeID)
 end
 
 ---Adds LibProfessionDB's recipes. Books that raise a skill's maximum teach no recipe.
----@param professionDB ReagentRecipeVendorTooltipsProfessionDB
----@param itemDB ReagentRecipeVendorTooltipsItemDB?
+---@param professionDB RecipeHoundProfessionDB
+---@param itemDB RecipeHoundItemDB?
 ---@param own table<number, true> the skill lines the addon has data of its own for
 local function AddProfessionDB(professionDB, itemDB, own)
     local added = 0
     local recipes, others = ns.Data.recipes, ns.Data.others
-    ---@type fun(): number, number, ReagentRecipeVendorTooltipsProfessionRecipe
+    ---@type fun(): number, number, RecipeHoundProfessionRecipe
     local nextRecipe = professionDB:Iterate()
     for profId, recipeId, entry in nextRecipe do
         ---@type number?, boolean?
@@ -160,15 +160,15 @@ end
 ---A recipe's vendors in LibForeverProfessions as sales, each NPC added to ns.Data.npcs: those that
 ---LibItemDB or the library itself has a place for. The library does not say whose side a vendor is
 ---on; LibItemDB may. Also whether any vendor sells it at all.
----@param lib ReagentRecipeVendorTooltipsForeverProfessions
----@param itemDB ReagentRecipeVendorTooltipsItemDB?
----@param sources ReagentRecipeVendorTooltipsForeverSource[]
----@return ReagentRecipeVendorTooltipsSale[]
+---@param lib RecipeHoundForeverProfessions
+---@param itemDB RecipeHoundItemDB?
+---@param sources RecipeHoundForeverSource[]
+---@return RecipeHoundSale[]
 ---@return boolean sold
 local function ForeverVendors(lib, itemDB, sources)
     local npcs = ns.Data.npcs
     local sold = false
-    ---@type ReagentRecipeVendorTooltipsSale[]
+    ---@type RecipeHoundSale[]
     local vendors = {}
     for _, source in ipairs(sources) do
         local id = source.kind == "vendor" and source.npc
@@ -189,9 +189,9 @@ local function ForeverVendors(lib, itemDB, sources)
 end
 
 ---Adds what LibForeverProfessions knows of the recipes that have no vendor yet.
----@param lib ReagentRecipeVendorTooltipsForeverProfessions
----@param professionDB ReagentRecipeVendorTooltipsProfessionDB?
----@param itemDB ReagentRecipeVendorTooltipsItemDB?
+---@param lib RecipeHoundForeverProfessions
+---@param professionDB RecipeHoundProfessionDB?
+---@param itemDB RecipeHoundItemDB?
 ---@param own table<number, true> the skill lines the addon has data of its own for
 local function AddForeverProfessions(lib, professionDB, itemDB, own)
     local added = 0

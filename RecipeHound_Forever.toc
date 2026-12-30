@@ -1,14 +1,14 @@
 ## Interface: 16001
-## Title: Reagent Recipe Vendor Tooltips
+## Title: RecipeHound
 ## Category: Professions
-## Notes: A reagent's tooltip shows the nearest vendor of each recipe that uses it; hold Shift for more vendors.
+## Notes: Sniffs out recipes: the nearest vendor in the tooltip of a recipe and its reagents, bargains and filters on the auction house, and where drops come from.
 ## Author: Langmans
 ## Version: 1.0.0
-## SavedVariables: ReagentRecipeVendorTooltipsDB
+## SavedVariables: RecipeHoundDB
 ## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
-## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips
+## X-Website: https://github.com/Langmans/RecipeHound
 ## X-Recommended-Addons: HandyNotes_LearnableRecipes
 
 Libs\LibStub\LibStub.lua

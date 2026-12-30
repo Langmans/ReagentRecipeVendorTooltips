@@ -32,7 +32,7 @@
   <text x="160" y="219" font-size="14" fill="#1eff00">Recipe: Big Bear Steak</text>
   <text x="500" y="219" font-size="12" fill="#8a8fa3" text-anchor="end">16s</text>
 
-  <text x="40" y="248" font-size="12" fill="#8a8fa3">gold: at most the vendor price + 5 silver (/rrvt dealpercent, dealsilver)</text>
+  <text x="40" y="248" font-size="12" fill="#8a8fa3">gold: at most the vendor price + 5 silver (/recipe dealpercent, dealsilver)</text>
   <text x="40" y="266" font-size="12" font-style="italic" fill="#8a8fa3">* for comparison here; the AH itself has no such column</text>
 
   <!-- The tooltip of the omelet recipe -->

@@ -1,4 +1,4 @@
-package-as: ReagentRecipeVendorTooltips
+package-as: RecipeHound
 
 # The libraries, fetched at package time and never committed: LibStub from an Ace3 release
 # (Release-r1403), pinned to its commit, and LibGoThere-1.0, which sends the player to a vendor
@@ -36,6 +36,6 @@ ignore:
   - InGame
   - media
   - tests
-  - reagentrecipevendortooltips-dev-1.rockspec
+  - recipehound-dev-1.rockspec
   - stylua.toml
   - TODO.md

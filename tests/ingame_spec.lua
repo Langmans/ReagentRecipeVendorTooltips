@@ -1,4 +1,4 @@
--- The checks that run in the game (InGame/AuctionCheck.lua, not in a release): /rrvt check at the
+-- The checks that run in the game (InGame/AuctionCheck.lua, not in a release): /recipe check at the
 -- auction house, and what is noted while the player buys, visits a vendor or opens the mail. The
 -- journal they write is what Mod Todo reads (docs/technical.md).
 
@@ -201,7 +201,7 @@ describe("the checks in the game", function()
         assert.equal(true, entry(client, "buy").ok)
         client:fire("ADDON_ACTION_BLOCKED", "SomeOtherAddon", "PlaceBid()")
         assert.equal(true, entry(client, "buy").ok)
-        client:fire("ADDON_ACTION_BLOCKED", "ReagentRecipeVendorTooltips", "PlaceBid()")
+        client:fire("ADDON_ACTION_BLOCKED", "RecipeHound", "PlaceBid()")
         assert.equal(false, entry(client, "buy").ok)
     end)
 

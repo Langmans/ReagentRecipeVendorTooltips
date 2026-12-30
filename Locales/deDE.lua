@@ -61,16 +61,16 @@ ns.Locales.deDE = {
             .. "nächsten Händler für jedes Rezept, mit der Entfernung in Luftlinie. Umschalt halten für "
             .. "mehr.\n\nWelche deiner Charaktere ein Rezept kennen, wird accountweit gespeichert; öffne "
             .. "auf jedem Charakter einmal das Berufsfenster, um es zu füllen.\n\n"
-            .. "/rrvt route (oder seine Tastenbelegung) führt zu einem Händler: mit SPF/MoveFast eine Route zum "
+            .. "/recipe route (oder seine Tastenbelegung) führt zu einem Händler: mit SPF/MoveFast eine Route zum "
             .. "schnellsten und seine Reisezeit im Tooltip; ohne sie Kartenmarkierungen im Chat, die "
-            .. "AzerothGPS zu einem Routenhalt macht. /rrvt zeigt die Befehle.",
+            .. "AzerothGPS zu einem Routenhalt macht. /recipe zeigt die Befehle.",
         OPTION_SETTINGS = "Einstellungen",
         OPTION_RECIPES = "Händler bei Rezept-Tooltips",
         OPTION_RECIPES_NOTE = "Der Tooltip eines Rezepts zeigt auch, wo es verkauft wird. "
-            .. "Wie /rrvt recipes on und off.",
+            .. "Wie /recipe recipes on und off.",
         OPTION_TRAVEL_KNOWN = "Reisezeit bei bekannten Rezepten",
         OPTION_TRAVEL_KNOWN_NOTE = "Die Reisezeit von SPF/MoveFast auch bei Rezepten, die dieser Charakter schon "
-            .. "kennt. Wie /rrvt knowntime on und off.",
+            .. "kennt. Wie /recipe knowntime on und off.",
         OPTION_MATRIX = "Im Tooltip zeigen",
         OPTION_MAX = "Mit Umschalt: bis zu %d Händler pro Rezept",
         COMPARE_CHEAPER = "Im AH %d%% günstiger",
@@ -98,7 +98,7 @@ ns.Locales.deDE = {
         OPTION_DEALS = "Günstige Rezepte im AH",
         OPTION_DEALS_NOTE = "Ein Rezept, das im Auktionshaus günstiger ist als beim Händler, bekommt eine goldene "
             .. "Zeile in der AH-Liste; sein Tooltip vergleicht beide Preise. Sie kommen von ItemDB oder Auctionator. "
-            .. "Wie /rrvt deals on und off.",
+            .. "Wie /recipe deals on und off.",
         OPTION_DEAL_PERCENT = "Günstig bei bis zu %d%% des Händlerpreises",
         OPTION_DEAL_SILVER = "plus %d Silber",
     },

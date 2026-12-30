@@ -7,7 +7,7 @@ local _, ns = ...
 ns.Locales = {}
 ns.Locales.enUS = {
     strings = {
-        CHAT_PREFIX = "Reagent Recipe Vendor Tooltips:",
+        CHAT_PREFIX = "RecipeHound:",
 
         -- The tooltip block (Tooltip.lua). RECIPE: the recipe's name and the skill it is learned at.
         HEADER = "Recipe vendors",
@@ -81,7 +81,7 @@ ns.Locales.enUS = {
         -- A reagent a vendor sells without a stock limit (Fine Thread): its whole block. Needs ItemDB.
         ROW_VENDOR_SOLD = "Reagents sold by vendors",
 
-        -- /rrvt. STATUS: vendors per recipe with Shift, recipe item tooltips on/off, travel time on
+        -- /recipe. STATUS: vendors per recipe with Shift, recipe item tooltips on/off, travel time on
         -- known recipes on/off; the matrix rows follow on lines of their own, then COMMANDS and the
         -- commands.
         STATUS = "With Shift up to %d vendors per recipe; on recipe tooltips %s; "
@@ -96,12 +96,12 @@ ns.Locales.enUS = {
         RECIPES_OFF = "Only reagents list recipe vendors.",
         TRAVEL_KNOWN_ON = "Recipes you already know show their travel time too.",
         TRAVEL_KNOWN_OFF = "Only recipes you do not know yet show a travel time.",
-        -- /rrvt deals, dealpercent, dealsilver: on or off, the share of the vendor price in
+        -- /recipe deals, dealpercent, dealsilver: on or off, the share of the vendor price in
         -- percent, the silver on top.
         DEALS_STATUS = "Cheap recipes on the AH %s: up to %d%% of the vendor price + %d silver.",
         DEALS_ON = "Cheap recipes get a gold line in the AH; a recipe's tooltip compares the AH with its vendor.",
         DEALS_OFF = "No gold lines in the AH, and no prices compared in a recipe's tooltip.",
-        -- /rrvt chars: the character's key, its professions with their skill, how many recipes
+        -- /recipe chars: the character's key, its professions with their skill, how many recipes
         -- it knows.
         CHARACTER_LINE = "%s: %s; %d recipes known.",
         FORGET_UNKNOWN = "No character called %s.",
@@ -110,7 +110,7 @@ ns.Locales.enUS = {
         OPTIONS_AFTER_COMBAT = "In combat: the options open when combat ends.",
 
         -- The options panel (Options.lua).
-        OPTIONS_TITLE = "Reagent Recipe Vendor Tooltips",
+        OPTIONS_TITLE = "RecipeHound",
         -- Version, author and license from the .toc.
         OPTION_ABOUT = "Version %s by %s, %s license.",
         OPTION_WEBSITE = "Website (Ctrl+C to copy):",
@@ -118,22 +118,22 @@ ns.Locales.enUS = {
             .. "selling each recipe, with the distance as the crow flies. Hold Shift for more.\n\n"
             .. "Which of your characters know a recipe is remembered across your account; open a "
             .. "profession window once on each character to fill it in.\n\n"
-            .. "/rrvt route (or its key binding) goes to a vendor: with SPF/MoveFast, a route to the fastest one "
+            .. "/recipe route (or its key binding) goes to a vendor: with SPF/MoveFast, a route to the fastest one "
             .. "and its travel time in the tooltip (TomTom: an arrow); without them, map pin links in chat, which "
-            .. "AzerothGPS turns into a route stop. Type /rrvt for the commands.",
+            .. "AzerothGPS turns into a route stop. Type /recipe for the commands.",
         OPTION_SETTINGS = "Settings",
         OPTION_RECIPES = "Vendors on recipe tooltips",
-        OPTION_RECIPES_NOTE = "A recipe item's tooltip lists where it is sold too. Same as /rrvt recipes on and off.",
+        OPTION_RECIPES_NOTE = "A recipe item's tooltip lists where it is sold too. Same as /recipe recipes on and off.",
         OPTION_TRAVEL_KNOWN = "Travel time on recipes you know",
         OPTION_TRAVEL_KNOWN_NOTE = "The SPF/MoveFast travel time on recipes this character already knows too. "
-            .. "Same as /rrvt knowntime on and off.",
+            .. "Same as /recipe knowntime on and off.",
         OPTION_MATRIX = "Show in the tooltip",
         -- Slider title: a whole number.
         OPTION_MAX = "With Shift: up to %d vendors per recipe",
         OPTION_DEALS = "Cheap recipes on the AH",
         OPTION_DEALS_NOTE = "A recipe cheaper on the auction house than at its vendor gets a gold line in the "
             .. "AH's list; its tooltip compares both prices. They come from ItemDB or Auctionator. "
-            .. "Same as /rrvt deals on and off.",
+            .. "Same as /recipe deals on and off.",
         -- Slider titles: a whole number.
         OPTION_DEAL_PERCENT = "Cheap at up to %d%% of the vendor price",
         OPTION_DEAL_SILVER = "plus %d silver",

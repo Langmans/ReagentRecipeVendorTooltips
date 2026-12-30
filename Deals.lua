@@ -35,15 +35,15 @@ local AH_CUT = 5
 ---@type table<Frame, Texture>
 ns.DealTints = setmetatable({}, { __mode = "k" })
 
----@return ReagentRecipeVendorTooltipsItemDB?
+---@return RecipeHoundItemDB?
 local function ItemDB()
-    ---@type ReagentRecipeVendorTooltipsItemDB?
+    ---@type RecipeHoundItemDB?
     local itemDB = LibStub("LibItemDB-1.0", true)
     return itemDB
 end
 
 ---Auctionator's public API, when it is installed.
----@return ReagentRecipeVendorTooltipsAuctionatorAPI?
+---@return RecipeHoundAuctionatorAPI?
 local function AuctionatorAPI()
     return Auctionator and Auctionator.API and Auctionator.API.v1
 end
@@ -157,7 +157,7 @@ end
 
 ---Shows or hides one browse line's tint by what it shows now. The list's element data is only an
 ---index; the table builder puts the browse result in the line's rowData.
----@param line ReagentRecipeVendorTooltipsBrowseLine
+---@param line RecipeHoundBrowseLine
 local function TintLine(line)
     local rowData = line.rowData
     local itemID = rowData and rowData.itemKey and rowData.itemKey.itemID
@@ -180,7 +180,7 @@ end
 
 ---The ScrollBox updates once before the item list's Init gives it a view (when the AH is first
 ---shown); ForEachFrame errors without one, and there are no lines to tint yet.
----@param scrollBox ReagentRecipeVendorTooltipsScrollBox
+---@param scrollBox RecipeHoundScrollBox
 local function TintLines(scrollBox)
     if scrollBox:GetView() then scrollBox:ForEachFrame(TintLine) end
 end

@@ -1,13 +1,13 @@
 local ADDON_NAME, ns = ...
 
--- The panel in the game's settings (Esc > Options > AddOns, or /rrvt config). From top to bottom:
+-- The panel in the game's settings (Esc > Options > AddOns, or /recipe config). From top to bottom:
 --   - the version, author and license from the .toc, and the website in a box to copy it from (a
 --     link in the game cannot open a browser) when the .toc names one, and what the addon does;
---   - the settings: checkboxes for /rrvt recipes and /rrvt knowntime; a matrix with a row per visibility setting
---     (/rrvt known, altknown, knownby, canlearn, time, altfaction, faction) and a column per
---     visibility (always, with Shift, never); a slider for /rrvt max, and beside it the route addon; a checkbox for /rrvt deals
---     and sliders for /rrvt dealpercent and dealsilver.
--- Everything is filled from ns.db every time the panel is shown, so a change made with /rrvt in
+--   - the settings: checkboxes for /recipe recipes and /recipe knowntime; a matrix with a row per visibility setting
+--     (/recipe known, altknown, knownby, canlearn, time, altfaction, faction) and a column per
+--     visibility (always, with Shift, never); a slider for /recipe max, and beside it the route addon; a checkbox for /recipe deals
+--     and sliders for /recipe dealpercent and dealsilver.
+-- Everything is filled from ns.db every time the panel is shown, so a change made with /recipe in
 -- the meantime shows up; a click writes straight to ns.db.
 -- Registered through the Settings API, which every targeted flavor has.
 
@@ -159,7 +159,7 @@ ns.TravelKnownBox = AddCheckbox("travelKnown", L.OPTION_TRAVEL_KNOWN, L.OPTION_T
 -- cell. The labels sit in a fixed-width column so the buttons line up.
 local MATRIX_LABEL_WIDTH = 260
 local MATRIX_COLUMN_WIDTH = 80
----@type ReagentRecipeVendorTooltipsVisibility[]
+---@type RecipeHoundVisibility[]
 local COLUMNS = { "always", "shift", "off" }
 local COLUMN_TITLES = { L.VISIBILITY_ALWAYS, L.VISIBILITY_SHIFT, L.VISIBILITY_OFF }
 local ROW_LABELS = {
@@ -187,7 +187,7 @@ for column, columnTitle in ipairs(COLUMN_TITLES) do
 end
 
 ---The radio buttons of the matrix, by setting and then by visibility.
----@type table<string, table<ReagentRecipeVendorTooltipsVisibility, CheckButton>>
+---@type table<string, table<RecipeHoundVisibility, CheckButton>>
 ns.MatrixButtons = {}
 for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
     local key = setting.key
@@ -196,7 +196,7 @@ for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
     label:SetWidth(MATRIX_LABEL_WIDTH)
     label:SetJustifyH("LEFT")
     label:SetText(ROW_LABELS[key])
-    ---@type table<ReagentRecipeVendorTooltipsVisibility, CheckButton>
+    ---@type table<RecipeHoundVisibility, CheckButton>
     local buttons = {}
     for column, visibility in ipairs(COLUMNS) do
         local radio = CreateFrame("CheckButton", nil, panel, "UIRadioButtonTemplate")
@@ -287,7 +287,7 @@ local function SetRoute(id)
 end
 
 ---@param _ Frame the dropdown
----@param root ReagentRecipeVendorTooltipsMenu
+---@param root RecipeHoundMenu
 local function FillMenu(_, root)
     local names, missing = route.values(), ns.MissingRoutes()
     for _, id in ipairs(route.sorting()) do
@@ -326,12 +326,12 @@ end
 panel.OnRefresh = Refresh
 panel:SetScript("OnShow", Refresh)
 
----@type ReagentRecipeVendorTooltipsSettingsCategory
+---@type RecipeHoundSettingsCategory
 local category = Settings.RegisterCanvasLayoutCategory(panel, L.OPTIONS_TITLE)
 Settings.RegisterAddOnCategory(category)
 
 -- In combat the settings window is not opened from an addon: the call can be blocked or taint
--- the window. /rrvt config then waits for the end of combat and opens it once.
+-- the window. /recipe config then waits for the end of combat and opens it once.
 local afterCombat = CreateFrame("Frame")
 afterCombat:SetScript("OnEvent", function()
     afterCombat:UnregisterEvent("PLAYER_REGEN_ENABLED")

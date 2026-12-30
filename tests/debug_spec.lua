@@ -1,6 +1,6 @@
 -- The log for _DebugLog (Debug.lua), on a stand-in for that addon's DLAPI.
 
-local MISSING = "ReagentRecipeVendorTooltips: WARN~data~not installed, too old or not ready: "
+local MISSING = "RecipeHound: WARN~data~not installed, too old or not ready: "
 
 describe("the debug log", function()
     local lines
@@ -18,7 +18,7 @@ describe("the debug log", function()
 
     it("has the recipes the libraries add, and their absence", function()
         NewClient({ professionDB = true, itemDB = true }):login()
-        assert.truthy(lines[1]:find("^ReagentRecipeVendorTooltips: data~%d+ recipes from ProfessionDB$"), lines[1])
+        assert.truthy(lines[1]:find("^RecipeHound: data~%d+ recipes from ProfessionDB$"), lines[1])
         lines = {}
         NewClient():login()
         assert.are.equal(MISSING .. "ProfessionDB", lines[1])
@@ -42,6 +42,6 @@ describe("the debug log", function()
         local log = NewClient():login().ns.Log
         lines = {}
         log("skin", "a | b ~8 100%")
-        assert.are.same({ "ReagentRecipeVendorTooltips: skin~a || b ≈8 100%" }, lines)
+        assert.are.same({ "RecipeHound: skin~a || b ≈8 100%" }, lines)
     end)
 end)

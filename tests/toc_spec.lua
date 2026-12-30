@@ -1,12 +1,12 @@
--- The .toc per client: each client loads the one with its suffix (ReagentRecipeVendorTooltips_Vanilla.toc
--- on Classic Era, ReagentRecipeVendorTooltips_Forever.toc on WoW: Forever). They differ only in the
+-- The .toc per client: each client loads the one with its suffix (RecipeHound_Vanilla.toc
+-- on Classic Era, RecipeHound_Forever.toc on WoW: Forever). They differ only in the
 -- Interface line and in the client's own Data files.
 
 local sh = require("tests.sh")
 
 local TOCS = {
-    ["ReagentRecipeVendorTooltips_Vanilla.toc"] = { "11509" },
-    ["ReagentRecipeVendorTooltips_Forever.toc"] = { "16001" },
+    ["RecipeHound_Vanilla.toc"] = { "11509" },
+    ["RecipeHound_Forever.toc"] = { "16001" },
 }
 
 ---A .toc's metadata lines (Interface left out) and its files (Data files left out), and its
@@ -36,12 +36,12 @@ describe("the .toc files", function()
             local _, _, found = read(name)
             assert.are.same(interfaces, found, name)
         end
-        assert.is_false(sh.exists("ReagentRecipeVendorTooltips.toc"), "no .toc for the clients without data")
+        assert.is_false(sh.exists("RecipeHound.toc"), "no .toc for the clients without data")
     end)
 
     it("load the same files with the same metadata, but for each client's own data", function()
-        local meta, files, _, forever = read("ReagentRecipeVendorTooltips_Forever.toc")
-        local eraMeta, eraFiles, _, era = read("ReagentRecipeVendorTooltips_Vanilla.toc")
+        local meta, files, _, forever = read("RecipeHound_Forever.toc")
+        local eraMeta, eraFiles, _, era = read("RecipeHound_Vanilla.toc")
         assert.are.same(meta, eraMeta)
         assert.are.same(files, eraFiles)
         assert.are.same({ "Data\\Forever\\Cooking.lua" }, forever)
@@ -49,12 +49,12 @@ describe("the .toc files", function()
     end)
 
     it("name the repository as the website, which the options panel shows", function()
-        local meta = read("ReagentRecipeVendorTooltips_Forever.toc")
-        assert.truthy(Contains(meta, "## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips"))
+        local meta = read("RecipeHound_Forever.toc")
+        assert.truthy(Contains(meta, "## X-Website: https://github.com/Langmans/RecipeHound"))
     end)
 
     it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
-        local meta, files = read("ReagentRecipeVendorTooltips_Forever.toc")
+        local meta, files = read("RecipeHound_Forever.toc")
         local deps = "## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, ShortestPathForever, Pathlab, Polestar, MoveFast, "
             .. "TomTom, _DebugLog"
         assert.truthy(Contains(meta, deps))

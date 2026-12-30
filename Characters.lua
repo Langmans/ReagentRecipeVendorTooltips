@@ -40,8 +40,8 @@ function ns.CharacterKey()
 end
 
 ---Folds a saved entry into another one of the same character: known by either, the higher skill.
----@param into ReagentRecipeVendorTooltipsCharacter
----@param from ReagentRecipeVendorTooltipsCharacter
+---@param into RecipeHoundCharacter
+---@param from RecipeHoundCharacter
 local function Merge(into, from)
     for recipeID, known in pairs(from.known) do
         if known then into.known[recipeID] = true end
@@ -163,7 +163,7 @@ end
 ---a client whose GetProfessions gives no profession is asked for its skill lines.
 function ns.ReadProfessions()
     if not (GetProfessions and GetProfessionInfo) and not (GetNumSkillLines and GetSkillLineInfo) then return end
-    ---@type table<number, ReagentRecipeVendorTooltipsProfession>
+    ---@type table<number, RecipeHoundProfession>
     local professions = {}
     if GetProfessions and GetProfessionInfo then
         local indexes = { GetProfessions() }
@@ -251,15 +251,15 @@ function ns.KnowsSelf(recipeID)
 end
 
 ---The player's other characters, sorted by name, so lists read the same every time.
----@return ReagentRecipeVendorTooltipsCharacter[]
+---@return RecipeHoundCharacter[]
 local function Others()
-    ---@type ReagentRecipeVendorTooltipsCharacter[]
+    ---@type RecipeHoundCharacter[]
     local others = {}
     for key, character in pairs(ns.Characters()) do
         if key ~= ns.meKey then others[#others + 1] = character end
     end
-    ---@param a ReagentRecipeVendorTooltipsCharacter
-    ---@param b ReagentRecipeVendorTooltipsCharacter
+    ---@param a RecipeHoundCharacter
+    ---@param b RecipeHoundCharacter
     ---@return boolean
     local function byName(a, b)
         if a.name ~= b.name then return a.name < b.name end
@@ -272,11 +272,11 @@ end
 ---What the player's other characters have to do with a recipe: who knows it, and who has its
 ---profession without knowing it (with their skill, which may still be too low).
 ---@param recipeID number
----@return ReagentRecipeVendorTooltipsCharacter[] knownBy
----@return ReagentRecipeVendorTooltipsLearner[] learners
+---@return RecipeHoundCharacter[] knownBy
+---@return RecipeHoundLearner[] learners
 function ns.OtherCharacters(recipeID)
     local recipe = ns.Data.recipes[recipeID]
-    ---@type ReagentRecipeVendorTooltipsCharacter[], ReagentRecipeVendorTooltipsLearner[]
+    ---@type RecipeHoundCharacter[], RecipeHoundLearner[]
     local knownBy, learners = {}, {}
     for _, character in ipairs(Others()) do
         local profession = character.professions[recipe.skill]
@@ -330,12 +330,12 @@ end
 
 ---A character's name for a tooltip: in its class colour, with its realm when that is not this
 ---character's.
----@param character ReagentRecipeVendorTooltipsCharacter
+---@param character RecipeHoundCharacter
 ---@return string
 function ns.CharacterName(character)
     local name = character.name
     if character.realm ~= ns.me.realm then name = name .. "-" .. character.realm end
-    ---@type ReagentRecipeVendorTooltipsClassColor?
+    ---@type RecipeHoundClassColor?
     local color = RAID_CLASS_COLORS and RAID_CLASS_COLORS[character.class]
     if color and color.colorStr then return "|c" .. color.colorStr .. name .. "|r" end
     return name

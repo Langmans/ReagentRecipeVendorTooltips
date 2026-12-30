@@ -60,15 +60,15 @@ ns.Locales.koKR = {
             .. "상인을 직선 거리와 함께 표시합니다. Shift를 누르면 더 표시합니다.\n\n"
             .. "어떤 캐릭터가 제조법을 배웠는지는 계정 전체에 저장됩니다. 각 캐릭터에서 전문 기술 창을 "
             .. "한 번 열어 채우세요.\n\n"
-            .. "/rrvt route (또는 단축키)는 상인으로 안내합니다. SPF/MoveFast가 있으면 가장 빠른 상인까지 경로와 "
+            .. "/recipe route (또는 단축키)는 상인으로 안내합니다. SPF/MoveFast가 있으면 가장 빠른 상인까지 경로와 "
             .. "툴팁의 이동 시간을, 없으면 채팅에 지도 표시 링크를 보여 주며 AzerothGPS는 이를 경로 정류장으로 "
-            .. "만듭니다. /rrvt 를 입력하면 명령어가 나옵니다.",
+            .. "만듭니다. /recipe 를 입력하면 명령어가 나옵니다.",
         OPTION_SETTINGS = "설정",
         OPTION_RECIPES = "제조법 툴팁에 상인 표시",
-        OPTION_RECIPES_NOTE = "제조법 아이템의 툴팁에도 판매처를 표시합니다. /rrvt recipes on, off 와 같습니다.",
+        OPTION_RECIPES_NOTE = "제조법 아이템의 툴팁에도 판매처를 표시합니다. /recipe recipes on, off 와 같습니다.",
         OPTION_TRAVEL_KNOWN = "배운 제조법의 이동 시간",
         OPTION_TRAVEL_KNOWN_NOTE = "이 캐릭터가 이미 배운 제조법에도 SPF/MoveFast의 이동 시간을 표시합니다. "
-            .. "/rrvt knowntime on, off 와 같습니다.",
+            .. "/recipe knowntime on, off 와 같습니다.",
         OPTION_MATRIX = "툴팁에 표시",
         OPTION_MAX = "Shift: 제조법마다 상인 최대 %d명",
         COMPARE_CHEAPER = "경매장이 %d%% 더 저렴",
@@ -95,7 +95,7 @@ ns.Locales.koKR = {
         OPTION_DEALS = "경매장의 저렴한 제조법",
         OPTION_DEALS_NOTE = "상인보다 경매장에서 더 저렴한 제조법은 경매장 목록에서 금색 줄로 표시되고, 툴팁은 두 가격을 "
             .. "비교합니다. 가격은 ItemDB 또는 Auctionator에서 가져옵니다. "
-            .. "/rrvt deals on 및 off와 같습니다.",
+            .. "/recipe deals on 및 off와 같습니다.",
         OPTION_DEAL_PERCENT = "상인 가격의 최대 %d%%이면 저렴",
         OPTION_DEAL_SILVER = "추가 %d실버",
     },

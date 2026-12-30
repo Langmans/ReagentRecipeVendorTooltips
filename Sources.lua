@@ -13,7 +13,7 @@ local SOURCE_COLOR = { 0.9, 0.9, 0.9 }
 local PLACE_COLOR = { 0.6, 0.6, 0.6 }
 
 ---What a source is called, or nil for one the tooltip leaves out (a trainer).
----@param source ReagentRecipeVendorTooltipsForeverSource
+---@param source RecipeHoundForeverSource
 ---@return string?
 local function SourceName(source)
     if source.kind == "quest" then return source.name and ns.Format("SOURCE_QUEST", source.name) end
@@ -24,8 +24,8 @@ local function SourceName(source)
 end
 
 ---Where a source is, with its drop chance: "Deadmines, 12.5%". Nil when neither is known.
----@param lib ReagentRecipeVendorTooltipsForeverProfessions
----@param source ReagentRecipeVendorTooltipsForeverSource
+---@param lib RecipeHoundForeverProfessions
+---@param source RecipeHoundForeverSource
 ---@return string?
 local function SourcePlace(lib, source)
     local place = source.place
@@ -48,7 +48,7 @@ end
 ---@type table<number, {[1]: string, [2]: string?}[]>
 local cache = {}
 
----@param lib ReagentRecipeVendorTooltipsForeverProfessions
+---@param lib RecipeHoundForeverProfessions
 ---@param itemID number
 ---@return {[1]: string, [2]: string?}[]
 local function SourceLines(lib, itemID)

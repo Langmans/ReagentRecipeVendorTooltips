@@ -77,7 +77,7 @@ local function IsDrop(itemID)
 end
 
 ---The filters in the menu's order.
----@type ReagentRecipeVendorTooltipsAuctionFilter[]
+---@type RecipeHoundAuctionFilter[]
 local FILTERS = {
     { text = L.FILTER_CHEAP, passes = IsCheap },
     { text = L.FILTER_RESELL, passes = IsWorthReselling },
@@ -87,11 +87,11 @@ local FILTERS = {
 }
 
 ---The filters that are on, and how many.
----@type table<ReagentRecipeVendorTooltipsAuctionFilter, true>
+---@type table<RecipeHoundAuctionFilter, true>
 local active = {}
 local activeCount = 0
 
----@param result ReagentRecipeVendorTooltipsBrowseResult
+---@param result RecipeHoundBrowseResult
 ---@return boolean
 local function Passes(result)
     local itemID = result.itemKey and result.itemKey.itemID
@@ -108,7 +108,7 @@ local requested = false
 ---Asks for the next page. Only while the list is on screen: another addon's scan (Auctionator)
 ---runs through the same results and asks for its own pages. And only when the AH takes a request,
 ---so what the player does goes first; OnThrottleEvent tries again when it does.
----@param browse ReagentRecipeVendorTooltipsBrowseFrame
+---@param browse RecipeHoundBrowseFrame
 local function RequestMore(browse)
     if activeCount == 0 or requested or not browse.searchStarted or not browse:IsVisible() then return end
     local api = C_AuctionHouse
@@ -125,14 +125,14 @@ local function OnThrottleEvent(_frame, event)
     if event == "AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED" then
         requested = false
     else
-        ---@type ReagentRecipeVendorTooltipsBrowseFrame
+        ---@type RecipeHoundBrowseFrame
         local browse = AuctionHouseFrame.BrowseResultsFrame
         RequestMore(browse)
     end
 end
 
 ---Takes out what does not pass, in place, as the frame appends the next page to this same table.
----@param browse ReagentRecipeVendorTooltipsBrowseFrame
+---@param browse RecipeHoundBrowseFrame
 local function ThinOut(browse)
     local results, kept = browse.browseResults, 0
     for index = 1, #results do
@@ -148,13 +148,13 @@ end
 ---Runs when the list is to be drawn anew on the next frame: an addon that sorts out the list too
 ---(DeltaSim) puts a table of its own in place of the results, some time after they came in.
 local function OnListDirty()
-    ---@type ReagentRecipeVendorTooltipsBrowseFrame
+    ---@type RecipeHoundBrowseFrame
     local browse = AuctionHouseFrame.BrowseResultsFrame
     if activeCount > 0 then ThinOut(browse) end
 end
 
 ---Runs after the browse frame took in results.
----@param browse ReagentRecipeVendorTooltipsBrowseFrame
+---@param browse RecipeHoundBrowseFrame
 local function FilterResults(browse)
     requested = false
     if activeCount == 0 then return end
@@ -167,7 +167,7 @@ end
 
 ---Shows Blizzard's red cross on the filter button while a filter is on; Blizzard's code only looks
 ---at its own filters.
----@param searchBar ReagentRecipeVendorTooltipsSearchBar
+---@param searchBar RecipeHoundSearchBar
 local function ShowClearButton(searchBar)
     if activeCount > 0 then searchBar.FilterButton.ClearFiltersButton:Show() end
 end
@@ -195,13 +195,13 @@ local function Refresh()
     if browse.searchStarted then browse:UpdateBrowseResults() end
 end
 
----@param filter ReagentRecipeVendorTooltipsAuctionFilter
+---@param filter RecipeHoundAuctionFilter
 ---@return boolean
 local function IsActive(filter)
     return active[filter] == true
 end
 
----@param filter ReagentRecipeVendorTooltipsAuctionFilter
+---@param filter RecipeHoundAuctionFilter
 local function Toggle(filter)
     if active[filter] then
         active[filter], activeCount = nil, activeCount - 1

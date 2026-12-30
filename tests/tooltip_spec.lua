@@ -11,7 +11,7 @@ describe("a reagent vendors sell without a stock limit (LibItemDB)", function()
         assert.truthy(HasLine(client:hover(501), "Fish Stew (50)"))
     end)
 
-    it("always or never, by /rrvt vendorsold", function()
+    it("always or never, by /recipe vendorsold", function()
         local client = NewClient({ itemDB = true }):login()
         client:slash("vendorsold always")
         assert.truthy(HasLine(client:hover(501), "Fish Stew (50)"))

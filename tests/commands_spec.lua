@@ -1,12 +1,12 @@
--- /rrvt and its subcommands.
+-- /recipe and its subcommands.
 
-describe("/rrvt", function()
+describe("/recipe", function()
     it("alone, or anything it does not know, shows the settings and the commands, a line each", function()
         local client = NewClient():login()
         client:slash("")
         local lines = client.printed
         assert.equal(
-            "|cffffd200Reagent Recipe Vendor Tooltips:|r With Shift up to 10 vendors per recipe; on recipe tooltips on; "
+            "|cffffd200RecipeHound:|r With Shift up to 10 vendors per recipe; on recipe tooltips on; "
                 .. "travel time on known recipes off.",
             lines[1]
         )
@@ -14,28 +14,27 @@ describe("/rrvt", function()
         assert.equal("  Recipes this character knows: With Shift", lines[3])
         assert.equal("  Recipes only another character knows: Always", lines[4])
         assert.truthy(Contains(lines, "Commands:"))
-        assert.truthy(Contains(lines, "  /rrvt forget <name>"))
+        assert.truthy(Contains(lines, "  /recipe forget <name>"))
         -- A "|" meant as text is doubled: chat reads "|t", "|a" and the like as escape sequences.
-        assert.truthy(Contains(lines, "  /rrvt recipes on||off"))
+        assert.truthy(Contains(lines, "  /recipe recipes on||off"))
         assert.truthy(
             Contains(
                 lines,
-                "  /rrvt known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off"
+                "  /recipe known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off"
             )
         )
         local count = #lines
         client:slash("dance")
         assert.equal(2 * count, #client.printed)
-        SlashCmdList.REAGENTRECIPEVENDORTOOLTIPS(nil)
+        SlashCmdList.RECIPEHOUND(nil)
         assert.equal(3 * count, #client.printed)
     end)
 
-    it("answers to /rrvt, /recipevendors and /recipe", function()
+    it("answers to /recipe and /recipehound", function()
         NewClient():login()
-        assert.same({ "/rrvt", "/recipevendors", "/recipe" }, {
-            SLASH_REAGENTRECIPEVENDORTOOLTIPS1,
-            SLASH_REAGENTRECIPEVENDORTOOLTIPS2,
-            SLASH_REAGENTRECIPEVENDORTOOLTIPS3,
+        assert.same({ "/recipe", "/recipehound" }, {
+            SLASH_RECIPEHOUND1,
+            SLASH_RECIPEHOUND2,
         })
     end)
 

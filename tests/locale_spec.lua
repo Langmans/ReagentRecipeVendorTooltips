@@ -31,7 +31,7 @@ describe("the locale", function()
     end)
 
     it("an untranslated string falls back to enUS", function()
-        assert.equal("Reagent Recipe Vendor Tooltips:", NewClient({ locale = "deDE" }).ns.L.CHAT_PREFIX)
+        assert.equal("RecipeHound:", NewClient({ locale = "deDE" }).ns.L.CHAT_PREFIX)
     end)
 
     it("a key missing from enUS returns the key instead of looping", function()
@@ -74,10 +74,6 @@ describe("the locale", function()
         assert.truthy(HasLine(lines, "Rezepthändler"))
         assert.truthy(HasLine(lines, "Fischeintopf (50)"))
         assert.truthy(HasLine(lines, "Near Vendor | Elwynn Forest 50.0, 50.0, 100 m"))
-        assert.equal(
-            "Reagent Recipe Vendor Tooltips",
-            client.categories[1].name,
-            "the title is untranslated, so English"
-        )
+        assert.equal("RecipeHound", client.categories[1].name, "the title is untranslated, so English")
     end)
 end)

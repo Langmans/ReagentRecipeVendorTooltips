@@ -96,7 +96,7 @@ describe("Classic Era", function()
         assert.is_nil(me(client).known[100])
     end)
 
-    it("names the professions in /rrvt chars", function()
+    it("names the professions in /recipe chars", function()
         local client = NewClient({ era = true }):login()
         client:slash("chars")
         assert.truthy(client:printedContains("Kaldor-Camelot: Cooking 120; 0 recipes known."))

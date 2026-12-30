@@ -4,11 +4,11 @@
 
 - A reagent's tooltip lists the recipes that use it, each with its nearest
   vendor: zone, map coordinates and the distance as the crow flies. Hold
-  Shift for up to 10 vendors per recipe (`/rrvt max`).
-- A recipe item's own tooltip lists its vendors too (`/rrvt recipes`).
+  Shift for up to 10 vendors per recipe (`/recipe max`).
+- A recipe item's own tooltip lists its vendors too (`/recipe recipes`).
 - Recipes cheaper on the auction house than at their vendor get a gold line
   in the AH (Forever); by default at most the vendor price plus 5 silver
-  (`/rrvt deals`, `dealpercent`, `dealsilver`). Prices from ItemDB or
+  (`/recipe deals`, `dealpercent`, `dealsilver`). Prices from ItemDB or
   Auctionator.
 - A recipe's tooltip compares its AH price with its vendor's, a bar for each,
   and says what reselling it on the AH leaves after the 5% cut.
@@ -25,12 +25,12 @@
   always if you like; your own faction's come first.
 - A matrix in the options panel: each part of the tooltip always, with Shift,
   or never.
-- Getting there: a key binding and `/rrvt route` start a route to the
+- Getting there: a key binding and `/recipe route` start a route to the
   fastest vendor with Shortest Path Forever, PathLab, Polestar or Move Fast (an
   arrow with TomTom), and the tooltip shows the travel time when one of them
   knows it (PathLab does not); through LibGoThere-1.0.
   Without them, `[Map Pin Location]` links in chat set the game's waypoint or
-  an AzerothGPS stop (`/rrvt pins`).
+  an AzerothGPS stop (`/recipe pins`).
 - Cooking: 72 recipes from 93 vendors, from Wowhead's Forever database.
 - Classic Era too, with its own `.toc` and its own data: professions from the
   skill lines, known recipes from the old profession window. Cooking: 64
@@ -41,7 +41,7 @@
   recipes, and a recipe item no vendor sells says where it comes from, with
   the drop chance.
 - Reagents vendors sell without a stock limit, such as Fine Thread, show
-  their block only with Shift (`/rrvt vendorsold`; needs ItemDB).
+  their block only with Shift (`/recipe vendorsold`; needs ItemDB).
 - English, German, French, Spanish, Korean and Russian.
 - With _DebugLog installed, a tab under `/dl` with the recipes ProfessionDB
   adds and the routes asked for.

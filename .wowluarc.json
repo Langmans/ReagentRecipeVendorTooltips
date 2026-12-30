@@ -4,13 +4,12 @@
     "ignore": ["tests/", "coverage/", ".release/", ".lua/", ".luarocks/", ".cache/", ".busted", ".luacov", "*.rockspec"],
     "globals": {
         "write": [
-            "ReagentRecipeVendorTooltipsDB",
-            "SLASH_REAGENTRECIPEVENDORTOOLTIPS1",
-            "SLASH_REAGENTRECIPEVENDORTOOLTIPS2",
-            "SLASH_REAGENTRECIPEVENDORTOOLTIPS3",
-            "BINDING_HEADER_REAGENTRECIPEVENDORTOOLTIPS",
-            "BINDING_NAME_REAGENTRECIPEVENDORTOOLTIPS_ROUTE",
-            "ReagentRecipeVendorTooltips_Route"
+            "RecipeHoundDB",
+            "SLASH_RECIPEHOUND1",
+            "SLASH_RECIPEHOUND2",
+            "BINDING_HEADER_RECIPEHOUND",
+            "BINDING_NAME_RECIPEHOUND_ROUTE",
+            "RecipeHound_Route"
         ]
     },
     "diagnostics": {

@@ -91,7 +91,7 @@ describe("travel times", function()
     end)
 end)
 
-describe("/rrvt route", function()
+describe("/recipe route", function()
     it("starts a MoveFast route to the fastest vendor of the last reagent hovered", function()
         local client = NewClient({ moveFast = true }):login()
         client:slash("route")
@@ -102,12 +102,9 @@ describe("/rrvt route", function()
         assert.equal(1, #client.mfStarted)
         assert.equal("Near Vendor", client.mfStarted[1].dest.name)
         MoveFast.Recorder = nil
-        ReagentRecipeVendorTooltips_Route()
+        RecipeHound_Route()
         assert.equal(2, #client.mfStarted, "the key binding; without a recorder too")
-        assert.equal(
-            "Route to a recipe vendor of the reagent under the mouse",
-            BINDING_NAME_REAGENTRECIPEVENDORTOOLTIPS_ROUTE
-        )
+        assert.equal("Route to a recipe vendor of the reagent under the mouse", BINDING_NAME_RECIPEHOUND_ROUTE)
     end)
 
     it("skips recipes this character knows, and says so when it knows them all", function()
@@ -137,13 +134,13 @@ describe("/rrvt route", function()
         client:slash("route")
         assert.equal(0, #client.mfStarted)
         -- No TomTom and no waypoint API in the simulated client, as on Classic Era: the spot as text.
-        assert.truthy(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor, "))
+        assert.truthy(client:printedContains("RecipeHound: Near Vendor, "))
         assert.falsy(client:printedContains("|Hworldmap:1429:"), "no link the client cannot open")
         client.pos = { 0.5, 0.4 }
         client.mfStartFails = true
         client.printed = {}
         client:slash("route")
-        assert.truthy(client:printedContains("ReagentRecipeVendorTooltips: Near Vendor"), "MoveFast erroring")
+        assert.truthy(client:printedContains("RecipeHound: Near Vendor"), "MoveFast erroring")
         assert.truthy(client.errors[1]:find("tracker broke", 1, true))
     end)
 
@@ -207,18 +204,14 @@ describe("map pins", function()
         client:hover(500)
         client:slash("pins")
         assert.falsy(client:printedContains("Fish Stew"))
-        assert.truthy(
-            client:printedContains(
-                "|cffffd200Reagent Recipe Vendor Tooltips:|r |cffffffff|Hitem:901|h[Fried Fish]|h|r (100)"
-            )
-        )
+        assert.truthy(client:printedContains("|cffffd200RecipeHound:|r |cffffffff|Hitem:901|h[Fried Fish]|h|r (100)"))
         assert.truthy(client:printedContains("  Near Vendor: "))
         for _, line in ipairs(client.printed) do
             if line:find("Near Vendor", 1, true) then assert.equal("  Near Vendor", line:sub(1, 13)) end
         end
     end)
 
-    it("(and /rrvt route without MoveFast) print the nearest vendors as map pin links", function()
+    it("(and /recipe route without MoveFast) print the nearest vendors as map pin links", function()
         local client = NewClient():login()
         client:hover(500)
         client:slash("route")

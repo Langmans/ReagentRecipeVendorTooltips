@@ -116,7 +116,7 @@ end
 
 ---Where the player stands, in world coordinates; nil inside an instance or wherever the client
 ---gives no map position.
----@return ReagentRecipeVendorTooltipsPoint?
+---@return RecipeHoundPoint?
 function ns.PlayerPoint()
     local mapID = C_Map.GetBestMapForUnit("player")
     if not mapID then return nil end
@@ -128,15 +128,15 @@ function ns.PlayerPoint()
 end
 
 -- Every vendor's spawn points in world coordinates, worked out once per vendor: they never move.
----@type table<number, ReagentRecipeVendorTooltipsSpawn[]>
+---@type table<number, RecipeHoundSpawn[]>
 local spawnCache = {}
 
 ---@param npcID number
----@return ReagentRecipeVendorTooltipsSpawn[]
+---@return RecipeHoundSpawn[]
 local function Spawns(npcID)
     local cached = spawnCache[npcID]
     if cached then return cached end
-    ---@type ReagentRecipeVendorTooltipsSpawn[]
+    ---@type RecipeHoundSpawn[]
     local spawns = {}
     for _, spawn in ipairs(ns.Data.npcs[npcID].spawns) do
         local mapID = spawn[1]
@@ -167,12 +167,12 @@ end
 ---The vendor's spawn point nearest to `player`, with its distance; without a point on the
 ---player's continent, the first spawn point and no distance.
 ---@param npcID number
----@param player ReagentRecipeVendorTooltipsPoint?
----@return ReagentRecipeVendorTooltipsSpawn?
+---@param player RecipeHoundPoint?
+---@return RecipeHoundSpawn?
 ---@return number? distance in yards
 local function Nearest(npcID, player)
     local spawns = Spawns(npcID)
-    ---@type ReagentRecipeVendorTooltipsSpawn?, number?
+    ---@type RecipeHoundSpawn?, number?
     local best, bestDistance = nil, nil
     if player then
         for _, spawn in ipairs(spawns) do
@@ -202,8 +202,8 @@ end
 
 ---Your own faction's vendors first; within that, nearest first, then by zone and name, so the
 ---order holds still between tooltips. Vendors summoned with an item have no place and go last.
----@param a ReagentRecipeVendorTooltipsVendor
----@param b ReagentRecipeVendorTooltipsVendor
+---@param a RecipeHoundVendor
+---@param b RecipeHoundVendor
 ---@return boolean
 local function ByDistance(a, b)
     if a.otherFaction ~= b.otherFaction then return b.otherFaction end
@@ -219,15 +219,15 @@ end
 ---characters with this profession belongs to that faction. `player` is where the player stands,
 ---nil when that is unknown; `expanded` whether Shift is held.
 ---@param recipeID number
----@param player ReagentRecipeVendorTooltipsPoint?
+---@param player RecipeHoundPoint?
 ---@param expanded boolean
----@return ReagentRecipeVendorTooltipsVendor[]
+---@return RecipeHoundVendor[]
 function ns.VendorsFor(recipeID, player, expanded)
     local recipe = ns.Data.recipes[recipeID]
     local faction = UnitFactionGroup("player")
     local anyFaction = ns.Visible(ns.db.otherFaction, expanded)
     local altFactions = ns.Visible(ns.db.altFaction, expanded) and ns.AltFactions(recipe.skill) or {}
-    ---@type ReagentRecipeVendorTooltipsVendor[]
+    ---@type RecipeHoundVendor[]
     local vendors = {}
     for _, sale in ipairs(recipe.vendors) do
         local npc = ns.Data.npcs[sale.npc]
