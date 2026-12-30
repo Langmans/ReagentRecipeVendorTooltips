@@ -13,11 +13,7 @@ local _, ns = ...
 
 local L = ns.L
 
-local COST_COLOR = { 1, 0.82, 0 }
-local TEXT_COLOR = { 0.9, 0.9, 0.9 }
-local NOTE_COLOR = { 0.6, 0.6, 0.6 }
-local PROFIT_COLOR = { 0.3, 0.88, 0.3 }
-local LOSS_COLOR = { 1, 0.48, 0.44 }
+local COLORS = ns.COLORS
 
 ---The crafts by the item they make and by the recipe item that teaches them.
 ---@type table<number, RecipeHoundCraft[]>?
@@ -58,12 +54,7 @@ local function Crafts()
         local nextRecipe = professionDB:Iterate()
         for _, recipeID, entry in nextRecipe do
             if entry.reagents and not seen[recipeID] and not ns.IsHidden(professionDB, recipeID) then
-                ---@type number[]
-                local reagents = {}
-                for itemID in pairs(entry.reagents) do
-                    reagents[#reagents + 1] = itemID
-                end
-                table.sort(reagents)
+                local reagents = ns.SortedKeys(pairs(entry.reagents))
                 -- Each count after its item, from the back so nothing is overwritten.
                 for i = #reagents, 1, -1 do
                     local itemID = reagents[i]
@@ -127,14 +118,6 @@ local function BestCraft(itemID)
     return best, bestCost, bestMissing
 end
 
----@param tooltip GameTooltip
----@param text string
----@param money string
----@param color number[]
-local function AddMoney(tooltip, text, money, color)
-    tooltip:AddDoubleLine(text, money, color[1], color[2], color[3], 1, 1, 1)
-end
-
 ---Adds a line per reagent: how many, its name and what they cost.
 ---@param tooltip GameTooltip
 ---@param craft RecipeHoundCraft
@@ -144,12 +127,9 @@ local function AddReagents(tooltip, craft)
         local itemID, count = reagents[i], reagents[i + 1]
         ns.RequestItem(itemID)
         local price = ReagentPrice(itemID)
-        AddMoney(
-            tooltip,
-            ns.Format("CRAFT_REAGENT", count, ns.ItemLink(itemID) or L.CRAFT_LOADING),
-            price and C_CurrencyInfo.GetCoinTextureString(price * count) or L.CRAFT_NO_PRICE,
-            TEXT_COLOR
-        )
+        local text = ns.Format("CRAFT_REAGENT", count, ns.ItemLink(itemID) or L.CRAFT_LOADING)
+        local money = price and C_CurrencyInfo.GetCoinTextureString(price * count) or L.CRAFT_NO_PRICE
+        ns.AddLine(tooltip, text, COLORS.text, money, COLORS.white)
     end
 end
 
@@ -161,12 +141,11 @@ end
 local function AddSale(tooltip, craft, cost, price)
     local made = craft.made
     local text = made > 1 and ns.Format("CRAFT_SELL_COUNT", made) or L.CRAFT_SELL
-    AddMoney(tooltip, text, C_CurrencyInfo.GetCoinTextureString(price * made), TEXT_COLOR)
+    ns.AddLine(tooltip, text, COLORS.text, C_CurrencyInfo.GetCoinTextureString(price * made), COLORS.white)
     local profit = ns.ResaleProfit(price * made, cost)
-    local color = profit < 0 and LOSS_COLOR or PROFIT_COLOR
     local money = (profit < 0 and "-" or "+") .. C_CurrencyInfo.GetCoinTextureString(math.abs(profit))
     local label = ns.Format(profit < 0 and "CRAFT_LOSS" or "CRAFT_PROFIT", ns.AH_CUT)
-    tooltip:AddDoubleLine(label, money, color[1], color[2], color[3], color[1], color[2], color[3])
+    ns.AddLine(tooltip, label, profit < 0 and COLORS.bad or COLORS.good, money)
 end
 
 ---Adds what crafting an item costs and leaves, when a recipe and a price are known. Returns
@@ -183,12 +162,9 @@ function ns.AddCraftLines(tooltip, itemID)
     if not ns.Visible(visibility, expanded) then return true end
     local made = craft.made
     local text = made > 1 and ns.Format("CRAFT_COST_COUNT", made) or L.CRAFT_COST
-    AddMoney(tooltip, text, C_CurrencyInfo.GetCoinTextureString(cost), COST_COLOR)
+    ns.AddLine(tooltip, text, COLORS.header, C_CurrencyInfo.GetCoinTextureString(cost), COLORS.white)
     if expanded then AddReagents(tooltip, craft) end
-    if missing > 0 then
-        local note = ns.Format("CRAFT_MISSING", missing)
-        tooltip:AddLine(note, NOTE_COLOR[1], NOTE_COLOR[2], NOTE_COLOR[3])
-    end
+    if missing > 0 then ns.AddLine(tooltip, ns.Format("CRAFT_MISSING", missing), COLORS.muted) end
     local price = missing == 0 and craft.creates and ns.AuctionPrice(craft.creates)
     if price then AddSale(tooltip, craft, cost, price) end
     tooltip:Show()

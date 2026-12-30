@@ -9,7 +9,8 @@ local _, ns = ...
 -- creatures from Classic's world, so Forever's own vendors have no place there.
 --
 -- LibForeverProfessions-1.0 is about WoW: Forever alone, rebuilt daily from what its players see, and
--- embedded there (Libs\, only in that client's .toc). Installed as an addon too, the newest one counts. It fills the gaps: recipes the other two have no vendor with a place for.
+-- embedded there (Libs\, only in that client's .toc). Installed as an addon too, the
+-- newest one counts. It fills the gaps: recipes the other two have no vendor with a place for.
 
 -- LibItemDB's `side`: who can talk to a creature. "AH" and "" are both factions.
 local SIDES = { A = "Alliance", H = "Horde" }
@@ -41,21 +42,6 @@ local function Seller(itemDB, seller)
     return npc
 end
 
----Whether a vendor sells an item without a stock limit, as LibItemDB says (its buy prices cover
----only those) or, for a reagent on WoW: Forever, LibForeverProfessions. Asked per tooltip, so it also works for Cooking's reagents
----without LibProfessionDB.
----@param itemID number
----@return boolean
-function ns.VendorSold(itemID)
-    ---@type RecipeHoundItemDB?
-    local itemDB = LibStub("LibItemDB-1.0", true)
-    if itemDB and itemDB.GetVendorBasePrice and itemDB:GetVendorBasePrice(itemID) then return true end
-    local forever = ns.ForeverProfessions()
-    if forever and forever:GetVendorPrice(itemID) then return true end
-    local _, unlimited = ns.SeekPrice(itemID)
-    return unlimited
-end
-
 ---A recipe's sellers as sales, each NPC added to ns.Data.npcs. With LibItemDB, a seller it has no
 ---place for is left out: a creature borrowed from another expansion that this client lacks, or one
 ---with nowhere to send the player.
@@ -79,8 +65,7 @@ end
 ---LibItemDB, when it is installed and usable.
 ---@return RecipeHoundItemDB?
 local function UsableItemDB()
-    ---@type RecipeHoundItemDB?
-    local itemDB = LibStub("LibItemDB-1.0", true)
+    local itemDB = ns.ItemDB()
     if itemDB and itemDB.GetNpcPlaces and itemDB:IsReady() then return itemDB end
     ns.Log("data", "ItemDB", UNUSABLE)
     return nil
@@ -100,26 +85,6 @@ end
 function ns.IsForever()
     local interface = select(4, GetBuildInfo())
     return interface >= FOREVER_LOW and interface <= FOREVER_HIGH
-end
-
----LibItemDB for what drops an item; nil on WoW: Forever, where it only knows Classic's drops.
----@return RecipeHoundDropDB?
-function ns.DropDB()
-    ---@type RecipeHoundItemDB?
-    local itemDB = not ns.IsForever() and LibStub("LibItemDB-1.0", true) or nil
-    if itemDB and itemDB.GetItemPlaces and itemDB.GetSources and itemDB:IsReady() then
-        return itemDB --[[@as RecipeHoundDropDB]]
-    end
-    return nil
-end
-
----LibForeverProfessions; nil on any other client than the one it is about.
----@return RecipeHoundForeverProfessions?
-function ns.ForeverProfessions()
-    if not ns.IsForever() then return nil end
-    ---@type RecipeHoundForeverProfessions?
-    local lib = LibStub("LibForeverProfessions-1.0", true)
-    return lib
 end
 
 ---Whether LibProfessionDB says a recipe never existed in the game.
@@ -149,19 +114,13 @@ local function AddProfessionDB(professionDB, itemDB, own)
         local sellers = sources and sources.vendor
         local vendors = not own[profId] and sellers and entry.reagents and Vendors(itemDB, sellers)
         if item and vendors and #vendors > 0 then
-            ---@type number[]
-            local reagents = {}
-            for reagent in pairs(entry.reagents) do
-                reagents[#reagents + 1] = reagent
-            end
-            table.sort(reagents)
             recipes[recipeId] = {
                 name = professionDB:GetName(profId, recipeId) or entry.name or ("Recipe " .. recipeId),
                 skill = profId,
                 learnedAt = entry.requiredSkill or 0,
                 item = item,
                 creates = entry.craftedItemId,
-                reagents = reagents,
+                reagents = ns.SortedKeys(pairs(entry.reagents)),
                 vendors = vendors,
             }
             added = added + 1
@@ -224,21 +183,13 @@ local function AddForeverProfessions(lib, professionDB, itemDB, own, ownNpcs)
                 local vendors, sold = ForeverVendors(lib, itemDB, lib:GetRecipeSources(entry))
                 if not own[profession.id] then ns.AddSeekVendors(item, vendors, ownNpcs) end
                 if #vendors > 0 and not own[profession.id] then
-                    ---@type number[]
-                    local reagents = {}
-                    ---@type fun(): number
-                    local nextReagent = lib:IterateReagents(entry)
-                    for reagent in nextReagent do
-                        reagents[#reagents + 1] = reagent
-                    end
-                    table.sort(reagents)
                     recipes[id] = {
                         name = entry.name,
                         skill = profession.id,
                         learnedAt = entry.skill,
                         item = item,
                         creates = entry.item,
-                        reagents = reagents,
+                        reagents = ns.SortedKeys(lib:IterateReagents(entry)),
                         vendors = vendors,
                     }
                     others[id] = nil

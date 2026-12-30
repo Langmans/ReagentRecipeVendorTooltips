@@ -3,7 +3,7 @@ package-as: RecipeHound
 # The libraries, fetched at package time and never committed: LibStub from an Ace3 release
 # (Release-r1403), pinned to its commit, and LibGoThere-1.0, which sends the player to a vendor
 # through the route or waypoint addon they have (github.com/Langmans/LibGoThere-1.0), pinned to a
-# release tag. LibForeverProfessions (Danpiel, MIT; its NOTICE.md credits the data's sources) is WoW:
+# release tag. LibAskAround-1.0 (ours too) asks the price and drop addons. LibForeverProfessions (Danpiel, MIT; its NOTICE.md credits the data's sources) is WoW:
 # Forever's recipes, loaded by that client's .toc alone; .github/workflows/library.yml moves its tag to
 # each new release that passes the tests. tests/libs.lua reads this block and fetches the same versions into Libs/ for the tests.
 externals:
@@ -14,6 +14,9 @@ externals:
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git
     tag: 5
+  Libs/LibAskAround-1.0:
+    url: https://github.com/Langmans/LibAskAround-1.0.git
+    tag: 1
   Libs/LibForeverProfessions:
     url: https://github.com/Danpiel/LibForeverProfessions.git
     tag: v2026.12.30.2

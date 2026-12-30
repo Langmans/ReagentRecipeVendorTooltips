@@ -42,6 +42,12 @@ describe("the .toc files", function()
     it("load the same files with the same metadata, but for each client's own data", function()
         local meta, files, _, forever = read("RecipeHound_Forever.toc")
         local eraMeta, eraFiles, _, era = read("RecipeHound_Vanilla.toc")
+        -- What only exists for WoW: Forever is no optional dependency on Classic Era.
+        for _, list in ipairs({ meta, eraMeta }) do
+            for i = #list, 1, -1 do
+                if list[i]:find("^## OptionalDeps") then table.remove(list, i) end
+            end
+        end
         assert.are.same(meta, eraMeta)
         -- LibForeverProfessions is about WoW: Forever alone.
         local library = "Libs\\LibForeverProfessions\\lib.xml"
@@ -61,9 +67,16 @@ describe("the .toc files", function()
 
     it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
         local meta, files = read("RecipeHound_Forever.toc")
-        local deps = "## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, SourceSeekDB, ShortestPathForever, Pathlab, Polestar, "
-            .. "MoveFast, TomTom, _DebugLog"
+        local eraMeta = read("RecipeHound_Vanilla.toc")
+        local deps = "## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, SourceSeekDB, Auctionator, "
+            .. "ShortestPathForever, Pathlab, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog"
         assert.truthy(Contains(meta, deps))
+        assert.truthy(
+            Contains(
+                eraMeta,
+                "## OptionalDeps: ProfessionDB, ItemDB, Auctionator, MoveFast, Carbonite, TomTom, _DebugLog"
+            )
+        )
         for _, line in ipairs(meta) do
             assert.falsy(line:match("^## Dependencies"), "Cooking works without them")
         end

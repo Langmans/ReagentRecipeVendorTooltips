@@ -15,7 +15,8 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Locale.lua` — picks the client's locale; `ns.L`, `ns.Format`.
 - `Core.lua` — the saved settings (`ns.DEFAULTS`, `ns.db`, `ns.LoadSettings`,
   `ns.StripDefaults`), the visibilities (`ns.VISIBILITIES`,
-  `ns.VISIBILITY_SETTINGS`, `ns.Visible`), `ns.Print`, `ns.SpellName`.
+  `ns.VISIBILITY_SETTINGS`, `ns.Visible`), `ns.Print`, `ns.SpellName`, and the
+  tooltip's colours and lines (`ns.COLORS`, `ns.AddLine`).
 - `Debug.lua` — with _DebugLog installed, a log in a tab of its own under
   `/dl` (`ns.Log`).
 - `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {}, others = {} }`.
@@ -45,23 +46,36 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   runs CI with it (`tests/foreverlib_spec.lua` tests the real library, in an
   environment of its own) and commits the new tag to `.pkgmeta` when that
   passes; else it opens an issue. Players get it with this addon's next release.
-- `SourceSeek.lua` — SourceSeekDB, a separate GPL-3 addon read through its
-  documented functions, never copied from. `ns.AddSeekVendors` runs at login for
-  every recipe outside the addon's own Cooking data: it adds vendors with a known
-  price and a place, and fills in faction and limited stock. Of the 232 Cooking
-  sales in `Data/Forever/Cooking.lua` it has 231, 225 with the same stock.
-  `ns.SeekPrice` is the last vendor price asked for; for a
-  recipe no vendor sells for money, `ns.AddTokenPrice` shows the currencies or items
-  it costs, the lowest where vendors differ. The client names the currencies.
-- `Sources.lua` — where a recipe item without a vendor comes from
-  (`ns.AddSourceLines`), made once per item. On Forever from
-  LibForeverProfessions, else SourceSeekDB (seen three times or more, unless there
-  is nothing better); on Classic Era from ItemDB (`ns.DropDB`):
-  `GetItemPlaces` gives the creatures and chests, at most 8 and 6 per item, and
-  `GetSources` whether it is a world drop, and the bosses for items without
-  places. ItemDB's drops on Forever are Classic's, so they are not used there.
-  Its chances come from the [CMaNGOS](https://github.com/cmangos) Classic
-  database (the header of its `ItemPlaces.lua` says so).
+- `Adapters.lua` — the addons and libraries that answer a question about an
+  item: what a vendor asks (`ns.VendorPrice`), what it costs on the AH
+  (`ns.AuctionPrice`), whether vendors have it without limit (`ns.VendorSold`),
+  what drops it, and its price in tokens. Each is an adapter in `Adapters\`: a
+  table with a name, `Get` for its API and a function per question. The first
+  with an answer counts, in the .toc's order.
+  [LibAskAround-1.0](https://github.com/Langmans/LibAskAround-1.0) does the
+  asking, in a `pcall`: an addon that changes costs its own answer, which `/dl`
+  says once. A new source is one
+  file and a line in both .toc files.
+  - `ItemDB.lua` — prices, and on Classic Era the drops. `GetItemPlaces` gives
+    the creatures and chests, at most 8 and 6 per item, and `GetSources` whether
+    it is a world drop, and the bosses for items without places. Its drops on
+    Forever are Classic's, so they are not used there. Its chances come from the
+    [CMaNGOS](https://github.com/cmangos) Classic database (the header of its
+    `ItemPlaces.lua` says so).
+  - `Auctionator.lua` — the prices of its last scan and its vendor cache.
+  - `LibForeverProfessions.lua` — reagents' vendor prices, and where a recipe
+    comes from.
+  - `SourceSeekDB.lua` — a separate GPL-3 addon read through its documented
+    functions, never copied from. `ns.AddSeekVendors` runs at login for every
+    recipe outside the addon's own Cooking data: it adds vendors with a known
+    price and a place, and fills in faction and limited stock. Of the 232 Cooking
+    sales in `Data/Forever/Cooking.lua` it has 231, 225 with the same stock. Drops
+    count when seen three times or more, unless there is nothing better. For a
+    recipe no vendor sells for money it gives the currencies or items it costs;
+    the client names the currencies.
+- `Sources.lua` — "Where it comes from" in the tooltip of a recipe item no
+  vendor sells (`ns.AddSourceLines`), from the adapters' `Drops`; the lines are
+  made once per item.
 - `Deals.lua` — recipe items' AH price next to their vendor's
   (`ns.VendorPrice`, `ns.AuctionPrice`). The tooltip compares the two
   (`ns.AddPriceComparison`): the bars are inline textures in the line's text,
@@ -96,9 +110,6 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   The recipes the libraries have an item for but no vendor the addon can
   place are in `ns.Data.others` (skill, level, item, and `sold` when it does
   name a vendor); the filters, the known-recipe scans and `Sources.lua` read them.
-- `Sources.lua` — "Where it comes from" in the tooltip of a recipe item no
-  vendor sells (`ns.AddSourceLines`), from LibForeverProfessions'
-  `GetRecipeSources`; the lines are made once per item.
 - `InGame\AuctionCheck.lua` — checks in the running game, not in a release (the
   .toc names it between `#@debug@` lines). `/recipe check` on the AH's Buy tab
   goes through the filters, the gold lines and the tooltips, about a minute,
@@ -122,7 +133,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Route.lua` — getting there, through LibGoThere-1.0 (`ns.HasTravelTimes`,
   `ns.TravelTime`, `ns.ClearTravelCache`), map pin links (`ns.MapPinLink`),
   recipe item links (`ns.RecipeLink`) and `ns.Route`.
-- `Libs\` — LibStub and LibGoThere-1.0, fetched from the `.pkgmeta` externals
+- `Libs\` — LibStub, LibGoThere-1.0 and LibAskAround-1.0, fetched from the `.pkgmeta` externals
   at their pinned commit or tag: by the packager for a release, by
   `tests/libs.lua` for the tests and the lint. Not committed.
 - `Commands.lua` — `/recipe`: one function per subcommand in a `Commands`

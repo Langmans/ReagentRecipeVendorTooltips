@@ -65,6 +65,51 @@ ns.DEFAULTS = {
 ---@type RecipeHoundSettings
 ns.db = ns.DEFAULTS
 
+---The tooltip's colours: a header like a tooltip's own section titles, lists in near white, places
+---and character lines grey.
+---@type table<string, number[]>
+ns.COLORS = {
+    header = { 1, 0.82, 0 },
+    white = { 1, 1, 1 },
+    text = { 0.9, 0.9, 0.9 },
+    note = { 0.78, 0.78, 0.81 },
+    muted = { 0.6, 0.6, 0.6 },
+    hint = { 0.5, 0.5, 0.5 },
+    good = { 0.3, 0.88, 0.3 },
+    bad = { 1, 0.48, 0.44 },
+    otherFaction = { 0.8, 0.3, 0.3 },
+}
+
+---Adds a line in a colour, with text at the right when there is any.
+---@param tooltip GameTooltip
+---@param left string
+---@param color number[]
+---@param right string?
+---@param rightColor number[]? the left one's without it
+function ns.AddLine(tooltip, left, color, right, rightColor)
+    if not right then
+        tooltip:AddLine(left, color[1], color[2], color[3])
+        return
+    end
+    local other = rightColor or color
+    tooltip:AddDoubleLine(left, right, color[1], color[2], color[3], other[1], other[2], other[3])
+end
+
+---The keys an iterator gives, in order: `ns.SortedKeys(pairs(reagents))`.
+---@param nextKey fun(state: table?, key: number?): number?
+---@param state table?
+---@param start number?
+---@return number[]
+function ns.SortedKeys(nextKey, state, start)
+    ---@type number[]
+    local keys = {}
+    for key in nextKey, state, start do
+        keys[#keys + 1] = key
+    end
+    table.sort(keys)
+    return keys
+end
+
 ---@param message string
 function ns.Print(message)
     print("|cffffd200" .. ns.L.CHAT_PREFIX .. "|r " .. message)

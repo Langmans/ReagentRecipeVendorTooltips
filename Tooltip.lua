@@ -28,15 +28,7 @@ ns.lastItemID = nil
 ---Recipes shown without Shift, one vendor each.
 local COLLAPSED_RECIPES = 3
 
--- Tooltip colours: the header like a tooltip's own section titles, recipes white (grey when
--- known), places and character lines grey.
-local HEADER_COLOR = { 1, 0.82, 0 }
-local RECIPE_COLOR = { 1, 1, 1 }
-local KNOWN_COLOR = { 0.6, 0.6, 0.6 }
-local VENDOR_COLOR = { 0.9, 0.9, 0.9 }
-local PLACE_COLOR = { 0.6, 0.6, 0.6 }
-local OTHER_FACTION_COLOR = { 0.8, 0.3, 0.3 }
-local HINT_COLOR = { 0.5, 0.5, 0.5 }
+local COLORS = ns.COLORS
 
 -- The tooltips showing our block now, with the item they show it for; RefreshData on Shift goes
 -- only to these. A tooltip drops out when it is cleared.
@@ -80,7 +72,7 @@ end
 local function AddCharacterLine(tooltip, visibility, expanded, key, names)
     if #names == 0 then return false end
     if not ns.Visible(visibility, expanded) then return ns.Visible(visibility, true) end
-    tooltip:AddLine("  " .. ns.Format(key, table.concat(names, ", ")), PLACE_COLOR[1], PLACE_COLOR[2], PLACE_COLOR[3])
+    ns.AddLine(tooltip, "  " .. ns.Format(key, table.concat(names, ", ")), COLORS.muted)
     return false
 end
 
@@ -164,8 +156,8 @@ function ns.AddVendorLines(tooltip, itemID, moreAbove)
     if ns.VendorSold(itemID) and not ns.Visible(ns.db.vendorSold, expanded) then
         if not ns.Visible(ns.db.vendorSold, true) then return false end
         showing[tooltip] = itemID
-        tooltip:AddLine(L.HEADER, HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
-        tooltip:AddLine(L.SHIFT_HINT, HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
+        ns.AddLine(tooltip, L.HEADER, COLORS.header)
+        ns.AddLine(tooltip, L.SHIFT_HINT, COLORS.hint)
         tooltip:Show()
         return true
     end
@@ -181,59 +173,36 @@ function ns.AddVendorLines(tooltip, itemID, moreAbove)
     local player = ns.PlayerPoint()
     if recipeCount < #shown and not expanded then more = true end
 
-    tooltip:AddLine(L.HEADER, HEADER_COLOR[1], HEADER_COLOR[2], HEADER_COLOR[3])
+    ns.AddLine(tooltip, L.HEADER, COLORS.header)
     for i = 1, recipeCount do
         local recipeID = shown[i]
         local recipe = ns.Data.recipes[recipeID]
         local name = ns.SpellName(recipeID) or recipe.name
         local known = ns.KnowsSelf(recipeID)
-        local color = known and KNOWN_COLOR or RECIPE_COLOR
         local recipeText = ns.Format(known and "RECIPE_KNOWN" or "RECIPE", name, recipe.learnedAt)
         -- The icon of what the recipe makes; the client knows it without loading the item.
         local icon = recipe.creates and C_Item and C_Item.GetItemIconByID(recipe.creates)
         if icon then recipeText = "|T" .. icon .. ":0|t " .. recipeText end
         local travel, travelMore = TravelText(recipeID, expanded, known)
         if travelMore then more = true end
-        if travel then
-            tooltip:AddDoubleLine(
-                recipeText,
-                travel,
-                color[1],
-                color[2],
-                color[3],
-                PLACE_COLOR[1],
-                PLACE_COLOR[2],
-                PLACE_COLOR[3]
-            )
-        else
-            tooltip:AddLine(recipeText, color[1], color[2], color[3])
-        end
+        ns.AddLine(tooltip, recipeText, known and COLORS.muted or COLORS.white, travel, COLORS.muted)
         if AddCharacterLines(tooltip, recipeID, expanded) then more = true end
         local vendors = ns.VendorsFor(recipeID, player, expanded)
         if not expanded and (#vendors > vendorCount or #ns.VendorsFor(recipeID, player, true) > #vendors) then
             more = true
         end
-        if #vendors == 0 then tooltip:AddLine("  " .. L.NO_VENDOR, PLACE_COLOR[1], PLACE_COLOR[2], PLACE_COLOR[3]) end
+        if #vendors == 0 then ns.AddLine(tooltip, "  " .. L.NO_VENDOR, COLORS.muted) end
         for j = 1, math.min(#vendors, vendorCount) do
             local vendor = vendors[j]
-            local color = vendor.otherFaction and OTHER_FACTION_COLOR or VENDOR_COLOR
+            local color = vendor.otherFaction and COLORS.otherFaction or COLORS.text
             local label = vendor.limited and ns.Format("LIMITED", vendor.name) or vendor.name
-            tooltip:AddDoubleLine(
-                "  " .. label,
-                ns.Place(vendor),
-                color[1],
-                color[2],
-                color[3],
-                PLACE_COLOR[1],
-                PLACE_COLOR[2],
-                PLACE_COLOR[3]
-            )
+            ns.AddLine(tooltip, "  " .. label, color, ns.Place(vendor), COLORS.muted)
         end
     end
     if more then
-        tooltip:AddLine(L.SHIFT_HINT, HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
+        ns.AddLine(tooltip, L.SHIFT_HINT, COLORS.hint)
     elseif #shown > recipeCount then
-        tooltip:AddLine(ns.Format("MORE_RECIPES", #shown - recipeCount), HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
+        ns.AddLine(tooltip, ns.Format("MORE_RECIPES", #shown - recipeCount), COLORS.hint)
     end
     showing[tooltip] = itemID
     tooltip:Show()
@@ -258,7 +227,7 @@ local function AddLines(tooltip, itemID)
     -- The vendor block has the hint about Shift; without the block it stands on its own.
     if not ns.AddVendorLines(tooltip, itemID, more) and more then
         showing[tooltip] = itemID
-        tooltip:AddLine(L.SHIFT_HINT, HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
+        ns.AddLine(tooltip, L.SHIFT_HINT, COLORS.hint)
         tooltip:Show()
     end
     ns.AddSourceLines(tooltip, itemID)

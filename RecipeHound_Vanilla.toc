@@ -5,7 +5,7 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: RecipeHoundDB
-## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, SourceSeekDB, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
+## OptionalDeps: ProfessionDB, ItemDB, Auctionator, MoveFast, Carbonite, TomTom, _DebugLog
 ## IconTexture: Interface\Icons\Ability_Tracking
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/RecipeHound
@@ -13,6 +13,7 @@
 
 Libs\LibStub\LibStub.lua
 Libs\LibGoThere-1.0\lib.xml
+Libs\LibAskAround-1.0\lib.xml
 
 Locales\enUS.lua
 Locales\deDE.lua
@@ -26,8 +27,12 @@ Debug.lua
 Data.lua
 Data\Era\Cooking.lua
 Data\Era\Yields.lua
+Adapters.lua
+Adapters\ItemDB.lua
+Adapters\Auctionator.lua
+Adapters\LibForeverProfessions.lua
+Adapters\SourceSeekDB.lua
 Libraries.lua
-SourceSeek.lua
 Characters.lua
 Vendors.lua
 Deals.lua

@@ -28,6 +28,8 @@
   always if you like; your own faction's come first.
 - A matrix in the options panel: each part of the tooltip always, with Shift,
   or never.
+- A price or drop addon that breaks after an update costs only its own answer,
+  not the tooltip.
 - Getting there: a key binding and `/recipe route` start a route to the
   fastest vendor with Shortest Path Forever, PathLab, Polestar or Move Fast (an
   arrow with TomTom), and the tooltip shows the travel time when one of them

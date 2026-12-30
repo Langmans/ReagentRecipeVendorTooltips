@@ -302,17 +302,21 @@ BugGrabber = nil
 ---@field text string
 ---@field passes fun(itemID: number, price: number): boolean
 
----LibItemDB with what drops an item, as ns.DropDB gives it.
----@class RecipeHoundDropDB
----@field GetItemPlaces fun(self: RecipeHoundDropDB, itemID: number): RecipeHoundItemPlace[]?
----@field GetSources fun(self: RecipeHoundDropDB, itemID: number): RecipeHoundItemSource[]
+---An addon or library that answers questions about an item (Adapters.lua). Every question gets what
+---`Get` returned and the item ID, and answers nil when it does not know.
+---@class RecipeHoundAdapter : LibAskAroundAdapter
+---@field VendorPrice? fun(source: table, itemID: number): number? copper
+---@field AuctionPrice? fun(source: table, itemID: number): number? copper
+---@field VendorSold? fun(source: table, itemID: number): true? whether a vendor sells it without a stock limit
+---@field Drops? fun(source: table, itemID: number): RecipeHoundFoundSource[]?, boolean? in the order to show; whether it is a world drop
+---@field TokenPrice? fun(source: table, itemID: number): string?, boolean?, boolean? the price in currencies or items, whether the player has them, whether vendors differ
+---@field AddVendors? fun(source: table, itemID: number, vendors: RecipeHoundSale[], ownNpcs: table<number, true>)
 
 ---A source of a recipe item, before it is a line.
 ---@class RecipeHoundFoundSource
 ---@field name string
 ---@field where? string
 ---@field chance? number percent
----@field seek? RecipeHoundSeekSource SourceSeekDB's row, to look its place up later
 ---@field order number its place in the library's answer, which decides between equal chances
 
 ---A line of a recipe item's sources: the name, and the place with the chance.

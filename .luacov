@@ -9,10 +9,12 @@ return {
         "^%./[%w]+$",
         "^%./Locales/",
         "^%./Data/",
+        "^%./Adapters/",
         "^[%w]+$",
         "^Locales/",
         "^Data/",
+        "^Adapters/",
     },
     exclude = { "Libs/", "tests/", "annotations/" },
-    includeuntestedfiles = { "Locales", "Data" },
+    includeuntestedfiles = { "Locales", "Data", "Adapters" },
 }

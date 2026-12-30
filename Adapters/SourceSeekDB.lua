@@ -1,23 +1,32 @@
 local _, ns = ...
 
 -- SourceSeekDB (a separate addon, WoW: Forever only) as an extra source: every vendor of an item with
--- its faction, price and stock, all from Wowhead's Forever database, and what drops it (Sources.lua).
--- It only adds: the addon's own Cooking data and what the libraries say stay as they are. Its tables
--- are shared, so they are only read.
+-- its faction, price and stock, and what drops it, all from Wowhead's Forever database. It only adds:
+-- the addon's own Cooking data and what the libraries say stay as they are. Its tables are shared, so
+-- they are only read.
 
 local SIDES = { A = "Alliance", H = "Horde" }
 
----@return RecipeHoundSourceSeekDB?
-function ns.SourceSeek()
-    return ns.IsForever() and SourceSeekDB or nil
-end
+-- A drop seen fewer times than this is luck, not a chance; from more creatures than that it is a
+-- world drop.
+local SEEN_ENOUGH, WORLD_DROP = 3, 20
+
+---@type RecipeHoundAdapter
+local adapter = {
+    key = "sourceseek",
+    name = "SourceSeekDB",
+    ---@return RecipeHoundSourceSeekDB?
+    Get = function()
+        return ns.IsForever() and SourceSeekDB or nil
+    end,
+}
 
 ---Every spawn point as { uiMapID, x, y }. A place in a dungeon has no map position and is left out.
 ---@param seek RecipeHoundSourceSeekDB
 ---@param kind string "npc" or "object"
 ---@param id number
 ---@return number[][]
-function ns.SeekSpawns(seek, kind, id)
+local function Spawns(seek, kind, id)
     ---@type number[][]
     local spawns = {}
     for area, points in pairs(seek:GetSourceCoords(kind, id)) do
@@ -41,7 +50,7 @@ local function SeekNPC(seek, id, ownNpcs)
     if npc and ownNpcs[id] then return npc end
     npc = npc or { name = seek.Npc.name(id) or ("NPC #" .. id), spawns = {} }
     npc.side = npc.side or SIDES[seek.Npc.friendlyToFaction(id)]
-    if #npc.spawns == 0 then npc.spawns = ns.SeekSpawns(seek, "npc", id) end
+    if #npc.spawns == 0 then npc.spawns = Spawns(seek, "npc", id) end
     if #npc.spawns == 0 then return nil end
     npcs[id] = npc
     return npc
@@ -49,12 +58,12 @@ end
 
 ---Adds an item's vendors that are not in `vendors` yet, and marks limited stock. A vendor without a
 ---known price is only in the reference data of Classic, so it may not sell the item on Forever.
+---@param seek RecipeHoundSourceSeekDB
 ---@param itemID number
 ---@param vendors RecipeHoundSale[]
 ---@param ownNpcs table<number, true>
-function ns.AddSeekVendors(itemID, vendors, ownNpcs)
-    local seek = ns.SourceSeek()
-    if not seek or seek:IsUnconfirmed(itemID) then return end
+function adapter.AddVendors(seek, itemID, vendors, ownNpcs)
+    if seek:IsUnconfirmed(itemID) then return end
     for _, id in ipairs(seek:GetVendors(itemID)) do
         local price = seek:GetVendorPrice(itemID, id)
         if price and SeekNPC(seek, id, ownNpcs) then
@@ -72,40 +81,93 @@ function ns.AddSeekVendors(itemID, vendors, ownNpcs)
     end
 end
 
+---Adds SourceSeekDB's vendors of an item to `vendors`, when it is there.
+---@param itemID number
+---@param vendors RecipeHoundSale[]
+---@param ownNpcs table<number, true>
+function ns.AddSeekVendors(itemID, vendors, ownNpcs)
+    ns.Adapters:Call(adapter, "AddVendors", itemID, vendors, ownNpcs)
+end
+
 -- Per item the lowest price in copper (false: none) and whether a vendor has it without a stock
 -- limit, looked up once: the auction house's list asks on every update.
 ---@type table<number, number|false>
 local prices = {}
----@type table<number, boolean>
+---@type table<number, true>
 local unlimited = {}
 
----What a vendor asks for one of an item, in copper, before any reputation discount, and whether one
----has it without a stock limit. What costs tokens or other items too does not count.
+---What a vendor asks for one of an item, in copper, before any reputation discount. What costs tokens
+---or other items too does not count.
+---@param seek RecipeHoundSourceSeekDB
 ---@param itemID number
----@return number? price
----@return boolean unlimited
-function ns.SeekPrice(itemID)
+---@return number?
+function adapter.VendorPrice(seek, itemID)
     if prices[itemID] == nil then
-        local seek = ns.SourceSeek()
         ---@type number|false
         local lowest = false
-        local always = false
-        for _, id in ipairs(seek and seek:GetVendors(itemID) or {}) do
-            local price = seek and seek:GetVendorPrice(itemID, id)
+        for _, id in ipairs(seek:GetVendors(itemID)) do
+            local price = seek:GetVendorPrice(itemID, id)
             if price and price.copper > 0 and #price.currencies == 0 and #price.items == 0 then
                 local each = math.ceil(price.copper / price.stack)
                 if not lowest or each < lowest then lowest = each end
-                if not price.stock then always = true end
+                if not price.stock then unlimited[itemID] = true end
             end
         end
-        prices[itemID], unlimited[itemID] = lowest, always
+        prices[itemID] = lowest
     end
-    return prices[itemID] or nil, unlimited[itemID]
+    return prices[itemID] or nil
 end
 
-local TITLE_COLOR = { 1, 0.82, 0 }
-local ENOUGH_COLOR = { 1, 1, 1 }
-local SHORT_COLOR = { 1, 0.48, 0.44 }
+---@param seek RecipeHoundSourceSeekDB
+---@param itemID number
+---@return true?
+function adapter.VendorSold(seek, itemID)
+    return adapter.VendorPrice(seek, itemID) and unlimited[itemID]
+end
+
+---Where a source is: its first point on a map, else its zone or dungeon.
+---@param seek RecipeHoundSourceSeekDB
+---@param source RecipeHoundSeekSource
+---@return string?
+local function SeekPlace(seek, source)
+    local spawn = Spawns(seek, source.kind, source.id)[1]
+    if spawn then return ns.Spot(spawn[1], spawn[2], spawn[3]) end
+    local area = source.zones and source.zones[1]
+    return area and seek:GetZoneName(area) or nil
+end
+
+---The creatures, chests and other containers that players saw an item come from, the likeliest first.
+---@param seek RecipeHoundSourceSeekDB
+---@param itemID number
+---@return RecipeHoundFoundSource[]?
+---@return boolean? worldDrop
+function adapter.Drops(seek, itemID)
+    ---@type RecipeHoundFoundSource[], RecipeHoundFoundSource[]
+    local solid, thin = {}, {}
+    ---@type table<RecipeHoundFoundSource, RecipeHoundSeekSource>
+    local rows = {}
+    for _, source in ipairs(seek:GetSources(itemID)) do
+        local drops = source.category == "drop" or source.category == "container"
+        if drops and not source.unverified and not source.unconfirmed then
+            local list = (source.count or 0) >= SEEN_ENOUGH and solid or thin
+            ---@type RecipeHoundFoundSource
+            local found = { name = source.name, chance = source.chance, order = #list }
+            list[#list + 1] = found
+            rows[found] = source
+        end
+    end
+    local all = #solid > 0 and solid or thin
+    if #all == 0 then return nil end
+    table.sort(all, ns.Likelier)
+    -- Only for as many as a tooltip can list: a world drop has hundreds of creatures.
+    ---@type RecipeHoundFoundSource[]
+    local found = {}
+    for i = 1, math.min(#all, ns.MAX_HIGH) do
+        found[i] = all[i]
+        found[i].where = SeekPlace(seek, rows[all[i]])
+    end
+    return found, #all > WORLD_DROP
+end
 
 ---One part of a price: "45 (icon) Name (you have 12)". Nil when nobody knows its name.
 ---@param name string?
@@ -144,27 +206,21 @@ local function TokenText(seek, price)
     return table.concat(parts, " + "), enough
 end
 
----The first amount of a price in tokens, to compare vendors by: they ask the same token for an item.
----@param price RecipeHoundSeekPrice
----@return number?
-local function TokenAmount(price)
-    local cost = price.currencies[1] or price.items[1]
-    return cost and cost[2]
-end
-
----Adds what a recipe item costs when no vendor sells it for money: currencies or other items, red
----when the player has too few.
----@param tooltip GameTooltip
+---What an item costs in currencies or other items: the lowest, by its first amount, since vendors ask
+---the same token for an item.
+---@param seek RecipeHoundSourceSeekDB
 ---@param itemID number
-function ns.AddTokenPrice(tooltip, itemID)
-    local seek = ns.SourceSeek()
-    if not seek or not ns.db.recipeItems or not ns.IsRecipeItem(itemID) or ns.VendorPrice(itemID) then return end
+---@return string? text
+---@return boolean? enough whether the player has them all
+---@return boolean? differ whether another vendor asks more
+function adapter.TokenPrice(seek, itemID)
     ---@type RecipeHoundSeekPrice?, number?
     local cheapest, lowest
     local differ = false
     for _, id in ipairs(seek:GetVendors(itemID)) do
         local price = seek:GetVendorPrice(itemID, id)
-        local amount = price and TokenAmount(price)
+        local cost = price and (price.currencies[1] or price.items[1])
+        local amount = cost and cost[2]
         if amount then
             if lowest and amount ~= lowest then differ = true end
             if not lowest or amount < lowest then
@@ -172,19 +228,9 @@ function ns.AddTokenPrice(tooltip, itemID)
             end
         end
     end
-    if not cheapest then return end
+    if not cheapest then return nil end
     local text, enough = TokenText(seek, cheapest)
-    if not text then return end
-    local color = enough and ENOUGH_COLOR or SHORT_COLOR
-    tooltip:AddDoubleLine(
-        differ and ns.L.TOKEN_FROM or ns.L.TOKEN_PRICE,
-        text,
-        TITLE_COLOR[1],
-        TITLE_COLOR[2],
-        TITLE_COLOR[3],
-        color[1],
-        color[2],
-        color[3]
-    )
-    tooltip:Show()
+    return text, enough, differ
 end
+
+ns.Adapters:Add(adapter)
