@@ -162,6 +162,37 @@ function FakeItemDB(oldBuyPrice, auctionPrices)
     return lib
 end
 
+---The real LibForeverProfessions-1.0, from Libs/, loaded once and only when a test asks for it. Its
+---files see nothing but what is in `env`: it is someone else's code, taken over automatically.
+---@return table
+local realForever
+function RealForeverProfessions()
+    if realForever then return realForever end
+    local lib = {}
+    local stub = setmetatable({
+        NewLibrary = function()
+            return lib
+        end,
+    }, {
+        __call = function()
+            return lib
+        end,
+    })
+    local env = { LibStub = stub, math = math, string = string, table = table }
+    for _, name in ipairs({ "assert", "ipairs", "pairs", "next", "select", "tonumber", "tostring", "type", "unpack" }) do
+        env[name] = _G[name]
+    end
+    env.GetLocale = function()
+        return "enUS"
+    end
+    env._G = env
+    for _, file in ipairs(TOC_FILES) do
+        if file:find("^Libs/LibForeverProfessions/") then setfenv(assert(loadfile(file)), env)() end
+    end
+    realForever = lib
+    return lib
+end
+
 -- LibForeverProfessions-1.0, its functions answering as the real library's do. Alchemy 201 (item
 -- 951) is sold by NPC 50 in Elwynn Forest and by NPC 51, which has no place; 203 (item 953) comes from everything
 -- but a vendor; 204 (item 954) is sold by 51 alone; 205 has no recipe item; 206 (item 956) comes
@@ -231,6 +262,10 @@ function FakeForeverProfessions()
     end
     function lib:GetNPC(id)
         if npcs[id] then return unpack(npcs[id]) end
+    end
+    -- A vendor sells 520 for 7c.
+    function lib:GetVendorPrice(itemID)
+        return itemID == 520 and 7 or nil
     end
     function lib:GetInstanceName(instance)
         return instance.name
@@ -831,8 +866,11 @@ function NewClient(opts)
     local ns = {}
     client.loaded = opts.era and ERA_TOC_FILES or TOC_FILES
     for _, file in ipairs(client.loaded) do
-        local chunk = assert(loadfile(file))
-        chunk("RecipeHound", ns)
+        -- opts.foreverDB says which one of these a client has, below.
+        if not file:find("^Libs/LibForeverProfessions/") then
+            local chunk = assert(loadfile(file))
+            chunk("RecipeHound", ns)
+        end
     end
     if not opts.realData then
         local fixture = Fixture()
@@ -842,7 +880,9 @@ function NewClient(opts)
 
     -- The libraries the other professions come from, faked through LibStub: opts.professionDB,
     -- opts.itemDB and opts.foreverDB. LibStub outlives a client, so every client sets or clears all.
-    LibStub.libs["LibForeverProfessions-1.0"] = opts.foreverDB and FakeForeverProfessions() or nil
+    LibStub.libs["LibForeverProfessions-1.0"] = opts.foreverDB == "real" and RealForeverProfessions()
+        or opts.foreverDB and FakeForeverProfessions()
+        or nil
     LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB(opts.onlyHiddenSellers) or nil
     LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB(opts.oldBuyPrice, opts.itemDBPrices) or nil
 

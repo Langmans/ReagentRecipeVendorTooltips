@@ -14,6 +14,11 @@ on:
     branches: ["**"]
   pull_request:
   workflow_call:
+    inputs:
+      library-tag:
+        description: The release of LibForeverProfessions to check with, instead of .pkgmeta's (library.yml)
+        type: string
+        default: ""
 
 env:
   STYLUA_VERSION: v2.6.0
@@ -32,6 +37,11 @@ jobs:
         with:
           luaVersion: "5.1.5"
       - uses: leafo/gh-actions-luarocks@v6
+      - name: Use another release of LibForeverProfessions
+        if: ${{ inputs.library-tag }}
+        env:
+          TAG: ${{ inputs.library-tag }}
+        run: lua tests/library.lua "$TAG"
       - name: Install the test rocks
         run: luarocks install --only-deps recipehound-dev-1.rockspec
       - uses: JohnnyMorganz/stylua-action@v5

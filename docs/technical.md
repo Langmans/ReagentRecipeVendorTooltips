@@ -36,9 +36,15 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   (WoW: Forever only, `ns.ForeverProfessions`) goes last and only fills in
   recipes that have no vendor with a place yet; it never changes a recipe the
   other two gave. A vendor's place is ItemDB's, else the library's own; its
-  faction is only in ItemDB. The library could be embedded (MIT), but is an
-  optional addon as well: its data is rebuilt three times a day, and an
-  embedded copy would be as old as this addon's last release.
+  faction is only in ItemDB. The library is embedded (MIT, about 0.6 MB of Lua), in
+  `RecipeHound_Forever.toc` alone. Its data is rebuilt three times a day; who
+  wants it that fresh installs it as an addon too, and LibStub takes the newest
+  copy. It lists at most three vendors per recipe and no faction, so the Cooking
+  data, ProfessionDB and ItemDB still add to it.
+- `.github/workflows/library.yml` looks daily for a new release of that library,
+  runs CI with it (`tests/foreverlib_spec.lua` tests the real library, in an
+  environment of its own) and commits the new tag to `.pkgmeta` when that
+  passes; else it opens an issue. Players get it with this addon's next release.
 - `Deals.lua` — recipe items' AH price next to their vendor's
   (`ns.VendorPrice`, `ns.AuctionPrice`). The tooltip compares the two
   (`ns.AddPriceComparison`): the bars are inline textures in the line's text,

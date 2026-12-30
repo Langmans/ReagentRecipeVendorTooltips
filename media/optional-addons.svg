@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>What ProfessionDB, ItemDB and LibForeverProfessions add to RecipeHound</title>
+  <title>What ProfessionDB and ItemDB add to RecipeHound, and what is built in on WoW: Forever</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#8a8fa3"/>
@@ -39,11 +39,11 @@
   <text x="650" y="152" font-size="13" fill="#d8d8e0">route or map pin to them</text>
   <text x="650" y="200" font-size="12" fill="#8a8fa3">LibItemDB-1.0</text>
 
-  <!-- With LibForeverProfessions, WoW: Forever only -->
+  <!-- LibForeverProfessions, built in on WoW: Forever -->
   <rect x="20" y="250" width="860" height="100" rx="8" fill="#0b0f1e" stroke="#a335ee" stroke-width="2"/>
-  <text x="40" y="282" font-size="17" font-weight="600" fill="#ffffff">+ LibForeverProfessions</text>
-  <text x="40" y="308" font-size="13" fill="#d8d8e0">more of WoW: Forever's own vendors, and where</text>
-  <text x="40" y="330" font-size="13" fill="#d8d8e0">a recipe without a vendor comes from</text>
+  <text x="40" y="282" font-size="17" font-weight="600" fill="#ffffff">Built in on WoW: Forever</text>
+  <text x="40" y="308" font-size="13" fill="#d8d8e0">every profession, vendors with their place, and</text>
+  <text x="40" y="330" font-size="13" fill="#d8d8e0">where other recipes come from (LibForeverProfessions)</text>
   <rect x="470" y="262" width="390" height="76" rx="5" fill="#14161f" stroke="#5b6075"/>
   <text x="484" y="283" font-size="13" fill="#ffd100">Where it comes from</text>
   <g font-size="13" fill="#e6e6e6">

@@ -41,6 +41,15 @@ describe("LibForeverProfessions", function()
         assert.is_true(ns.Data.others[199].sold)
     end)
 
+    it("says what a vendor asks for a reagent when nothing else does", function()
+        local ns = login().ns
+        assert.equal(7, ns.VendorPrice(520))
+        assert.is_true(ns.VendorSold(520))
+        assert.is_false(ns.VendorSold(500))
+        assert.equal(5, login({ auctionator = { vendor = { [520] = 5 } } }).ns.VendorPrice(520), "Auctionator's first")
+        assert.is_nil(NewClient():login().ns.VendorPrice(520))
+    end)
+
     it("takes a vendor's faction and places from ItemDB when that knows it", function()
         local client = NewClient({ foreverDB = true, itemDB = true })
         LibStub.libs["LibItemDB-1.0"].GetNpcPlaces = function(_, npcID)

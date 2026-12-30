@@ -8,8 +8,8 @@ local _, ns = ...
 -- libraries borrow Classic's vendors where Forever has no source of its own, and ItemDB places
 -- creatures from Classic's world, so Forever's own vendors have no place there.
 --
--- LibForeverProfessions-1.0, a separate addon too, is about WoW: Forever alone and rebuilt daily from
--- what its players see. It fills the gaps: recipes the other two have no vendor with a place for.
+-- LibForeverProfessions-1.0 is about WoW: Forever alone, rebuilt daily from what its players see, and
+-- embedded there (Libs\, only in that client's .toc). Installed as an addon too, the newest one counts. It fills the gaps: recipes the other two have no vendor with a place for.
 
 -- LibItemDB's `side`: who can talk to a creature. "AH" and "" are both factions.
 local SIDES = { A = "Alliance", H = "Horde" }
@@ -42,14 +42,16 @@ local function Seller(itemDB, seller)
 end
 
 ---Whether a vendor sells an item without a stock limit, as LibItemDB says (its buy prices cover
----only those); false without LibItemDB. Asked per tooltip, so it also works for Cooking's reagents
+---only those) or, for a reagent on WoW: Forever, LibForeverProfessions. Asked per tooltip, so it also works for Cooking's reagents
 ---without LibProfessionDB.
 ---@param itemID number
 ---@return boolean
 function ns.VendorSold(itemID)
     ---@type RecipeHoundItemDB?
     local itemDB = LibStub("LibItemDB-1.0", true)
-    return itemDB ~= nil and itemDB.GetVendorBasePrice ~= nil and itemDB:GetVendorBasePrice(itemID) ~= nil
+    if itemDB and itemDB.GetVendorBasePrice and itemDB:GetVendorBasePrice(itemID) then return true end
+    local forever = ns.ForeverProfessions()
+    return forever ~= nil and forever:GetVendorPrice(itemID) ~= nil
 end
 
 ---A recipe's sellers as sales, each NPC added to ns.Data.npcs. With LibItemDB, a seller it has no
@@ -92,7 +94,7 @@ function ns.ProfessionDB()
     return nil
 end
 
----LibForeverProfessions, when it is installed; nil on any other client than the one it is about.
+---LibForeverProfessions; nil on any other client than the one it is about.
 ---@return RecipeHoundForeverProfessions?
 function ns.ForeverProfessions()
     local interface = select(4, GetBuildInfo())

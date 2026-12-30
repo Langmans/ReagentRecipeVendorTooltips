@@ -129,6 +129,7 @@
 ---@field GetRecipeTaughtBy fun(self: RecipeHoundForeverProfessions, itemID: number): RecipeHoundForeverRecipe?
 ---@field GetRecipeSources fun(self: RecipeHoundForeverProfessions, recipe: RecipeHoundForeverRecipe): RecipeHoundForeverSource[]
 ---@field GetNPC fun(self: RecipeHoundForeverProfessions, npcID: number): string?, number?, number?, number? name, uiMapID, x and y (0 to 1)
+---@field GetVendorPrice fun(self: RecipeHoundForeverProfessions, itemID: number): number? copper, of a reagent
 ---@field GetInstanceName fun(self: RecipeHoundForeverProfessions, instance: table): string
 ---@field IterateReagents fun(self: RecipeHoundForeverProfessions, recipe: RecipeHoundForeverRecipe): (fun(): number?, number?)
 

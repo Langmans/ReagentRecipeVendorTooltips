@@ -43,6 +43,12 @@ describe("the .toc files", function()
         local meta, files, _, forever = read("RecipeHound_Forever.toc")
         local eraMeta, eraFiles, _, era = read("RecipeHound_Vanilla.toc")
         assert.are.same(meta, eraMeta)
+        -- LibForeverProfessions is about WoW: Forever alone.
+        local library = "Libs\\LibForeverProfessions\\lib.xml"
+        assert.truthy(Contains(files, library))
+        for i, file in ipairs(files) do
+            if file == library then table.remove(files, i) end
+        end
         assert.are.same(files, eraFiles)
         assert.are.same({ "Data\\Forever\\Cooking.lua" }, forever)
         assert.are.same({ "Data\\Era\\Cooking.lua", "Data\\Era\\Yields.lua" }, era)
