@@ -37,7 +37,8 @@ for cheap recipes and [filters](#filters), and one key press
 > On WoW: Forever the addon already knows every profession by itself, with
 > [LibForeverProfessions](https://www.curseforge.com/wow/addons/libforeverprofessions)
 > (by Danpiel) built in. There the two add more vendors per recipe, which
-> faction a vendor sells to, and what a recipe costs.
+> faction a vendor sells to, and what a recipe costs. The much smaller
+> [SourceSeekDB](https://www.curseforge.com/wow/addons/sourceseekdb) does that too.
 
 ![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand and, on Classic Era, what drops the rest. Built in on WoW: Forever, LibForeverProfessions: every profession with vendors and their places, and where a recipe without a vendor comes from, such as Caverndeep Ambusher in Gnomeregan, 3.4%.](media/optional-addons.svg)
 
@@ -194,6 +195,13 @@ with the best chance. ItemDB takes those from the
 [CMaNGOS](https://github.com/cmangos) emulator's database, so they are its
 estimate, not counts from the game. A **World drop** can come from many more
 creatures than the ones listed.
+
+[SourceSeekDB](https://www.curseforge.com/wow/addons/sourceseekdb) (by Fitzee, optional,
+23 MB) adds to that on WoW: Forever, from Wowhead's Forever data: more vendors per
+recipe, the faction each sells to, limited stock, what a recipe costs, and drops
+for recipes the built-in library has none for. With it you hardly need
+ProfessionDB and ItemDB there. Drops it saw only once or twice are left out when
+there are better ones.
 
 ## Settings
 

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" width="900" height="392" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <title>What ProfessionDB and ItemDB add to RecipeHound, and what is built in on WoW: Forever</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#8a8fa3"/>
     </marker>
   </defs>
-  <rect width="900" height="370" rx="12" fill="#14161f"/>
+  <rect width="900" height="392" rx="12" fill="#14161f"/>
 
   <!-- On its own -->
   <rect x="20" y="20" width="250" height="210" rx="8" fill="#0b0f1e" stroke="#5b6075" stroke-width="2"/>
@@ -41,10 +41,11 @@
   <text x="650" y="200" font-size="12" fill="#8a8fa3">LibItemDB-1.0</text>
 
   <!-- LibForeverProfessions, built in on WoW: Forever -->
-  <rect x="20" y="250" width="860" height="100" rx="8" fill="#0b0f1e" stroke="#a335ee" stroke-width="2"/>
+  <rect x="20" y="250" width="860" height="122" rx="8" fill="#0b0f1e" stroke="#a335ee" stroke-width="2"/>
   <text x="40" y="282" font-size="17" font-weight="600" fill="#ffffff">Built in on WoW: Forever</text>
   <text x="40" y="308" font-size="13" fill="#d8d8e0">every profession, vendors with their place, and</text>
   <text x="40" y="330" font-size="13" fill="#d8d8e0">where other recipes come from (LibForeverProfessions)</text>
+  <text x="40" y="352" font-size="13" fill="#8a8fa3">+ SourceSeekDB: more vendors, faction, stock, price, drops</text>
   <rect x="470" y="262" width="390" height="76" rx="5" fill="#14161f" stroke="#5b6075"/>
   <text x="484" y="283" font-size="13" fill="#ffd100">Where it comes from</text>
   <g font-size="13" fill="#e6e6e6">

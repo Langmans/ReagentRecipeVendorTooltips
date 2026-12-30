@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Where a recipe item no vendor sells comes from, in its tooltip: creatures with their drop chance,
--- chests, quests. On WoW: Forever from LibForeverProfessions-1.0, on Classic Era from LibItemDB-1.0:
+-- chests, quests. On WoW: Forever from LibForeverProfessions-1.0, else SourceSeekDB; on Classic Era from LibItemDB-1.0:
 --
 --   Where it comes from
 --     Edwin VanCleef                              Deadmines, 12.5%
@@ -95,6 +95,64 @@ local function Likelier(a, b)
     return a.order < b.order
 end
 
+---The sources as lines, the likeliest first, under a line that says so when there are more than these.
+---@param found RecipeHoundFoundSource[]
+---@param worldDrop boolean
+---@return RecipeHoundSourceLine[]
+local function FoundLines(found, worldDrop)
+    table.sort(found, Likelier)
+    ---@type RecipeHoundSourceLine[]
+    local lines = {}
+    if worldDrop and #found > 0 then lines[1] = { L.SOURCE_WORLD_DROP } end
+    for _, source in ipairs(found) do
+        lines[#lines + 1] = { source.name, WithChance(source.where, source.chance) }
+    end
+    return lines
+end
+
+-- SourceSeekDB: a drop seen fewer times than this is luck, not a chance; from more creatures than
+-- that it is a world drop.
+local SEEN_ENOUGH, WORLD_DROP = 3, 20
+
+---Where SourceSeekDB says a source is: its first point on a map, else its zone or dungeon.
+---@param seek RecipeHoundSourceSeekDB
+---@param source RecipeHoundSeekSource?
+---@return string?
+local function SeekPlace(seek, source)
+    if not source then return nil end
+    local spawn = ns.SeekSpawns(seek, source.kind, source.id)[1]
+    if spawn then return Spot(spawn[1], spawn[2], spawn[3]) end
+    local area = source.zones and source.zones[1]
+    return area and seek:GetZoneName(area) or nil
+end
+
+---SourceSeekDB's lines for a recipe item: the creatures, chests and other containers that players saw
+---it come from.
+---@param seek RecipeHoundSourceSeekDB
+---@param itemID number
+---@return RecipeHoundSourceLine[]
+local function SeekLines(seek, itemID)
+    ---@type RecipeHoundFoundSource[], RecipeHoundFoundSource[]
+    local solid, thin = {}, {}
+    for _, source in ipairs(seek:GetSources(itemID)) do
+        local drops = source.category == "drop" or source.category == "container"
+        if drops and not source.unverified and not source.unconfirmed then
+            local list = (source.count or 0) >= SEEN_ENOUGH and solid or thin
+            list[#list + 1] = { name = source.name, chance = source.chance, order = #list, seek = source }
+        end
+    end
+    local all = #solid > 0 and solid or thin
+    table.sort(all, Likelier)
+    -- Only for as many as a tooltip can list: a world drop has hundreds of creatures.
+    ---@type RecipeHoundFoundSource[]
+    local found = {}
+    for i = 1, math.min(#all, ns.MAX_HIGH) do
+        found[i] = all[i]
+        found[i].where = SeekPlace(seek, all[i].seek)
+    end
+    return FoundLines(found, #all > WORLD_DROP)
+end
+
 ---LibItemDB's lines for a recipe item, the likeliest first: the creatures and chests, each name
 ---once (chests stand in many zones), or else the bosses. It keeps only the best few of a world drop's
 ---many creatures, which the first line then says.
@@ -124,14 +182,7 @@ local function ItemDBLines(itemDB, itemID)
         if source.instance == "World Drop" then worldDrop = true end
         if source.boss and not hasPlaces then add(source.boss, source.instance, source.rate) end
     end
-    table.sort(found, Likelier)
-    ---@type RecipeHoundSourceLine[]
-    local lines = {}
-    if worldDrop and #found > 0 then lines[1] = { L.SOURCE_WORLD_DROP } end
-    for _, source in ipairs(found) do
-        lines[#lines + 1] = { source.name, WithChance(source.where, source.chance) }
-    end
-    return lines
+    return FoundLines(found, worldDrop)
 end
 
 -- Per recipe item its lines, made the first time its tooltip shows.
@@ -143,12 +194,10 @@ local cache = {}
 local function SourceLines(itemID)
     local lines = cache[itemID]
     if lines then return lines end
-    local forever, itemDB = ns.ForeverProfessions(), ns.DropDB()
-    if forever then
-        lines = ForeverLines(forever, itemID)
-    else
-        lines = itemDB and ItemDBLines(itemDB, itemID) or {}
-    end
+    local forever, seek, itemDB = ns.ForeverProfessions(), ns.SourceSeek(), ns.DropDB()
+    lines = forever and ForeverLines(forever, itemID) or {}
+    if #lines == 0 and seek then lines = SeekLines(seek, itemID) end
+    if #lines == 0 and itemDB then lines = ItemDBLines(itemDB, itemID) end
     cache[itemID] = lines
     return lines
 end

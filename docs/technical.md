@@ -45,9 +45,16 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   runs CI with it (`tests/foreverlib_spec.lua` tests the real library, in an
   environment of its own) and commits the new tag to `.pkgmeta` when that
   passes; else it opens an issue. Players get it with this addon's next release.
+- `SourceSeek.lua` — SourceSeekDB, a separate GPL-3 addon read through its
+  documented functions, never copied from. `ns.AddSeekVendors` runs at login for
+  every recipe outside the addon's own Cooking data: it adds vendors with a known
+  price and a place, and fills in faction and limited stock. Of the 232 Cooking
+  sales in `Data/Forever/Cooking.lua` it has 231, 225 with the same stock.
+  `ns.SeekPrice` is the last vendor price asked for; recipes that cost tokens have none.
 - `Sources.lua` — where a recipe item without a vendor comes from
   (`ns.AddSourceLines`), made once per item. On Forever from
-  LibForeverProfessions; on Classic Era from ItemDB (`ns.DropDB`):
+  LibForeverProfessions, else SourceSeekDB (seen three times or more, unless there
+  is nothing better); on Classic Era from ItemDB (`ns.DropDB`):
   `GetItemPlaces` gives the creatures and chests, at most 8 and 6 per item, and
   `GetSources` whether it is a world drop, and the bosses for items without
   places. ItemDB's drops on Forever are Classic's, so they are not used there.

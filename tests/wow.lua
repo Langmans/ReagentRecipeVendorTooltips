@@ -886,6 +886,9 @@ function NewClient(opts)
     LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB(opts.onlyHiddenSellers) or nil
     LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB(opts.oldBuyPrice, opts.itemDBPrices) or nil
 
+    -- SourceSeekDB (opts.sourceSeek), a global table.
+    SourceSeekDB = opts.sourceSeek
+
     -- Auctionator (opts.auctionator = { auction = {itemID = copper}, vendor = {itemID = copper} }):
     -- its API's last-scan and vendor prices. client.auctionatorCallers: the caller IDs it was given.
     Auctionator = nil

@@ -193,6 +193,38 @@
 ---@field instance? string
 ---@field rate? number percent
 
+---The parts of SourceSeekDB (a global of the addon of that name) SourceSeek.lua and Sources.lua use.
+---@class RecipeHoundSourceSeekDB
+---@field Npc {name: (fun(id: number): string?), friendlyToFaction: (fun(id: number): string?)} "A", "H", "AH" or nil
+---@field GetVendors fun(self: RecipeHoundSourceSeekDB, itemID: number): number[]
+---@field GetVendorPrice fun(self: RecipeHoundSourceSeekDB, itemID: number, npcID: number): RecipeHoundSeekPrice?
+---@field GetSources fun(self: RecipeHoundSourceSeekDB, itemID: number): RecipeHoundSeekSource[]
+---@field GetSourceCoords fun(self: RecipeHoundSourceSeekDB, kind: string, id: number): table<number, number[][]> { x, y } in percent by area ID; -1, -1 in a dungeon
+---@field GetUiMapId fun(self: RecipeHoundSourceSeekDB, area: number): number?
+---@field GetZoneName fun(self: RecipeHoundSourceSeekDB, area: number): string?
+---@field IsUnconfirmed fun(self: RecipeHoundSourceSeekDB, itemID: number): boolean
+
+---@class RecipeHoundSeekPrice
+---@field copper number for one purchase, before any reputation discount
+---@field stack number how many one purchase gives
+---@field stock? number nil without a limit
+---@field currencies number[][]
+---@field items number[][]
+
+---@class RecipeHoundSeekSource
+---@field name string
+---@field kind string "npc", "object", "item", ...
+---@field id number
+---@field category string "drop", "container", "vendor", ...
+---@field chance? number percent
+---@field count? number how often it was seen
+---@field zones? number[] area IDs
+---@field unverified? true only in the reference data
+---@field unconfirmed? true not seen on Forever yet
+
+---@type RecipeHoundSourceSeekDB?
+SourceSeekDB = nil
+
 ---The parts of Auctionator's API v1 Deals.lua uses; the first argument is the caller's name.
 ---@class RecipeHoundAuctionatorAPI
 ---@field GetAuctionPriceByItemID fun(callerID: string, itemID: number): number?
@@ -279,7 +311,8 @@ BugGrabber = nil
 ---@field name string
 ---@field where? string
 ---@field chance? number percent
----@field order number its place in LibItemDB's answer, which decides between equal chances
+---@field seek? RecipeHoundSeekSource SourceSeekDB's row, to look its place up later
+---@field order number its place in the library's answer, which decides between equal chances
 
 ---A line of a recipe item's sources: the name, and the place with the chance.
 ---@alias RecipeHoundSourceLine {[1]: string, [2]: string?}

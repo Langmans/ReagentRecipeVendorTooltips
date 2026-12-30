@@ -5,7 +5,7 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: RecipeHoundDB
-## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
+## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, SourceSeekDB, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/RecipeHound
@@ -27,6 +27,7 @@ Data.lua
 Data\Era\Cooking.lua
 Data\Era\Yields.lua
 Libraries.lua
+SourceSeek.lua
 Characters.lua
 Vendors.lua
 Deals.lua

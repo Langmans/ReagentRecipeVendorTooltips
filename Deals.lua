@@ -8,7 +8,7 @@ local ADDON_NAME, ns = ...
 -- The vendor price: LibItemDB's GetVendorBuyPrice, which prefers a price this account saw at a
 -- merchant (reputation discount included) over the shipped base price a Neutral player pays;
 -- else its GetVendorBasePrice; else Auctionator's vendor cache; else, for a reagent on WoW: Forever,
--- LibForeverProfessions. No client table says which faction
+-- LibForeverProfessions; else SourceSeekDB. No client table says which faction
 -- a vendor belongs to, so the discount is never worked out here: dealPercent covers it.
 -- The AH price: the line's own lowest price in the browse list; in a tooltip LibItemDB's GetPrice
 -- (whichever price source the player picked there), else Auctionator's last scan. A browse line
@@ -61,7 +61,9 @@ function ns.VendorPrice(itemID)
     price = api and api.GetVendorPriceByItemID(ADDON_NAME, itemID)
     if price then return price end
     local forever = ns.ForeverProfessions()
-    return forever and forever:GetVendorPrice(itemID)
+    price = forever and forever:GetVendorPrice(itemID)
+    if price then return price end
+    return (ns.SeekPrice(itemID))
 end
 
 ---What an item costs on the auction house, in copper, or nil: LibItemDB's GetPrice (its own scan,

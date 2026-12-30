@@ -51,7 +51,9 @@ function ns.VendorSold(itemID)
     local itemDB = LibStub("LibItemDB-1.0", true)
     if itemDB and itemDB.GetVendorBasePrice and itemDB:GetVendorBasePrice(itemID) then return true end
     local forever = ns.ForeverProfessions()
-    return forever ~= nil and forever:GetVendorPrice(itemID) ~= nil
+    if forever and forever:GetVendorPrice(itemID) then return true end
+    local _, unlimited = ns.SeekPrice(itemID)
+    return unlimited
 end
 
 ---A recipe's sellers as sales, each NPC added to ns.Data.npcs. With LibItemDB, a seller it has no
@@ -95,7 +97,7 @@ function ns.ProfessionDB()
 end
 
 ---@return boolean
-local function IsForever()
+function ns.IsForever()
     local interface = select(4, GetBuildInfo())
     return interface >= FOREVER_LOW and interface <= FOREVER_HIGH
 end
@@ -104,7 +106,7 @@ end
 ---@return RecipeHoundDropDB?
 function ns.DropDB()
     ---@type RecipeHoundItemDB?
-    local itemDB = not IsForever() and LibStub("LibItemDB-1.0", true) or nil
+    local itemDB = not ns.IsForever() and LibStub("LibItemDB-1.0", true) or nil
     if itemDB and itemDB.GetItemPlaces and itemDB.GetSources and itemDB:IsReady() then
         return itemDB --[[@as RecipeHoundDropDB]]
     end
@@ -114,7 +116,7 @@ end
 ---LibForeverProfessions; nil on any other client than the one it is about.
 ---@return RecipeHoundForeverProfessions?
 function ns.ForeverProfessions()
-    if not IsForever() then return nil end
+    if not ns.IsForever() then return nil end
     ---@type RecipeHoundForeverProfessions?
     local lib = LibStub("LibForeverProfessions-1.0", true)
     return lib
@@ -211,7 +213,8 @@ end
 ---@param professionDB RecipeHoundProfessionDB?
 ---@param itemDB RecipeHoundItemDB?
 ---@param own table<number, true> the skill lines the addon has data of its own for
-local function AddForeverProfessions(lib, professionDB, itemDB, own)
+---@param ownNpcs table<number, true> the NPCs in that data
+local function AddForeverProfessions(lib, professionDB, itemDB, own, ownNpcs)
     local added = 0
     local recipes, others = ns.Data.recipes, ns.Data.others
     for _, profession in ipairs(lib:GetProfessions()) do
@@ -219,6 +222,7 @@ local function AddForeverProfessions(lib, professionDB, itemDB, own)
             local id, item = entry.spell, entry.recipeItem
             if item and not recipes[id] and not ns.IsHidden(professionDB, id) then
                 local vendors, sold = ForeverVendors(lib, itemDB, lib:GetRecipeSources(entry))
+                if not own[profession.id] then ns.AddSeekVendors(item, vendors, ownNpcs) end
                 if #vendors > 0 and not own[profession.id] then
                     ---@type number[]
                     local reagents = {}
@@ -253,7 +257,7 @@ end
 ---professions the addon has no data of its own for, with the NPCs that sell them. The other
 ---recipes with an item, of every profession, go into ns.Data.others: mostly drops, for the auction
 ---house's filters and the recipe item's tooltip (Sources.lua). LibProfessionDB goes first;
----LibForeverProfessions fills in what is left without a vendor. Called once, on ADDON_LOADED: the
+---LibForeverProfessions fills in what is left without a vendor, SourceSeekDB adds vendors to both. Called once, on ADDON_LOADED: the
 ---libraries are optional dependencies, loaded before this addon when installed.
 function ns.LoadLibraryRecipes()
     local professionDB, forever = ns.ProfessionDB(), ns.ForeverProfessions()
@@ -264,6 +268,14 @@ function ns.LoadLibraryRecipes()
     for _, recipe in pairs(ns.Data.recipes) do
         own[recipe.skill] = true
     end
+    ---@type table<number, true>
+    local ownNpcs = {}
+    for id in pairs(ns.Data.npcs) do
+        ownNpcs[id] = true
+    end
     if professionDB then AddProfessionDB(professionDB, itemDB, own) end
-    if forever then AddForeverProfessions(forever, professionDB, itemDB, own) end
+    for _, recipe in pairs(ns.Data.recipes) do
+        if not own[recipe.skill] then ns.AddSeekVendors(recipe.item, recipe.vendors, ownNpcs) end
+    end
+    if forever then AddForeverProfessions(forever, professionDB, itemDB, own, ownNpcs) end
 end
