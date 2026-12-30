@@ -171,6 +171,7 @@ local ROW_LABELS = {
     altFaction = L.ROW_ALT_FACTION,
     otherFaction = L.ROW_OTHER_FACTION,
     vendorSold = L.ROW_VENDOR_SOLD,
+    craftCost = L.ROW_CRAFT_COST,
 }
 
 -- The column titles, on a row of their own above the first setting.

@@ -5,4 +5,4 @@ local _, ns = ...
 -- shape is in annotations\RecipeHound.lua.
 
 ---@type RecipeHoundData
-ns.Data = { recipes = {}, npcs = {}, others = {} }
+ns.Data = { recipes = {}, npcs = {}, others = {}, made = {} }

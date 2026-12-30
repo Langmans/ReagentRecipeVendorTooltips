@@ -117,6 +117,25 @@ and the red cross on the Filter button clears them.
 
 ![With Already Known: a cheap recipe gold, a known one green, a cheap and known one both.](media/ah-deals-alreadyknown.svg)
 
+## What crafting costs
+
+The tooltip of an item you can craft, and of the recipe that teaches it, adds up
+what the **reagents** cost, each where it is cheapest: at a vendor or on the
+auction house. It then says what the item sells for on the AH and what is left
+after the 5% cut. Hold Shift for the price of each reagent.
+
+![Two tooltips. Elixir of Lion's Strength: reagents to craft it 3s 20c, sell it on the AH 5s, profit after the 5% cut 1s 55c. Elixir of Minor Defense, with Shift: 2 Silverleaf 2s 36c and 1 Empty Vial 4c, sell it on the AH 2s, a loss of 50c.](media/craft-cost.svg)
+
+- Without a price for one of the reagents there is no profit line, and the
+  tooltip says how many prices are missing.
+- A recipe that makes several counts them all; for one that varies (2 to 4), the
+  average.
+- The prices are per piece, as of the last scan. Buying many at once can cost
+  more, and a listing's deposit is not counted: it comes back with a sale.
+- `/recipe craft always|shift|off` chooses when it shows.
+
+The prices come from ItemDB or Auctionator.
+
 ## Getting there
 
 Bind **Route to a recipe vendor of the reagent under the mouse** (Esc >
@@ -168,6 +187,7 @@ the tooltip, choose **Always**, **With Shift** or **Never**.
 | Vendors of your other characters' faction | With Shift | `/recipe altfaction` |
 | Vendors of any other faction | Never | `/recipe faction` |
 | Reagents sold by vendors (Fine Thread, Mild Spices; needs ItemDB) | With Shift | `/recipe vendorsold` |
+| Craft cost and profit | Always | `/recipe craft` |
 
 Each command takes `always`, `shift` or `off`. Besides those:
 

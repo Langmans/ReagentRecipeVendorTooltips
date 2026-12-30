@@ -37,6 +37,7 @@ ns.VISIBILITY_SETTINGS = {
     { key = "altFaction", command = "altfaction" },
     { key = "otherFaction", command = "faction" },
     { key = "vendorSold", command = "vendorsold" },
+    { key = "craftCost", command = "craft" },
 }
 
 ---@type RecipeHoundSettings
@@ -52,6 +53,7 @@ ns.DEFAULTS = {
     altFaction = "shift", -- vendors of a faction only your other characters belong to: /recipe altfaction ...
     otherFaction = "off", -- vendors of any other faction: /recipe faction ...
     vendorSold = "shift", -- the block on a reagent vendors sell without a stock limit: /recipe vendorsold ...
+    craftCost = "always", -- what crafting an item costs and leaves on the AH: /recipe craft ...
     deals = true, -- gold AH lines and a tooltip line for recipes cheaper on the AH: /recipe deals on|off
     dealPercent = 100, -- a deal costs at most this share of the vendor price: /recipe dealpercent <50-150>
     dealSilver = 5, -- plus this much silver: /recipe dealsilver <0-100>

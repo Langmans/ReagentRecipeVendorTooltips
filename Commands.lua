@@ -16,7 +16,7 @@ local L, Print = ns.L, ns.Print
 local COMMAND_LIST = {
     "/recipe route",
     "/recipe pins",
-    "/recipe known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off",
+    "/recipe known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold||craft always||shift||off",
     "/recipe max <" .. ns.MAX_LOW .. "-" .. ns.MAX_HIGH .. ">",
     "/recipe recipes on||off",
     "/recipe knowntime on||off",
@@ -51,6 +51,7 @@ local SETTING_NAMES = {
     altFaction = L.ROW_ALT_FACTION,
     otherFaction = L.ROW_OTHER_FACTION,
     vendorSold = L.ROW_VENDOR_SOLD,
+    craftCost = L.ROW_CRAFT_COST,
 }
 
 ---"Cheap recipes on the AH on: up to 100% of the vendor price + 5 silver."

@@ -45,7 +45,7 @@ describe("the .toc files", function()
         assert.are.same(meta, eraMeta)
         assert.are.same(files, eraFiles)
         assert.are.same({ "Data\\Forever\\Cooking.lua" }, forever)
-        assert.are.same({ "Data\\Era\\Cooking.lua" }, era)
+        assert.are.same({ "Data\\Era\\Cooking.lua", "Data\\Era\\Yields.lua" }, era)
     end)
 
     it("name the repository as the website, which the options panel shows", function()

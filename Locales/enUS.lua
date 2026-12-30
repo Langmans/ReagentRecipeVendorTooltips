@@ -42,6 +42,18 @@ ns.Locales.enUS = {
         COMPARE_VENDOR = "Buy from the vendor",
         COMPARE_RESELL = "Resell on the AH",
         COMPARE_CUT = "after the %d%% cut",
+        -- What crafting an item costs (Craft.lua). CRAFT_COST_COUNT and CRAFT_SELL_COUNT: one craft makes
+        -- several. CRAFT_REAGENT: how many, and the item. CRAFT_MISSING: how many reagents have no price.
+        CRAFT_COST = "Reagents to craft it",
+        CRAFT_COST_COUNT = "Reagents to craft %d",
+        CRAFT_REAGENT = "  %d x %s",
+        CRAFT_LOADING = "...",
+        CRAFT_NO_PRICE = "no price",
+        CRAFT_MISSING = "  without a price for %d of them",
+        CRAFT_SELL = "Sell it on the AH",
+        CRAFT_SELL_COUNT = "Sell %d on the AH",
+        CRAFT_PROFIT = "Profit after the %d%% cut",
+        CRAFT_LOSS = "Loss after the %d%% cut",
         -- The recipe filters in the AH's filter menu (AuctionFilters.lua): a title, a checkbox each.
         FILTER_TITLE = "Recipes",
         FILTER_CHEAP = "Cheaper than the vendor",
@@ -80,6 +92,7 @@ ns.Locales.enUS = {
         ROW_OTHER_FACTION = "Vendors of any other faction",
         -- A reagent a vendor sells without a stock limit (Fine Thread): its whole block. Needs ItemDB.
         ROW_VENDOR_SOLD = "Reagents sold by vendors",
+        ROW_CRAFT_COST = "Craft cost and profit",
 
         -- /recipe. STATUS: vendors per recipe with Shift, recipe item tooltips on/off, travel time on
         -- known recipes on/off; the matrix rows follow on lines of their own, then COMMANDS and the

@@ -20,7 +20,7 @@ describe("/recipe", function()
         assert.truthy(
             Contains(
                 lines,
-                "  /recipe known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold always||shift||off"
+                "  /recipe known||altknown||knownby||canlearn||time||altfaction||faction||vendorsold||craft always||shift||off"
             )
         )
         local count = #lines
@@ -48,6 +48,7 @@ describe("/recipe", function()
             altfaction = "altFaction",
             faction = "otherFaction",
             vendorsold = "vendorSold",
+            craft = "craftCost",
         }
         for command, key in pairs(commands) do
             client:slash(command .. " OFF")

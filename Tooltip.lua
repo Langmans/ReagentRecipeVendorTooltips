@@ -150,8 +150,9 @@ end
 ---Adds the vendor block for `itemID` to `tooltip`, if it has one. Returns whether it did.
 ---@param tooltip GameTooltip
 ---@param itemID number
+---@param moreAbove? boolean Shift would show more in the lines above the block
 ---@return boolean
-function ns.AddVendorLines(tooltip, itemID)
+function ns.AddVendorLines(tooltip, itemID, moreAbove)
     local recipes = ns.RecipesForItem(itemID)
     if #recipes == 0 then return false end
     -- What /recipe route and the key binding go to; their recipe items loaded for its chat links.
@@ -174,6 +175,7 @@ function ns.AddVendorLines(tooltip, itemID)
     -- Watched for Shift even with nothing shown, when Shift would show something.
     if more then showing[tooltip] = itemID end
     if #shown == 0 then return false end
+    more = more or moreAbove or false
     local recipeCount = math.min(#shown, expanded and max or COLLAPSED_RECIPES)
     local vendorCount = expanded and max or 1
     local player = ns.PlayerPoint()
@@ -246,15 +248,27 @@ local function ItemIDFromLink(link)
     return id and tonumber(id)
 end
 
+---Adds everything the addon has to say about an item.
+---@param tooltip GameTooltip
+---@param itemID number
+local function AddLines(tooltip, itemID)
+    ns.AddPriceComparison(tooltip, itemID)
+    local more = ns.AddCraftLines(tooltip, itemID)
+    -- The vendor block has the hint about Shift; without the block it stands on its own.
+    if not ns.AddVendorLines(tooltip, itemID, more) and more then
+        showing[tooltip] = itemID
+        tooltip:AddLine(L.SHIFT_HINT, HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
+        tooltip:Show()
+    end
+    ns.AddSourceLines(tooltip, itemID)
+end
+
 ---TooltipDataProcessor's post-call for item tooltips: data.id is the item ID.
 ---@param tooltip GameTooltip
 ---@param data {id: number?}?
 local function OnItemData(tooltip, data)
     local itemID = data and data.id
-    if type(itemID) ~= "number" then return end
-    ns.AddPriceComparison(tooltip, itemID)
-    ns.AddVendorLines(tooltip, itemID)
-    ns.AddSourceLines(tooltip, itemID)
+    if type(itemID) == "number" then AddLines(tooltip, itemID) end
 end
 
 ---OnTooltipSetItem, for clients without TooltipDataProcessor.
@@ -262,10 +276,7 @@ end
 local function OnTooltipSetItem(tooltip)
     local _, link = tooltip:GetItem()
     local itemID = ItemIDFromLink(link)
-    if not itemID then return end
-    ns.AddPriceComparison(tooltip, itemID)
-    ns.AddVendorLines(tooltip, itemID)
-    ns.AddSourceLines(tooltip, itemID)
+    if itemID then AddLines(tooltip, itemID) end
 end
 
 ---@param tooltip GameTooltip

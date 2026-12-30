@@ -182,6 +182,7 @@ function FakeForeverProfessions()
                 name = "Trainer Tonic",
                 skill = 5,
                 item = 961,
+                made = 5,
                 recipeItem = 951,
                 reagents = { 510, 1, 500, 3 },
             },

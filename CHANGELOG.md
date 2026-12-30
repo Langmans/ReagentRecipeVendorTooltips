@@ -12,6 +12,9 @@
   Auctionator.
 - A recipe's tooltip compares its AH price with its vendor's, a bar for each,
   and says what reselling it on the AH leaves after the 5% cut.
+- What crafting an item costs, reagent by reagent with Shift, and what selling
+  it on the AH leaves after the 5% cut, in the tooltip of the item and its
+  recipe (`/recipe craft`).
 - Recipe filters in the AH's own filter menu (Forever): cheaper than the
   vendor, worth reselling, not known yet, one of my characters can learn it,
   drops and others without a vendor (with ProfessionDB or

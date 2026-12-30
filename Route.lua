@@ -121,14 +121,14 @@ function ns.MapPinLink(mapID, x, y)
     )
 end
 
--- Recipe items already asked for, so each is asked for once.
+-- Items already asked for, so each is asked for once.
 ---@type table<number, true>
 local requested = {}
 
 ---The client's link to an item, when it has the item loaded.
 ---@param itemID number
 ---@return string?
-local function ItemLink(itemID)
+function ns.ItemLink(itemID)
     -- C_Item's on newer clients, the global on older ones: the name, then the link.
     ---@type (fun(item: number): string?, string?)?
     local getInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
@@ -137,19 +137,23 @@ local function ItemLink(itemID)
     return link
 end
 
+---Asks the client for an item it has not loaded yet, once.
+---@param itemID number
+function ns.RequestItem(itemID)
+    local api = C_Item
+    if not (api and api.RequestLoadItemDataByID) then return end
+    if requested[itemID] or ns.ItemLink(itemID) then return end
+    requested[itemID] = true
+    api.RequestLoadItemDataByID(itemID)
+end
+
 ---Asks the client for the recipe items of these recipes that it has not loaded yet, once each. The
 ---tooltip calls this for the recipes it shows, so by the time /recipe pins prints their links the
 ---client has them and the links carry the item's own name and quality colour.
 ---@param recipeIDs number[]
 function ns.LoadRecipeItems(recipeIDs)
-    local api = C_Item
-    if not (api and api.RequestLoadItemDataByID) then return end
     for _, recipeID in ipairs(recipeIDs) do
-        local itemID = ns.Data.recipes[recipeID].item
-        if not requested[itemID] and not ItemLink(itemID) then
-            requested[itemID] = true
-            api.RequestLoadItemDataByID(itemID)
-        end
+        ns.RequestItem(ns.Data.recipes[recipeID].item)
     end
 end
 
@@ -161,7 +165,7 @@ end
 ---@return string
 function ns.RecipeLink(recipeID)
     local recipe = ns.Data.recipes[recipeID]
-    local link = ItemLink(recipe.item)
+    local link = ns.ItemLink(recipe.item)
     if link then return link end
     ns.LoadRecipeItems({ recipeID })
     local name = ns.SpellName(recipeID) or recipe.name

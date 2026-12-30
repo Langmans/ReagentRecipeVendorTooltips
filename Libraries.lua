@@ -84,7 +84,7 @@ end
 
 ---LibProfessionDB, when it is installed and usable.
 ---@return RecipeHoundProfessionDB?
-local function UsableProfessionDB()
+function ns.ProfessionDB()
     ---@type RecipeHoundProfessionDB?
     local professionDB = LibStub("LibProfessionDB-1.0", true)
     if professionDB and professionDB.GetRecipeSources and professionDB:IsReady() then return professionDB end
@@ -106,7 +106,7 @@ end
 ---@param professionDB RecipeHoundProfessionDB?
 ---@param recipeID number
 ---@return boolean
-local function IsHidden(professionDB, recipeID)
+function ns.IsHidden(professionDB, recipeID)
     return professionDB ~= nil and professionDB.IsHiddenRecipe ~= nil and professionDB:IsHiddenRecipe(recipeID)
 end
 
@@ -145,7 +145,7 @@ local function AddProfessionDB(professionDB, itemDB, own)
                 vendors = vendors,
             }
             added = added + 1
-        elseif item and not isBook and not IsHidden(professionDB, recipeId) then
+        elseif item and not isBook and not ns.IsHidden(professionDB, recipeId) then
             others[recipeId] = {
                 skill = profId,
                 learnedAt = entry.requiredSkill or 0,
@@ -199,7 +199,7 @@ local function AddForeverProfessions(lib, professionDB, itemDB, own)
     for _, profession in ipairs(lib:GetProfessions()) do
         for _, entry in ipairs(profession.recipes) do
             local id, item = entry.spell, entry.recipeItem
-            if item and not recipes[id] and not IsHidden(professionDB, id) then
+            if item and not recipes[id] and not ns.IsHidden(professionDB, id) then
                 local vendors, sold = ForeverVendors(lib, itemDB, lib:GetRecipeSources(entry))
                 if #vendors > 0 and not own[profession.id] then
                     ---@type number[]
@@ -238,7 +238,7 @@ end
 ---LibForeverProfessions fills in what is left without a vendor. Called once, on ADDON_LOADED: the
 ---libraries are optional dependencies, loaded before this addon when installed.
 function ns.LoadLibraryRecipes()
-    local professionDB, forever = UsableProfessionDB(), ns.ForeverProfessions()
+    local professionDB, forever = ns.ProfessionDB(), ns.ForeverProfessions()
     if not professionDB and not forever then return end
     local itemDB = UsableItemDB()
     ---@type table<number, true>

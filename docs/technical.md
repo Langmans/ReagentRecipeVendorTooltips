@@ -48,6 +48,17 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   addons that add columns (CaerdonWardrobe) do not matter. The ScrollBox's
   element data is only the line's index: the list's data provider holds
   indexes and its table builder fills `rowData`.
+- `Craft.lua` — what crafting an item costs and leaves (`ns.AddCraftLines`), on
+  the item and its recipe item. The index of crafts is built on the first item
+  tooltip, not at login: LibForeverProfessions' recipes first, then
+  LibProfessionDB's for the rest. A reagent costs the lower of
+  `ns.VendorPrice` and `ns.AuctionPrice`; of several recipes for one item, the
+  one with the fewest unknown prices and then the lowest cost per item counts.
+  How many a craft makes is LibForeverProfessions' `made`; LibProfessionDB does
+  not say, so Classic Era has `Data/Era/Yields.lua`, from the client's
+  [SpellEffect](https://wago.tools/db2/SpellEffect?build=1.15.9.70576) table: the
+  create item effects (24) of the professions' spells, `EffectBasePoints + 1` to
+  `EffectBasePoints + EffectDieSides` items, averaged and rounded down.
 - `AuctionFilters.lua` — the recipe filters in the AH's filter menu
   (`ns.HookAuctionFilters`, with `Menu.ModifyMenu`). The server takes a search
   text, levels, qualities and categories, nothing about vendor prices or your

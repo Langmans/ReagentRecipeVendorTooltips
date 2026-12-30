@@ -33,6 +33,7 @@
 ---@field altFaction RecipeHoundVisibility vendors of another character's faction (/recipe altfaction)
 ---@field otherFaction RecipeHoundVisibility vendors of any other faction (/recipe faction)
 ---@field vendorSold RecipeHoundVisibility the block on a reagent vendors sell without a stock limit (/recipe vendorsold)
+---@field craftCost RecipeHoundVisibility what crafting an item costs and leaves on the AH (/recipe craft)
 ---@field deals boolean gold AH lines and a tooltip line for recipes cheaper on the AH (/recipe deals)
 ---@field dealPercent number a deal costs at most this share of the vendor price, 50 to 150 (/recipe dealpercent)
 ---@field dealSilver number plus this much silver, 0 to 100 (/recipe dealsilver)
@@ -75,6 +76,13 @@
 ---@field recipes table<number, RecipeHoundRecipe> by recipe spell ID
 ---@field npcs table<number, RecipeHoundNPC> by NPC ID
 ---@field others table<number, RecipeHoundOtherRecipe> the recipes with an item that are not in recipes, by recipe spell ID; from the libraries
+---@field made table<number, number> how many items a craft makes, where more than one, by recipe spell ID; Classic Era
+
+---A way to craft an item (Craft.lua).
+---@class RecipeHoundCraft
+---@field creates number? the item it makes; nil for an enchantment
+---@field made number how many of it one craft makes
+---@field reagents number[] item ID, count, item ID, count, ...
 
 ---A recipe with a recipe item and no vendor to send the player to, mostly a drop: for the auction
 ---house's filters and the recipe item's own tooltip.

@@ -25,10 +25,12 @@ Core.lua
 Debug.lua
 Data.lua
 Data\Era\Cooking.lua
+Data\Era\Yields.lua
 Libraries.lua
 Characters.lua
 Vendors.lua
 Deals.lua
+Craft.lua
 AuctionFilters.lua
 Sources.lua
 Tooltip.lua

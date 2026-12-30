@@ -28,7 +28,7 @@ local VENDOR_RGB, REST_RGB = "140:150:180", "50:54:70"
 local BAR_WIDTH = 80
 local STRETCH = "|TInterface\\Buttons\\WHITE8X8:8:%d:0:0:8:8:0:8:0:8:%s|t"
 -- What a faction's auction house keeps of a sale, in percent; no API tells it.
-local AH_CUT = 5
+ns.AH_CUT = 5
 
 ---The tint texture of each AH browse line that ever showed a deal. The ScrollBox reuses its lines
 ---for other results, so a tint is made once per line and shown or hidden on every update.
@@ -111,14 +111,14 @@ local function AddPrice(tooltip, label, price, highest, rgb)
     tooltip:AddDoubleLine(bar .. " " .. label, C_CurrencyInfo.GetCoinTextureString(price), 1, 1, 1, 1, 1, 1)
 end
 
----What is left of buying a recipe at the vendor and selling it on the AH, in copper; negative for a
----loss. Without the deposit: it comes back with a sale, and the game works it out only for an item
+---What is left of buying something, or its reagents, for `vendorPrice` and selling it on the AH for
+---`price`, in copper; negative for a loss. Without the deposit: it comes back with a sale, and the game works it out only for an item
 ---in the bags.
 ---@param price number copper
 ---@param vendorPrice number copper
 ---@return number
 function ns.ResaleProfit(price, vendorPrice)
-    return math.floor(price * (100 - AH_CUT) / 100) - vendorPrice
+    return math.floor(price * (100 - ns.AH_CUT) / 100) - vendorPrice
 end
 
 ---@param tooltip GameTooltip
@@ -129,7 +129,7 @@ local function AddResale(tooltip, price, vendorPrice)
     local color = profit > 0 and PROFIT_COLOR or DEARER_COLOR
     local money = (profit < 0 and "-" or "+") .. C_CurrencyInfo.GetCoinTextureString(math.abs(profit))
     tooltip:AddDoubleLine(L.COMPARE_RESELL, money, color[1], color[2], color[3], color[1], color[2], color[3])
-    tooltip:AddLine(ns.Format("COMPARE_CUT", AH_CUT), NOTE_COLOR[1], NOTE_COLOR[2], NOTE_COLOR[3])
+    tooltip:AddLine(ns.Format("COMPARE_CUT", ns.AH_CUT), NOTE_COLOR[1], NOTE_COLOR[2], NOTE_COLOR[3])
 end
 
 ---Compares a recipe item's auction price with what its vendor charges, in its tooltip: the
