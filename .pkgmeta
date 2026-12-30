@@ -31,6 +31,7 @@ ignore:
   - annotations
   - coverage
   - docs
+  - InGame
   - media
   - tests
   - reagentrecipevendortooltips-dev-1.rockspec

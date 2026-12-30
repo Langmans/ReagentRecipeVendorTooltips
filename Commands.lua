@@ -85,6 +85,7 @@ end
 
 ---@type table<string, fun(rest: string)>
 local Commands = {}
+ns.Commands = Commands
 
 ---The command for one visibility setting: /rrvt known always|shift|off, and so on.
 ---@param key string the setting

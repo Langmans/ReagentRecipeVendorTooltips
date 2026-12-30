@@ -34,3 +34,7 @@ Tooltip.lua
 Route.lua
 Commands.lua
 Options.lua
+
+#@debug@
+InGame\AuctionCheck.lua
+#@end-debug@

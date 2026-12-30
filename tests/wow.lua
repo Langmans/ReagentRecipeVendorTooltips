@@ -859,6 +859,10 @@ function NewClient(opts)
                 self.drawn[i] = result.itemKey.itemID
             end
         end
+        -- The client draws it on the next frame; here a test calls RefreshScrollFrame for that.
+        function browse.ItemList:DirtyScrollFrame()
+            self.dirty = true
+        end
         function browse.ItemList:SetRefreshCallback(callback)
             self.refreshCallback = callback
         end

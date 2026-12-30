@@ -37,7 +37,15 @@
 ---@field dealPercent number a deal costs at most this share of the vendor price, 50 to 150 (/rrvt dealpercent)
 ---@field dealSilver number plus this much silver, 0 to 100 (/rrvt dealsilver)
 ---@field route string the provider of LibGoThere the player chose, auto for the best
+---@field journal ReagentRecipeVendorTooltipsJournalEntry[]? what the checks in the game found, in development
 ---@field characters table<string, ReagentRecipeVendorTooltipsCharacter>? by "Name-Realm" (Characters.lua)
+
+---An entry of the checks in the game (InGame/AuctionCheck.lua), in the form Mod Todo reads.
+---@class ReagentRecipeVendorTooltipsJournalEntry
+---@field t number
+---@field step string
+---@field ok boolean
+---@field info string?
 
 ---The part of the client's menu description the options' dropdown fills.
 ---@class ReagentRecipeVendorTooltipsMenu
@@ -144,6 +152,8 @@ Auctionator = nil
 ---@class ReagentRecipeVendorTooltipsScrollBox
 ---@field ForEachFrame fun(self: ReagentRecipeVendorTooltipsScrollBox, fn: fun(line: ReagentRecipeVendorTooltipsBrowseLine, index: number))
 ---@field GetView fun(self: ReagentRecipeVendorTooltipsScrollBox): table? nil until the item list's Init
+---@field ScrollToBegin fun(self: ReagentRecipeVendorTooltipsScrollBox)
+---@field ScrollToEnd fun(self: ReagentRecipeVendorTooltipsScrollBox)
 
 ---The AH's browse frame and its item list: the parts AuctionFilters.lua uses.
 ---@class ReagentRecipeVendorTooltipsBrowseFrame : Frame
@@ -156,6 +166,7 @@ Auctionator = nil
 ---@field ScrollBox ReagentRecipeVendorTooltipsScrollBox
 ---@field SetRefreshCallback fun(self: ReagentRecipeVendorTooltipsBrowseList, callback: fun(lastEntry: number)?)
 ---@field RefreshScrollFrame fun(self: ReagentRecipeVendorTooltipsBrowseList)
+---@field DirtyScrollFrame fun(self: ReagentRecipeVendorTooltipsBrowseList)
 
 ---@class ReagentRecipeVendorTooltipsSearchBar : Frame
 ---@field FilterButton ReagentRecipeVendorTooltipsFilterButton
@@ -165,6 +176,8 @@ Auctionator = nil
 ---@class ReagentRecipeVendorTooltipsFilterButton : Frame
 ---@field ClearFiltersButton Button
 ---@field Reset fun(self: ReagentRecipeVendorTooltipsFilterButton)
+---@field OpenMenu fun(self: ReagentRecipeVendorTooltipsFilterButton)
+---@field CloseMenu fun(self: ReagentRecipeVendorTooltipsFilterButton)
 
 ---The AH's categories at the left; a search sends the selected one.
 ---@class ReagentRecipeVendorTooltipsCategoriesList
@@ -176,9 +189,15 @@ Auctionator = nil
 ---@field SearchBar ReagentRecipeVendorTooltipsSearchBar
 ---@field CategoriesList ReagentRecipeVendorTooltipsCategoriesList
 ---@field isDisplayingFavorites boolean?
+---@field SelectBrowseResult fun(self: ReagentRecipeVendorTooltipsAuctionHouseFrame, result: ReagentRecipeVendorTooltipsBrowseResult)
+---@field SetDisplayMode fun(self: ReagentRecipeVendorTooltipsAuctionHouseFrame, mode: table)
 
 ---@type {name: string}[]
 AuctionCategories = {}
+
+---The !BugGrabber addon; nil when it is not loaded.
+---@type {GetDB: fun(self: table): {message: string?, stack: string?, counter: number?}[]}?
+BugGrabber = nil
 
 ---A recipe filter in the AH's filter menu (AuctionFilters.lua).
 ---@class ReagentRecipeVendorTooltipsAuctionFilter

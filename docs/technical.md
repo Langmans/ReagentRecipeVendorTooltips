@@ -49,7 +49,18 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   removes what does not pass from its `browseResults`, page by page, and asks
   for the next page. One request at a time, only while the list is visible
   and the AH's throttle is ready (`AUCTION_HOUSE_THROTTLED_SYSTEM_READY`), and
-  again after `AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED`.
+  again after `AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED`. An addon that sorts
+  the list out too (DeltaSim) puts its own table in `browseResults` later on:
+  a hook on the list's `DirtyScrollFrame` filters that one as well.
+- `InGame\AuctionCheck.lua` — checks in the running game, not in a release (the
+  .toc names it between `#@debug@` lines). `/rrvt check` on the AH's Buy tab
+  goes through the filters, the gold lines and the tooltips, about a minute,
+  takes screenshots and puts the filters and the category back. It only starts
+  on that command, and stops when another addon or the player searches in
+  between. A purchase from a filtered list, a vendor's price and the AH's cut
+  are noted as they happen. Results are in the saved variables' `journal`
+  (steps `ah`, `buy`, `vendor`, `cut`), which
+  [Mod Todo](https://www.curseforge.com/wow/addons/mod-todo) reads as proof.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,

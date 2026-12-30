@@ -116,12 +116,9 @@ local function OnThrottleEvent(_frame, event)
     end
 end
 
----Runs after the browse frame took in results: takes out what does not pass, in place, as the
----frame appends the next page to this same table.
+---Takes out what does not pass, in place, as the frame appends the next page to this same table.
 ---@param browse ReagentRecipeVendorTooltipsBrowseFrame
-local function FilterResults(browse)
-    requested = false
-    if activeCount == 0 then return end
+local function ThinOut(browse)
     local results, kept = browse.browseResults, 0
     for index = 1, #results do
         local result = results[index]
@@ -131,6 +128,22 @@ local function FilterResults(browse)
             results[kept] = result
         end
     end
+end
+
+---Runs when the list is to be drawn anew on the next frame: an addon that sorts out the list too
+---(DeltaSim) puts a table of its own in place of the results, some time after they came in.
+local function OnListDirty()
+    ---@type ReagentRecipeVendorTooltipsBrowseFrame
+    local browse = AuctionHouseFrame.BrowseResultsFrame
+    if activeCount > 0 then ThinOut(browse) end
+end
+
+---Runs after the browse frame took in results.
+---@param browse ReagentRecipeVendorTooltipsBrowseFrame
+local function FilterResults(browse)
+    requested = false
+    if activeCount == 0 then return end
+    ThinOut(browse)
     -- The list's own way to ask for more; RequestMore takes over.
     browse.ItemList:SetRefreshCallback(nil)
     browse.ItemList:RefreshScrollFrame()
@@ -202,11 +215,16 @@ local function Clear()
     Refresh()
 end
 
+---The filters for InGame/AuctionCheck.lua: the list, one's state and switch, and whether a result
+---passes those that are on.
+ns.AuctionFilters = { list = FILTERS, IsActive = IsActive, Toggle = Toggle, Passes = Passes }
+
 ---Adds the filters to the AH's filter menu and hooks its browse list; once, from
 ---ns.HookAuctionHouse.
 function ns.HookAuctionFilters()
     local browse, searchBar = AuctionHouseFrame.BrowseResultsFrame, AuctionHouseFrame.SearchBar
     hooksecurefunc(browse, "UpdateBrowseResults", FilterResults)
+    hooksecurefunc(browse.ItemList, "DirtyScrollFrame", OnListDirty)
     browse:HookScript("OnShow", RequestMore)
     local throttle = CreateFrame("Frame")
     throttle:RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED")
