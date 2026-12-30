@@ -80,6 +80,11 @@ ns.Locales.frFR = {
         COMPARE_VENDOR = "Acheter au vendeur",
         COMPARE_RESELL = "Revendre à l'HV",
         COMPARE_CUT = "après la commission de %d%%",
+        FILTER_TITLE = "Recettes vendues par des PNJ",
+        FILTER_CHEAP = "Moins cher que chez le vendeur",
+        FILTER_RESELL = "Rentable à la revente",
+        FILTER_UNKNOWN = "Pas encore connue",
+        FILTER_LEARN = "Un de mes personnages peut l'apprendre",
         DEALS_STATUS = "Recettes bon marché à l'HV %s : jusqu'à %d%% du prix du vendeur + %d argent.",
         DEALS_ON = "Les recettes bon marché ont une ligne dorée à l'HV ; l'infobulle d'une recette compare "
             .. "l'HV à son vendeur.",

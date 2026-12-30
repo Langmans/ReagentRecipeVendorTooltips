@@ -80,6 +80,11 @@ ns.Locales.esES = {
         COMPARE_VENDOR = "Comprar al vendedor",
         COMPARE_RESELL = "Revender en la subasta",
         COMPARE_CUT = "tras la comisión del %d%%",
+        FILTER_TITLE = "Recetas de vendedores",
+        FILTER_CHEAP = "Más barata que en el vendedor",
+        FILTER_RESELL = "Vale la pena revenderla",
+        FILTER_UNKNOWN = "Aún no conocida",
+        FILTER_LEARN = "Uno de mis personajes puede aprenderla",
         DEALS_STATUS = "Recetas baratas en la casa de subastas %s: hasta el %d%% del precio del vendedor + %d de plata.",
         DEALS_ON = "Las recetas baratas tienen una línea dorada en la subasta; la descripción de una receta "
             .. "compara la subasta con su vendedor.",

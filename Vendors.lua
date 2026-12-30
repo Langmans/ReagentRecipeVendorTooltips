@@ -79,9 +79,16 @@ end
 ---@param itemID number
 ---@return boolean
 function ns.IsRecipeItem(itemID)
+    return ns.RecipesTaught(itemID) ~= nil
+end
+
+---The recipes a recipe item teaches, or nil for any other item.
+---@param itemID number
+---@return number[]?
+function ns.RecipesTaught(itemID)
     if not byRecipeItem then BuildIndex() end
     ---@cast byRecipeItem table<number, number[]>
-    return byRecipeItem[itemID] ~= nil
+    return byRecipeItem[itemID]
 end
 
 ---A point on a map in world coordinates, or nil when the client cannot place it.

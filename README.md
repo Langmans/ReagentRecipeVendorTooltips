@@ -62,6 +62,28 @@ expensive, it also says what is left if you buy the recipe from the vendor and
 
 ![The AH's list with two recipes in gold, Curiously Tasty Omelet at 12s against 16s at the vendor and Barbecued Buzzard Wing at 14s 80c against 10s plus 5 silver. The omelet's tooltip reads "25% cheaper on the AH", with a bar per price; that of Big Bear Steak reads "119% more expensive on the AH" and "Resell on the AH +17s 25c, after the 5% cut".](media/ah-deals.svg)
 
+### Filters
+
+The AH's own **Filter** menu gets four more checkboxes, under "Recipes sold by
+vendors" (WoW: Forever):
+
+![The filter menu with the title "Recipes sold by vendors" and four checkboxes: Cheaper than the vendor (on), Worth reselling, Not known yet and One of my characters can learn it (on). The list beside it shows the two recipes that pass both.](media/ah-filters.svg)
+
+- **Cheaper than the vendor**: the gold lines alone.
+- **Worth reselling**: the AH price leaves a profit over the vendor's, after
+  the 5% cut.
+- **Not known yet**: what this character does not know.
+- **One of my characters can learn it**: any of your characters, this one too,
+  has the profession and the skill and does not know it.
+
+Tick more than one and a recipe has to pass them all. A filter picks the AH's
+**Recipes** category, so the server sends recipes alone, and the addon fetches
+the pages that are left by itself; the list fills up while it does. Recipes
+that no vendor sells are left out. The filters are off again after a `/reload`,
+and the red cross on the Filter button clears them.
+
+### Where the prices come from
+
 - The vendor price is what the vendor charges you, not what it pays for the
   recipe.
 - Reselling counts a 5% cut, what

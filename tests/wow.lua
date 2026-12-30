@@ -807,6 +807,96 @@ function NewClient(opts)
         AuctionHouseFrame.BrowseResultsFrame.ItemList.ScrollBox:Update()
         return self
     end
+    -- The results of a search, as Blizzard's AuctionHouseBrowseResultsFrameMixin keeps them: the
+    -- client delivers them in pages, a first page replaces the list and a next one is appended to
+    -- it, and the list is drawn before a hook on UpdateBrowseResults runs.
+    client.ahPages, client.ahLoaded, client.ahRequests = {}, {}, 0
+    function wipe(tbl)
+        for key in pairs(tbl) do
+            tbl[key] = nil
+        end
+        return tbl
+    end
+    AUCTION_CATEGORY_RECIPES = "Recipes"
+    AuctionCategories = { { name = "Weapons" }, { name = "Recipes" } }
+    client.menus = {}
+    Menu = {
+        ModifyMenu = function(tag, callback)
+            client.menus[tag] = callback
+        end,
+    }
+    C_AuctionHouse = {
+        GetBrowseResults = function()
+            local copy = {}
+            for i, result in ipairs(client.ahLoaded) do
+                copy[i] = result
+            end
+            return copy
+        end,
+        HasFullBrowseResults = function()
+            return #client.ahPages == 0
+        end,
+        IsThrottledMessageSystemReady = function()
+            return not client.ahBusy
+        end,
+        RequestMoreBrowseResults = function()
+            client.ahRequests = client.ahRequests + 1
+        end,
+    }
+    local function auctionResults(rows)
+        local results = {}
+        for i, row in ipairs(rows) do
+            results[i] = { itemKey = { itemID = row[1] }, minPrice = row[2] }
+        end
+        return results
+    end
+    local function NewBrowseFrame(scrollBox)
+        local browse = newRegion({ shown = true, hooks = {}, browseResults = {}, searchStarted = false })
+        browse.ItemList = { ScrollBox = scrollBox, drawn = {} }
+        function browse.ItemList:RefreshScrollFrame()
+            self.drawn = {}
+            for i, result in ipairs(browse.browseResults) do
+                self.drawn[i] = result.itemKey.itemID
+            end
+        end
+        function browse.ItemList:SetRefreshCallback(callback)
+            self.refreshCallback = callback
+        end
+        function browse:IsVisible()
+            return self.shown
+        end
+        function browse:UpdateBrowseResults(added)
+            self.searchStarted = true
+            if added then
+                for _, result in ipairs(added) do
+                    self.browseResults[#self.browseResults + 1] = result
+                end
+            else
+                self.browseResults = C_AuctionHouse.GetBrowseResults()
+            end
+            self.ItemList:SetRefreshCallback(C_AuctionHouse.RequestMoreBrowseResults)
+            self.ItemList:RefreshScrollFrame()
+        end
+        return browse
+    end
+    -- The search bar hides the filter button's red cross when Blizzard's own filters are default.
+    local function NewSearchBar()
+        local bar = newRegion({ shown = true, hooks = {} })
+        bar.FilterButton = newRegion({ shown = true, ClearFiltersButton = newRegion({ shown = false }) })
+        function bar:UpdateClearFiltersButton()
+            self.FilterButton.ClearFiltersButton:Hide()
+        end
+        -- Which category each search asked for; the same results arrive again.
+        client.ahSearches = {}
+        function bar:StartSearch()
+            client.ahSearches[#client.ahSearches + 1] = AuctionHouseFrame.CategoriesList.category
+            AuctionHouseFrame.BrowseResultsFrame:UpdateBrowseResults()
+        end
+        function bar.FilterButton:Reset()
+            self.ClearFiltersButton:Hide()
+        end
+        return bar
+    end
     -- The ScrollBox has no view until the item list's Init, and it updates once before that, when
     -- the AH is first shown: ForEachFrame then errors, as it calls GetView():ForEachFrame.
     function client:openAuctionHouse(rows)
@@ -819,7 +909,20 @@ function NewClient(opts)
         function scrollBox:ForEachFrame(fn)
             return self:GetView():ForEachFrame(fn)
         end
-        AuctionHouseFrame = { BrowseResultsFrame = { ItemList = { ScrollBox = scrollBox } } }
+        AuctionHouseFrame = {
+            BrowseResultsFrame = NewBrowseFrame(scrollBox),
+            SearchBar = NewSearchBar(),
+            isDisplayingFavorites = false,
+        }
+        -- The categories on the left: a search sends the selected one to the server.
+        AuctionHouseFrame.CategoriesList = {
+            GetSelectedCategory = function(list)
+                return list.category, list.subCategory
+            end,
+            SetSelectedCategory = function(list, category, subCategory)
+                list.category, list.subCategory = category, subCategory
+            end,
+        }
         self:fire("ADDON_LOADED", "Blizzard_AuctionHouseUI")
         scrollBox:Update()
         view = {
@@ -830,6 +933,59 @@ function NewClient(opts)
             end,
         }
         return self:updateAuctionHouse(rows)
+    end
+    ---Searches the AH: each argument is a page of { itemID, minPrice } rows. The first arrives at
+    ---once, the others one by one with client:nextAuctionPage(), when the list asked for more.
+    function client:searchAuctionHouse(...)
+        self.ahPages, self.ahLoaded, self.ahRequests = { ... }, {}, 0
+        local first = auctionResults(table.remove(self.ahPages, 1))
+        for _, result in ipairs(first) do
+            self.ahLoaded[#self.ahLoaded + 1] = result
+        end
+        AuctionHouseFrame.BrowseResultsFrame:UpdateBrowseResults()
+        return self
+    end
+    function client:nextAuctionPage()
+        local added = auctionResults(table.remove(self.ahPages, 1))
+        for _, result in ipairs(added) do
+            self.ahLoaded[#self.ahLoaded + 1] = result
+        end
+        AuctionHouseFrame.BrowseResultsFrame:UpdateBrowseResults(added)
+        return self
+    end
+    ---The item IDs the browse list shows, in order: what its last refresh drew.
+    function client:auctionItems()
+        return AuctionHouseFrame.BrowseResultsFrame.ItemList.drawn
+    end
+    ---Opens the AH's filter menu: what the addon added, as { text, title = true } or, for a
+    ---checkbox, { text, checked, click }.
+    function client:auctionFilterMenu()
+        local entries = {}
+        local root = {}
+        function root:CreateTitle(text)
+            entries[#entries + 1] = { text = text, title = true }
+        end
+        function root:CreateCheckbox(text, isSelected, setSelected, data)
+            entries[#entries + 1] = {
+                text = text,
+                checked = isSelected(data),
+                click = function()
+                    setSelected(data)
+                end,
+            }
+        end
+        self.menus.MENU_AUCTION_HOUSE_SEARCH_FILTER(AuctionHouseFrame.SearchBar.FilterButton, root)
+        return entries
+    end
+    ---Clicks the checkbox with this text in the AH's filter menu.
+    function client:toggleAuctionFilter(text)
+        for _, entry in ipairs(self:auctionFilterMenu()) do
+            if entry.text == text and entry.click then
+                entry.click()
+                return self
+            end
+        end
+        error("no filter " .. text)
     end
     ---The gold tint on AH line i, or nil when it has none or it is hidden.
     function client:ahTint(i)

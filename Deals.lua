@@ -111,13 +111,21 @@ local function AddPrice(tooltip, label, price, highest, rgb)
     tooltip:AddDoubleLine(bar .. " " .. label, C_CurrencyInfo.GetCoinTextureString(price), 1, 1, 1, 1, 1, 1)
 end
 
----Adds what is left of buying a recipe at the vendor and selling it on the AH. Without the deposit:
----it comes back with a sale, and the game works it out only for an item in the bags.
+---What is left of buying a recipe at the vendor and selling it on the AH, in copper; negative for a
+---loss. Without the deposit: it comes back with a sale, and the game works it out only for an item
+---in the bags.
+---@param price number copper
+---@param vendorPrice number copper
+---@return number
+function ns.ResaleProfit(price, vendorPrice)
+    return math.floor(price * (100 - AH_CUT) / 100) - vendorPrice
+end
+
 ---@param tooltip GameTooltip
 ---@param price number copper
 ---@param vendorPrice number copper
 local function AddResale(tooltip, price, vendorPrice)
-    local profit = math.floor(price * (100 - AH_CUT) / 100) - vendorPrice
+    local profit = ns.ResaleProfit(price, vendorPrice)
     local color = profit > 0 and PROFIT_COLOR or DEARER_COLOR
     local money = (profit < 0 and "-" or "+") .. C_CurrencyInfo.GetCoinTextureString(math.abs(profit))
     tooltip:AddDoubleLine(L.COMPARE_RESELL, money, color[1], color[2], color[3], color[1], color[2], color[3])
@@ -184,4 +192,5 @@ function ns.HookAuctionHouse()
     if hooked then return end
     hooked = true
     hooksecurefunc(AuctionHouseFrame.BrowseResultsFrame.ItemList.ScrollBox, "Update", TintLines)
+    ns.HookAuctionFilters()
 end

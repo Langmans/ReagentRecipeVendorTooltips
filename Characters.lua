@@ -286,6 +286,22 @@ function ns.KnownByOther(recipeID)
     return #knownBy > 0
 end
 
+---Whether any of the player's characters, this one included, could learn a recipe now: it has the
+---profession and the skill, and does not know the recipe.
+---@param recipeID number
+---@return boolean
+function ns.AnyoneCanLearn(recipeID)
+    local recipe = ns.Data.recipes[recipeID]
+    for _, character in pairs(ns.Characters()) do
+        local profession = character.professions[recipe.skill]
+        local rank = type(profession) == "table" and profession.rank
+        if type(rank) == "number" and rank >= recipe.learnedAt and character.known[recipeID] ~= true then
+            return true
+        end
+    end
+    return false
+end
+
 ---The factions of the player's other characters that have a profession, other than this
 ---character's own: their vendors are worth listing for those characters.
 ---@param skill number the profession's skill line

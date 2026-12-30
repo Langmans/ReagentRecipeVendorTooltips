@@ -29,6 +29,7 @@ Libraries.lua
 Characters.lua
 Vendors.lua
 Deals.lua
+AuctionFilters.lua
 Tooltip.lua
 Route.lua
 Commands.lua

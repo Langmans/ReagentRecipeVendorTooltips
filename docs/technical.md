@@ -41,6 +41,15 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   addons that add columns (CaerdonWardrobe) do not matter. The ScrollBox's
   element data is only the line's index: the list's data provider holds
   indexes and its table builder fills `rowData`.
+- `AuctionFilters.lua` — the recipe filters in the AH's filter menu
+  (`ns.HookAuctionFilters`, with `Menu.ModifyMenu`). The server takes a search
+  text, levels, qualities and categories, nothing about vendor prices or your
+  characters, so a filter selects Blizzard's Recipes category and the rest
+  happens on the results: a hook on the browse frame's `UpdateBrowseResults`
+  removes what does not pass from its `browseResults`, page by page, and asks
+  for the next page. One request at a time, only while the list is visible
+  and the AH's throttle is ready (`AUCTION_HOUSE_THROTTLED_SYSTEM_READY`), and
+  again after `AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED`.
 - `Characters.lua` — what each character knows (`ns.LoadCharacter`,
   `ns.ReadProfessions`, `ns.ScanSpellbook`, `ns.ScanTradeSkill`,
   `ns.Learned`) and the lookups over them (`ns.KnowsSelf`,

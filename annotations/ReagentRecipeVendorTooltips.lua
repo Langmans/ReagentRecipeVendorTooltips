@@ -145,6 +145,46 @@ Auctionator = nil
 ---@field ForEachFrame fun(self: ReagentRecipeVendorTooltipsScrollBox, fn: fun(line: ReagentRecipeVendorTooltipsBrowseLine, index: number))
 ---@field GetView fun(self: ReagentRecipeVendorTooltipsScrollBox): table? nil until the item list's Init
 
+---The AH's browse frame and its item list: the parts AuctionFilters.lua uses.
+---@class ReagentRecipeVendorTooltipsBrowseFrame : Frame
+---@field browseResults ReagentRecipeVendorTooltipsBrowseResult[]
+---@field searchStarted boolean
+---@field ItemList ReagentRecipeVendorTooltipsBrowseList
+---@field UpdateBrowseResults fun(self: ReagentRecipeVendorTooltipsBrowseFrame, added: ReagentRecipeVendorTooltipsBrowseResult[]?)
+
+---@class ReagentRecipeVendorTooltipsBrowseList
+---@field ScrollBox ReagentRecipeVendorTooltipsScrollBox
+---@field SetRefreshCallback fun(self: ReagentRecipeVendorTooltipsBrowseList, callback: fun(lastEntry: number)?)
+---@field RefreshScrollFrame fun(self: ReagentRecipeVendorTooltipsBrowseList)
+
+---@class ReagentRecipeVendorTooltipsSearchBar : Frame
+---@field FilterButton ReagentRecipeVendorTooltipsFilterButton
+---@field UpdateClearFiltersButton fun(self: ReagentRecipeVendorTooltipsSearchBar)
+---@field StartSearch fun(self: ReagentRecipeVendorTooltipsSearchBar)
+
+---@class ReagentRecipeVendorTooltipsFilterButton : Frame
+---@field ClearFiltersButton Button
+---@field Reset fun(self: ReagentRecipeVendorTooltipsFilterButton)
+
+---The AH's categories at the left; a search sends the selected one.
+---@class ReagentRecipeVendorTooltipsCategoriesList
+---@field GetSelectedCategory fun(self: ReagentRecipeVendorTooltipsCategoriesList): number?, number?, number?
+---@field SetSelectedCategory fun(self: ReagentRecipeVendorTooltipsCategoriesList, category: number?, subCategory: number?, subSubCategory: number?)
+
+---@class ReagentRecipeVendorTooltipsAuctionHouseFrame : Frame
+---@field BrowseResultsFrame ReagentRecipeVendorTooltipsBrowseFrame
+---@field SearchBar ReagentRecipeVendorTooltipsSearchBar
+---@field CategoriesList ReagentRecipeVendorTooltipsCategoriesList
+---@field isDisplayingFavorites boolean?
+
+---@type {name: string}[]
+AuctionCategories = {}
+
+---A recipe filter in the AH's filter menu (AuctionFilters.lua).
+---@class ReagentRecipeVendorTooltipsAuctionFilter
+---@field text string
+---@field passes fun(itemID: number, price: number): boolean
+
 ---Where LibItemDB says a creature stands.
 ---@class ReagentRecipeVendorTooltipsNpcPlaces
 ---@field name? string the client's language where LibItemDB has it, else English

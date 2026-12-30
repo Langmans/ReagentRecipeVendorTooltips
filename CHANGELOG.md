@@ -12,6 +12,8 @@
   Auctionator.
 - A recipe's tooltip compares its AH price with its vendor's, a bar for each,
   and says what reselling it on the AH leaves after the 5% cut.
+- Recipe filters in the AH's own filter menu (Forever): cheaper than the
+  vendor, worth reselling, not known yet, one of my characters can learn it.
 - Each recipe's line starts with the icon of the dish it makes.
 - Choose which route addon shows you the way, in the options.
 - Remembers what each of your characters knows. Recipes you know hide until
