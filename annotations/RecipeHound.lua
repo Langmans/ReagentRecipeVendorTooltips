@@ -202,6 +202,7 @@
 ---@field GetSourceCoords fun(self: RecipeHoundSourceSeekDB, kind: string, id: number): table<number, number[][]> { x, y } in percent by area ID; -1, -1 in a dungeon
 ---@field GetUiMapId fun(self: RecipeHoundSourceSeekDB, area: number): number?
 ---@field GetZoneName fun(self: RecipeHoundSourceSeekDB, area: number): string?
+---@field GetItemName fun(self: RecipeHoundSourceSeekDB, itemID: number): string?
 ---@field IsUnconfirmed fun(self: RecipeHoundSourceSeekDB, itemID: number): boolean
 
 ---@class RecipeHoundSeekPrice

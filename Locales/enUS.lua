@@ -40,6 +40,11 @@ ns.Locales.enUS = {
         COMPARE_SAME = "The same price on the AH",
         COMPARE_AH = "Buy on the AH",
         COMPARE_VENDOR = "Buy from the vendor",
+        -- What a recipe costs that is not sold for money. TOKEN_FROM: vendors differ, this is the lowest.
+        -- TOKEN: the amount, its icon and name, how many the player has.
+        TOKEN_PRICE = "Price at the vendor",
+        TOKEN_FROM = "Price at the vendor, from",
+        TOKEN = "%d %s (you have %d)",
         COMPARE_RESELL = "Resell on the AH",
         COMPARE_CUT = "after the %d%% cut",
         -- What crafting an item costs (Craft.lua). CRAFT_COST_COUNT and CRAFT_SELL_COUNT: one craft makes

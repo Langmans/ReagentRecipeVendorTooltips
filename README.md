@@ -198,8 +198,8 @@ creatures than the ones listed.
 
 [SourceSeekDB](https://www.curseforge.com/wow/addons/sourceseekdb) (by Fitzee, optional,
 23 MB) adds to that on WoW: Forever, from Wowhead's Forever data: more vendors per
-recipe, the faction each sells to, limited stock, what a recipe costs, and drops
-for recipes the built-in library has none for. With it you hardly need
+recipe, the faction each sells to, limited stock, what a recipe costs (in money, or in a currency or items, red when
+you have too few), and drops for recipes the built-in library has none for. With it you hardly need
 ProfessionDB and ItemDB there. Drops it saw only once or twice are left out when
 there are better ones.
 

@@ -50,7 +50,9 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   every recipe outside the addon's own Cooking data: it adds vendors with a known
   price and a place, and fills in faction and limited stock. Of the 232 Cooking
   sales in `Data/Forever/Cooking.lua` it has 231, 225 with the same stock.
-  `ns.SeekPrice` is the last vendor price asked for; recipes that cost tokens have none.
+  `ns.SeekPrice` is the last vendor price asked for; for a
+  recipe no vendor sells for money, `ns.AddTokenPrice` shows the currencies or items
+  it costs, the lowest where vendors differ. The client names the currencies.
 - `Sources.lua` — where a recipe item without a vendor comes from
   (`ns.AddSourceLines`), made once per item. On Forever from
   LibForeverProfessions, else SourceSeekDB (seen three times or more, unless there

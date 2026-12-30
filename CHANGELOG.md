@@ -44,7 +44,8 @@
   LibForeverProfessions is built in. A recipe item no vendor sells says where it
   comes from, with the drop chance.
 - With SourceSeekDB installed (optional, Forever): more vendors, their faction,
-  limited stock and prices, and drops for more recipes.
+  limited stock and prices, also in a currency or items, and drops for more
+  recipes.
 - On Classic Era a recipe item no vendor sells says where it comes from as well:
   creatures, chests and bosses with their chance, with ProfessionDB and ItemDB.
 - Reagents vendors sell without a stock limit, such as Fine Thread, show

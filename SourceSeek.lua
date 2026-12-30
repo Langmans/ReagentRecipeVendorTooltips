@@ -102,3 +102,89 @@ function ns.SeekPrice(itemID)
     end
     return prices[itemID] or nil, unlimited[itemID]
 end
+
+local TITLE_COLOR = { 1, 0.82, 0 }
+local ENOUGH_COLOR = { 1, 1, 1 }
+local SHORT_COLOR = { 1, 0.48, 0.44 }
+
+---One part of a price: "45 (icon) Name (you have 12)". Nil when nobody knows its name.
+---@param name string?
+---@param icon number?
+---@param amount number
+---@param owned number
+---@return string?
+local function Token(name, icon, amount, owned)
+    if not name then return nil end
+    return ns.Format("TOKEN", amount, icon and ("|T%d:0|t %s"):format(icon, name) or name, owned)
+end
+
+---A price in tokens as text, and whether the player has them all. Nil when a part has no name.
+---@param seek RecipeHoundSourceSeekDB
+---@param price RecipeHoundSeekPrice
+---@return string?
+---@return boolean enough
+local function TokenText(seek, price)
+    ---@type string[]
+    local parts = {}
+    local enough = true
+    for _, cost in ipairs(price.currencies) do
+        local info = C_CurrencyInfo.GetCurrencyInfo(cost[1])
+        local part = info and Token(info.name, info.iconFileID, cost[2], info.quantity)
+        if not info or not part then return nil, false end
+        parts[#parts + 1] = part
+        if info.quantity < cost[2] then enough = false end
+    end
+    for _, cost in ipairs(price.items) do
+        local owned = C_Item.GetItemCount(cost[1])
+        local part = Token(seek:GetItemName(cost[1]), C_Item.GetItemIconByID(cost[1]), cost[2], owned)
+        if not part then return nil, false end
+        parts[#parts + 1] = part
+        if owned < cost[2] then enough = false end
+    end
+    return table.concat(parts, " + "), enough
+end
+
+---The first amount of a price in tokens, to compare vendors by: they ask the same token for an item.
+---@param price RecipeHoundSeekPrice
+---@return number?
+local function TokenAmount(price)
+    local cost = price.currencies[1] or price.items[1]
+    return cost and cost[2]
+end
+
+---Adds what a recipe item costs when no vendor sells it for money: currencies or other items, red
+---when the player has too few.
+---@param tooltip GameTooltip
+---@param itemID number
+function ns.AddTokenPrice(tooltip, itemID)
+    local seek = ns.SourceSeek()
+    if not seek or not ns.db.recipeItems or not ns.IsRecipeItem(itemID) or ns.VendorPrice(itemID) then return end
+    ---@type RecipeHoundSeekPrice?, number?
+    local cheapest, lowest
+    local differ = false
+    for _, id in ipairs(seek:GetVendors(itemID)) do
+        local price = seek:GetVendorPrice(itemID, id)
+        local amount = price and TokenAmount(price)
+        if amount then
+            if lowest and amount ~= lowest then differ = true end
+            if not lowest or amount < lowest then
+                cheapest, lowest = price, amount
+            end
+        end
+    end
+    if not cheapest then return end
+    local text, enough = TokenText(seek, cheapest)
+    if not text then return end
+    local color = enough and ENOUGH_COLOR or SHORT_COLOR
+    tooltip:AddDoubleLine(
+        differ and ns.L.TOKEN_FROM or ns.L.TOKEN_PRICE,
+        text,
+        TITLE_COLOR[1],
+        TITLE_COLOR[2],
+        TITLE_COLOR[3],
+        color[1],
+        color[2],
+        color[3]
+    )
+    tooltip:Show()
+end

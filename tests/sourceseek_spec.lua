@@ -45,6 +45,9 @@ describe("SourceSeekDB", function()
         function seek:GetZoneName(area)
             return area == 1581 and "The Deadmines" or nil
         end
+        function seek:GetItemName(itemID)
+            return itemID == 600 and "Fur Patch" or nil
+        end
         function seek:IsUnconfirmed(itemID)
             return data.unconfirmed ~= nil and data.unconfirmed[itemID] ~= nil
         end
@@ -144,6 +147,55 @@ describe("SourceSeekDB", function()
             client.ns.VendorPrice(500)
             client.ns.VendorSold(500)
             assert.equal(asked, SourceSeekDB.asked)
+        end)
+    end)
+
+    describe("a price in tokens", function()
+        local WRIT = { name = "Writ", iconFileID = 77, quantity = 50 }
+
+        local function hover(prices, writ, setup)
+            local client = login({ prices = { [951] = prices } }, { currencies = { [3402] = writ } })
+            if setup then setup(client) end
+            return client:hover(951)
+        end
+
+        it("is in the recipe item's tooltip, with how many you have", function()
+            local lines = hover({ [70] = price(0, { currencies = { { 3402, 45 } } }) }, WRIT)
+            assert.equal("Price at the vendor | 45 |T77:0|t Writ (you have 50)", lines[2])
+        end)
+
+        it("can be items, by the name and icon known", function()
+            local lines = hover({ [70] = price(0, { items = { { 600, 6 } } }) }, nil, function(client)
+                client.bags[600], client.icons[600] = 2, 88
+            end)
+            assert.equal("Price at the vendor | 6 |T88:0|t Fur Patch (you have 2)", lines[2])
+        end)
+
+        it("can be several things at once", function()
+            local both = price(0, { currencies = { { 3402, 45 } }, items = { { 600, 1 } } })
+            local lines = hover({ [70] = both }, WRIT)
+            assert.equal("Price at the vendor | 45 |T77:0|t Writ (you have 50) + 1 Fur Patch (you have 0)", lines[2])
+        end)
+
+        it("is the lowest when vendors differ, and says so", function()
+            local lines = hover({
+                [50] = price(0, { currencies = { { 3402, 60 } } }),
+                [70] = price(0, { currencies = { { 3402, 15 } } }),
+            }, WRIT)
+            assert.equal("Price at the vendor, from | 15 |T77:0|t Writ (you have 50)", lines[2])
+        end)
+
+        it("is left out when the client does not know the currency, or a vendor takes money", function()
+            local tokens = price(0, { currencies = { { 3402, 45 } } })
+            assert.falsy(HasLine(hover({ [70] = tokens }), "Price at the vendor"))
+            assert.falsy(HasLine(hover({ [50] = price(100), [70] = tokens }, WRIT), "Price at the vendor"))
+        end)
+
+        it("follows the setting for a recipe's own tooltip", function()
+            local lines = hover({ [70] = price(0, { currencies = { { 3402, 45 } } }) }, WRIT, function(client)
+                client.ns.db.recipeItems = false
+            end)
+            assert.falsy(HasLine(lines, "Price at the vendor"))
         end)
     end)
 

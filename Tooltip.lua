@@ -253,6 +253,7 @@ end
 ---@param itemID number
 local function AddLines(tooltip, itemID)
     ns.AddPriceComparison(tooltip, itemID)
+    ns.AddTokenPrice(tooltip, itemID)
     local more = ns.AddCraftLines(tooltip, itemID)
     -- The vendor block has the hint about Shift; without the block it stands on its own.
     if not ns.AddVendorLines(tooltip, itemID, more) and more then

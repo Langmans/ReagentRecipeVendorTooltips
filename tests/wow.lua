@@ -795,6 +795,10 @@ function NewClient(opts)
             end,
         }
     end
+    -- opts.currencies: what the client says of a currency, by its ID; nothing without it.
+    C_CurrencyInfo.GetCurrencyInfo = function(id)
+        return opts.currencies and opts.currencies[id]
+    end
     MAP_PIN_HYPERLINK = opts.mapPinText
 
     -- MoveFast (opts.moveFast): the parts the addon uses. Its router plans to the dest point
