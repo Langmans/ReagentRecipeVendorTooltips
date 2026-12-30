@@ -24,8 +24,11 @@ the parts you set to show only with Shift.
 > addon knows Cooking. With ProfessionDB it knows the vendor recipes of every
 > profession, Alchemy to Tailoring; with ItemDB as well, it shows where those
 > vendors stand, with distance and coordinates.
+> On WoW: Forever, add
+> [LibForeverProfessions](https://www.curseforge.com/wow/addons/libforeverprofessions):
+> more vendors, and where recipes come from that no vendor sells.
 
-![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand.](media/optional-addons.svg)
+![On its own: Cooking. With ProfessionDB: every profession, vendors by name. With ItemDB too: where those vendors stand. With LibForeverProfessions: more of WoW: Forever's vendors, and where a recipe without a vendor comes from, such as Caverndeep Ambusher in Gnomeregan, 3.4%.](media/optional-addons.svg)
 
 - **Distance** is as the crow flies, in yards, from where you stand to the
   vendor's nearest spawn point. Vendors on another continent, or anywhere while
@@ -81,8 +84,8 @@ Forever):
 Tick more than one and a recipe has to pass them all. A filter picks the AH's
 **Recipes** category, so the server sends recipes alone, and the addon fetches
 the pages that are left by itself; the list fills up while it does. Recipes
-without a vendor come from ProfessionDB: without that addon the filters know
-only what vendors sell. For what a character already knows of them, open its
+without a vendor come from ProfessionDB and LibForeverProfessions: without
+either the filters know only what vendors sell. For what a character already knows of them, open its
 profession window once. The filters are off again after a `/reload`,
 and the red cross on the Filter button clears them.
 
@@ -137,6 +140,14 @@ recipes from 76 vendors. The other professions' vendor recipes come from two
 optional addons: **ProfessionDB** (LibProfessionDB-1.0) for the recipes, their
 reagents and who sells them, and **ItemDB** (LibItemDB-1.0) for where those
 vendors stand. Without ItemDB those vendors are listed by name only.
+
+On WoW: Forever a third one, **LibForeverProfessions**, fills the gaps: recipes
+the other two have no vendor with a place for, with their reagents. The tooltip
+of a recipe item that no vendor sells then says **Where it comes from**:
+creatures with their drop chance, dungeons, chests, quests, the likeliest
+first. Its data is rebuilt daily from what players see, so keep it up to date
+as an addon of its own. It does not say which faction a vendor belongs to: one
+that ItemDB does not know either is listed as if it sells to everyone.
 
 ## Settings
 

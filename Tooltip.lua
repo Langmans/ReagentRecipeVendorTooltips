@@ -254,6 +254,7 @@ local function OnItemData(tooltip, data)
     if type(itemID) ~= "number" then return end
     ns.AddPriceComparison(tooltip, itemID)
     ns.AddVendorLines(tooltip, itemID)
+    ns.AddSourceLines(tooltip, itemID)
 end
 
 ---OnTooltipSetItem, for clients without TooltipDataProcessor.
@@ -264,6 +265,7 @@ local function OnTooltipSetItem(tooltip)
     if not itemID then return end
     ns.AddPriceComparison(tooltip, itemID)
     ns.AddVendorLines(tooltip, itemID)
+    ns.AddSourceLines(tooltip, itemID)
 end
 
 ---@param tooltip GameTooltip

@@ -5,7 +5,7 @@
 ## Author: Langmans
 ## Version: 1.0.0
 ## SavedVariables: ReagentRecipeVendorTooltipsDB
-## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
+## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, ShortestPathForever, Pathlab, Polestar, MoveFast, TomTom, _DebugLog
 ## IconTexture: Interface\Icons\INV_Misc_Food_15
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/ReagentRecipeVendorTooltips
@@ -30,6 +30,7 @@ Characters.lua
 Vendors.lua
 Deals.lua
 AuctionFilters.lua
+Sources.lua
 Tooltip.lua
 Route.lua
 Commands.lua

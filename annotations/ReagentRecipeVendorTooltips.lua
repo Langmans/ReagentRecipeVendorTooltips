@@ -74,10 +74,10 @@
 ---@class ReagentRecipeVendorTooltipsData
 ---@field recipes table<number, ReagentRecipeVendorTooltipsRecipe> by recipe spell ID
 ---@field npcs table<number, ReagentRecipeVendorTooltipsNPC> by NPC ID
----@field others table<number, ReagentRecipeVendorTooltipsOtherRecipe> the recipes with an item that are not in recipes, by recipe spell ID; from LibProfessionDB
+---@field others table<number, ReagentRecipeVendorTooltipsOtherRecipe> the recipes with an item that are not in recipes, by recipe spell ID; from the libraries
 
----A recipe with a recipe item and no vendor to send the player to, mostly a drop: only the auction
----house's filters know it.
+---A recipe with a recipe item and no vendor to send the player to, mostly a drop: for the auction
+---house's filters and the recipe item's own tooltip.
 ---@class ReagentRecipeVendorTooltipsOtherRecipe
 ---@field skill number the profession's skill line
 ---@field learnedAt number the skill it is learned at
@@ -113,6 +113,38 @@
 ---@field Iterate fun(self: ReagentRecipeVendorTooltipsProfessionDB, profId?: number): (fun(): number, number, ReagentRecipeVendorTooltipsProfessionRecipe)
 ---@field GetName fun(self: ReagentRecipeVendorTooltipsProfessionDB, profId: number, recipeId: number): string?
 ---@field GetRecipeItem fun(self: ReagentRecipeVendorTooltipsProfessionDB, spellID: number): number?, boolean
+---@field IsHiddenRecipe? fun(self: ReagentRecipeVendorTooltipsProfessionDB, spellID: number): boolean MINOR 9 and later
+
+---The parts of LibForeverProfessions-1.0 Libraries.lua and Sources.lua use.
+---@class ReagentRecipeVendorTooltipsForeverProfessions
+---@field GetProfessions fun(self: ReagentRecipeVendorTooltipsForeverProfessions): ReagentRecipeVendorTooltipsForeverProfession[]
+---@field GetRecipeTaughtBy fun(self: ReagentRecipeVendorTooltipsForeverProfessions, itemID: number): ReagentRecipeVendorTooltipsForeverRecipe?
+---@field GetRecipeSources fun(self: ReagentRecipeVendorTooltipsForeverProfessions, recipe: ReagentRecipeVendorTooltipsForeverRecipe): ReagentRecipeVendorTooltipsForeverSource[]
+---@field GetNPC fun(self: ReagentRecipeVendorTooltipsForeverProfessions, npcID: number): string?, number?, number?, number? name, uiMapID, x and y (0 to 1)
+---@field GetInstanceName fun(self: ReagentRecipeVendorTooltipsForeverProfessions, instance: table): string
+---@field IterateReagents fun(self: ReagentRecipeVendorTooltipsForeverProfessions, recipe: ReagentRecipeVendorTooltipsForeverRecipe): (fun(): number?, number?)
+
+---@class ReagentRecipeVendorTooltipsForeverProfession
+---@field id number the skill line
+---@field recipes ReagentRecipeVendorTooltipsForeverRecipe[]
+
+---@class ReagentRecipeVendorTooltipsForeverRecipe
+---@field spell number
+---@field name string English
+---@field skill number the skill it is learned at
+---@field item? number what it makes
+---@field recipeItem? number the item that teaches it
+
+---Where a recipe is learned; which fields it has depends on its kind.
+---@class ReagentRecipeVendorTooltipsForeverSource
+---@field kind "trainer"|"auto"|"vendor"|"quest"|"drop"|"object"|"world"|"instance"
+---@field name? string English
+---@field npc? number
+---@field place? {uiMap: number, x: number?, y: number?} x and y from 0 to 1
+---@field instance? table
+---@field chance? number percent
+---@field count? number how many creatures drop it, for "world"
+---@field loot? "shared"|"trash" for "instance"
 
 ---A recipe in LibProfessionDB.
 ---@class ReagentRecipeVendorTooltipsProfessionRecipe

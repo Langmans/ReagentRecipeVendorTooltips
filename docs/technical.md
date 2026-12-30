@@ -18,7 +18,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   `ns.VISIBILITY_SETTINGS`, `ns.Visible`), `ns.Print`, `ns.SpellName`.
 - `Debug.lua` — with _DebugLog installed, a log in a tab of its own under
   `/dl` (`ns.Log`).
-- `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {} }`.
+- `Data.lua` — creates `ns.Data = { recipes = {}, npcs = {}, others = {} }`.
 - `Data\Forever\Cooking.lua`, `Data\Era\Cooking.lua` — generated, see below.
   One file per profession, one folder per client.
 - `Libraries.lua` — the professions without data of their own, from
@@ -32,6 +32,13 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   are separate, optional addons (`## OptionalDeps`, so they load first when
   installed; CurseForge `optional-dependencies` in `.pkgmeta`); they have no
   public repository to embed from.
+  [LibForeverProfessions-1.0](https://github.com/Danpiel/LibForeverProfessions)
+  (WoW: Forever only, `ns.ForeverProfessions`) goes last and only fills in
+  recipes that have no vendor with a place yet; it never changes a recipe the
+  other two gave. A vendor's place is ItemDB's, else the library's own; its
+  faction is only in ItemDB. The library could be embedded (MIT), but is an
+  optional addon as well: its data is rebuilt three times a day, and an
+  embedded copy would be as old as this addon's last release.
 - `Deals.lua` — recipe items' AH price next to their vendor's
   (`ns.VendorPrice`, `ns.AuctionPrice`). The tooltip compares the two
   (`ns.AddPriceComparison`): the bars are inline textures in the line's text,
@@ -52,9 +59,12 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   again after `AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED`. An addon that sorts
   the list out too (DeltaSim) puts its own table in `browseResults` later on:
   a hook on the list's `DirtyScrollFrame` filters that one as well.
-  The recipes LibProfessionDB has an item for but no vendor the addon can
+  The recipes the libraries have an item for but no vendor the addon can
   place are in `ns.Data.others` (skill, level, item, and `sold` when it does
-  name a vendor); only the filters and the known-recipe scans read them.
+  name a vendor); the filters, the known-recipe scans and `Sources.lua` read them.
+- `Sources.lua` — "Where it comes from" in the tooltip of a recipe item no
+  vendor sells (`ns.AddSourceLines`), from LibForeverProfessions'
+  `GetRecipeSources`; the lines are made once per item.
 - `InGame\AuctionCheck.lua` — checks in the running game, not in a release (the
   .toc names it between `#@debug@` lines). `/rrvt check` on the AH's Buy tab
   goes through the filters, the gold lines and the tooltips, about a minute,

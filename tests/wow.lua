@@ -162,6 +162,88 @@ function FakeItemDB(oldBuyPrice, auctionPrices)
     return lib
 end
 
+-- LibForeverProfessions-1.0, its functions answering as the real library's do. Alchemy 201 (item
+-- 951) is sold by NPC 50 in Elwynn Forest and by NPC 51, which has no place; 203 (item 953) comes from everything
+-- but a vendor; 204 (item 954) is sold by 51 alone; 205 has no recipe item; 206 (item 956) comes
+-- from nowhere known; 200 is ProfessionDB's too; Cooking 199 (item 952) is sold by 50.
+function FakeForeverProfessions()
+    local deadmines = { key = "deadmines", map = 36, name = "Deadmines" }
+    local npcs = { [50] = { "Forever Brewer", 1429, 0.5, 0.25 }, [51] = { "Lost Brewer" } }
+    local function vendor(id)
+        return { kind = "vendor", npc = id, name = npcs[id][1] }
+    end
+    local alchemy = {
+        id = 171,
+        name = "Alchemy",
+        recipes = {
+            { spell = 200, name = "Fiery Tonic", skill = 15, recipeItem = 950, reagents = { 500, 2 } },
+            {
+                spell = 201,
+                name = "Trainer Tonic",
+                skill = 5,
+                item = 961,
+                recipeItem = 951,
+                reagents = { 510, 1, 500, 3 },
+            },
+            { spell = 203, name = "Dropped Tonic", skill = 20, recipeItem = 953, reagents = { 500, 1 } },
+            { spell = 204, name = "Lost Tonic", skill = 25, recipeItem = 954, reagents = { 500, 1 } },
+            { spell = 205, name = "Taught Tonic", skill = 1, trainer = 10, reagents = { 500, 1 } },
+            { spell = 206, name = "Riddle Tonic", skill = 30, recipeItem = 956, reagents = { 500, 1 } },
+        },
+    }
+    local cooking = {
+        id = 185,
+        name = "Cooking",
+        recipes = { { spell = 199, name = "Lib Stew", skill = 1, recipeItem = 952, reagents = { 500, 1 } } },
+    }
+    local sources = {
+        [199] = { vendor(50) },
+        [200] = { vendor(50) },
+        [201] = { { kind = "trainer", cost = 10, trainers = {} }, vendor(50), vendor(51) },
+        [203] = {
+            { kind = "drop", npc = 60, name = "Edwin", instance = deadmines, chance = 12.5 },
+            { kind = "drop", npc = 61, name = "Bandit", place = { uiMap = 1429, x = 0.1, y = 0.2 }, chance = 0.8 },
+            { kind = "object", object = 62, name = "Old Chest" },
+            { kind = "quest", quest = 63, name = "A Bitter Brew" },
+            { kind = "world", count = 40 },
+            { kind = "instance", instance = deadmines, loot = "shared" },
+            { kind = "instance", instance = deadmines, loot = "trash" },
+        },
+        [204] = { { kind = "trainer", cost = 10, trainers = {} }, vendor(51) },
+        [205] = { { kind = "trainer", cost = 10, trainers = {} } },
+        [206] = {},
+    }
+    local lib = { asked = 0 }
+    function lib:GetProfessions()
+        return { alchemy, cooking }
+    end
+    function lib:GetRecipeTaughtBy(itemID)
+        for _, profession in ipairs(self:GetProfessions()) do
+            for _, recipe in ipairs(profession.recipes) do
+                if recipe.recipeItem == itemID then return recipe, profession end
+            end
+        end
+    end
+    function lib:GetRecipeSources(recipe)
+        self.asked = self.asked + 1
+        return sources[recipe.spell]
+    end
+    function lib:GetNPC(id)
+        if npcs[id] then return unpack(npcs[id]) end
+    end
+    function lib:GetInstanceName(instance)
+        return instance.name
+    end
+    function lib:IterateReagents(recipe)
+        local i = -1
+        return function()
+            i = i + 2
+            return recipe.reagents[i], recipe.reagents[i + 1]
+        end
+    end
+    return lib
+end
+
 -- The professions' names in the client's language (enUS here), by skill line.
 PROFESSION_NAMES = { [185] = "Cooking", [171] = "Alchemy", [129] = "First Aid" }
 
@@ -757,8 +839,9 @@ function NewClient(opts)
     end
     client.ns = ns
 
-    -- The two libraries the other professions come from, faked through LibStub: opts.professionDB
-    -- and opts.itemDB. LibStub outlives a client, so every client sets or clears both.
+    -- The libraries the other professions come from, faked through LibStub: opts.professionDB,
+    -- opts.itemDB and opts.foreverDB. LibStub outlives a client, so every client sets or clears all.
+    LibStub.libs["LibForeverProfessions-1.0"] = opts.foreverDB and FakeForeverProfessions() or nil
     LibStub.libs["LibProfessionDB-1.0"] = opts.professionDB and FakeProfessionDB(opts.onlyHiddenSellers) or nil
     LibStub.libs["LibItemDB-1.0"] = opts.itemDB and FakeItemDB(opts.oldBuyPrice, opts.itemDBPrices) or nil
 

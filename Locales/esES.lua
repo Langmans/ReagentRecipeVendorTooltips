@@ -86,6 +86,11 @@ ns.Locales.esES = {
         FILTER_UNKNOWN = "Aún no conocida",
         FILTER_LEARN = "Uno de mis personajes puede aprenderla",
         FILTER_DROP = "Botín y otras sin vendedor",
+        SOURCE_HEADER = "De dónde sale",
+        SOURCE_QUEST = "Misión: %s",
+        SOURCE_WORLD = "%d criaturas distintas",
+        SOURCE_SHARED = "Botín común de los jefes",
+        SOURCE_TRASH = "Botín de otros enemigos",
         DEALS_STATUS = "Recetas baratas en la casa de subastas %s: hasta el %d%% del precio del vendedor + %d de plata.",
         DEALS_ON = "Las recetas baratas tienen una línea dorada en la subasta; la descripción de una receta "
             .. "compara la subasta con su vendedor.",

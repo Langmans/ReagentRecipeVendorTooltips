@@ -55,7 +55,7 @@ describe("the .toc files", function()
 
     it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
         local meta, files = read("ReagentRecipeVendorTooltips_Forever.toc")
-        local deps = "## OptionalDeps: ProfessionDB, ItemDB, ShortestPathForever, Pathlab, Polestar, MoveFast, "
+        local deps = "## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, ShortestPathForever, Pathlab, Polestar, MoveFast, "
             .. "TomTom, _DebugLog"
         assert.truthy(Contains(meta, deps))
         for _, line in ipairs(meta) do

@@ -14,7 +14,8 @@
   and says what reselling it on the AH leaves after the 5% cut.
 - Recipe filters in the AH's own filter menu (Forever): cheaper than the
   vendor, worth reselling, not known yet, one of my characters can learn it,
-  drops and others without a vendor (with ProfessionDB).
+  drops and others without a vendor (with ProfessionDB or
+  LibForeverProfessions).
 - Each recipe's line starts with the icon of the dish it makes.
 - Choose which route addon shows you the way, in the options.
 - Remembers what each of your characters knows. Recipes you know hide until
@@ -36,6 +37,9 @@
   recipes from 76 vendors, from Wowhead's Classic Era database.
 - The other professions' vendor recipes, with ProfessionDB and ItemDB
   installed (optional, recommended).
+- With LibForeverProfessions installed too (optional, Forever): more vendor
+  recipes, and a recipe item no vendor sells says where it comes from, with
+  the drop chance.
 - Reagents vendors sell without a stock limit, such as Fine Thread, show
   their block only with Shift (`/rrvt vendorsold`; needs ItemDB).
 - English, German, French, Spanish, Korean and Russian.

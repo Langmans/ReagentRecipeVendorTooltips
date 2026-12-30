@@ -15,10 +15,12 @@ externals:
 
 # ProfessionDB and ItemDB (LibProfessionDB-1.0, LibItemDB-1.0) have no public repository to fetch
 # from, so they are separate addons: the .toc's OptionalDeps, and on CurseForge these slugs. Without
-# them the addon has Cooking only (its own data); ItemDB alone is about 190 MB.
+# them the addon has Cooking only (its own data); ItemDB alone is about 190 MB. LibForeverProfessions is
+# not embedded either: as an addon of its own it brings its new data the day it is released.
 optional-dependencies:
   - libprofessiondb
   - libitemdb
+  - libforeverprofessions
 
 # Release notes come from this file instead of the commit log, so commit
 # bodies and trailers stay out of the CurseForge page.

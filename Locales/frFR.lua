@@ -86,6 +86,11 @@ ns.Locales.frFR = {
         FILTER_UNKNOWN = "Pas encore connue",
         FILTER_LEARN = "Un de mes personnages peut l'apprendre",
         FILTER_DROP = "Butin et autres sans vendeur",
+        SOURCE_HEADER = "D'où elle vient",
+        SOURCE_QUEST = "Quête : %s",
+        SOURCE_WORLD = "%d créatures différentes",
+        SOURCE_SHARED = "Butin commun des boss",
+        SOURCE_TRASH = "Butin des autres ennemis",
         DEALS_STATUS = "Recettes bon marché à l'HV %s : jusqu'à %d%% du prix du vendeur + %d argent.",
         DEALS_ON = "Les recettes bon marché ont une ligne dorée à l'HV ; l'infobulle d'une recette compare "
             .. "l'HV à son vendeur.",

@@ -154,7 +154,7 @@ local zoneNames = {}
 
 ---@param mapID number
 ---@return string?
-local function ZoneName(mapID)
+function ns.ZoneName(mapID)
     local name = zoneNames[mapID]
     if name == nil then
         local info = C_Map.GetMapInfo(mapID)
@@ -237,7 +237,7 @@ function ns.VendorsFor(recipeID, player, expanded)
             vendors[#vendors + 1] = {
                 npcID = sale.npc,
                 name = npc.name,
-                zone = spawn and ZoneName(spawn.mapID),
+                zone = spawn and ns.ZoneName(spawn.mapID),
                 mapID = spawn and spawn.mapID,
                 mapX = spawn and spawn.mapX,
                 mapY = spawn and spawn.mapY,

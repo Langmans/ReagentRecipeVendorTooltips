@@ -49,6 +49,13 @@ ns.Locales.enUS = {
         FILTER_UNKNOWN = "Not known yet",
         FILTER_LEARN = "One of my characters can learn it",
         FILTER_DROP = "Drops and others without a vendor",
+        -- Where a recipe item without a vendor comes from (Sources.lua): a quest's title, how many
+        -- creatures drop it, and a dungeon's or raid's shared boss loot and its other enemies.
+        SOURCE_HEADER = "Where it comes from",
+        SOURCE_QUEST = "Quest: %s",
+        SOURCE_WORLD = "%d different creatures",
+        SOURCE_SHARED = "Shared by the bosses",
+        SOURCE_TRASH = "Dropped by other enemies",
 
         -- Getting there (Route.lua). PIN_LINE: a vendor, its map pin link, its place.
         MAP_PIN = "Map Pin Location",

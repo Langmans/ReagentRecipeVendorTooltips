@@ -86,6 +86,11 @@ ns.Locales.deDE = {
         FILTER_UNKNOWN = "Noch nicht bekannt",
         FILTER_LEARN = "Einer meiner Charaktere kann es lernen",
         FILTER_DROP = "Beute und anderes ohne Händler",
+        SOURCE_HEADER = "Woher es kommt",
+        SOURCE_QUEST = "Quest: %s",
+        SOURCE_WORLD = "%d verschiedene Kreaturen",
+        SOURCE_SHARED = "Gemeinsame Beute der Bosse",
+        SOURCE_TRASH = "Beute anderer Gegner",
         DEALS_STATUS = "Günstige Rezepte im AH %s: bis zu %d%% des Händlerpreises + %d Silber.",
         DEALS_ON = "Günstige Rezepte bekommen eine goldene Zeile im AH; der Tooltip eines Rezepts vergleicht "
             .. "das AH mit dem Händler.",
