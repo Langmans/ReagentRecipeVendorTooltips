@@ -264,4 +264,4 @@ character can learn now and does not know yet, from the same ProfessionDB and It
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The libraries it brings keep [their own](https://github.com/Langmans/RecipeHound/blob/main/Licenses/README.md).
