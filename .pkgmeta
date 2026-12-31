@@ -19,7 +19,7 @@ externals:
     tag: 3
   Libs/LibForeverProfessions:
     url: https://github.com/Danpiel/LibForeverProfessions.git
-    tag: v2026.12.30.2
+    tag: v2026.12.31.2
 
 # ProfessionDB and ItemDB (LibProfessionDB-1.0, LibItemDB-1.0) have no public repository to fetch
 # from, so they are separate addons: the .toc's OptionalDeps, and on CurseForge these slugs. Without
