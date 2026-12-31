@@ -538,6 +538,15 @@ function NewClient(opts)
     function Region:SetPoint(...)
         self.points[#self.points + 1] = { ... }
     end
+    function Region:SetWidth(width)
+        self.width = width
+    end
+    function Region:SetHeight(height)
+        self.height = height
+    end
+    function Region:SetScrollChild(child)
+        self.scrollChild = child
+    end
     local function newRegion(fields)
         fields = fields or { shown = true }
         fields.points = {}

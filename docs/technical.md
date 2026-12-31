@@ -142,7 +142,8 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
 - `Bindings.xml` — the route key binding. The client loads it from the addon
   folder by itself; it is not in the `.toc`.
 - `Options.lua` — the panel (`ns.OpenOptions`): version, author, license and
-  website from the .toc, the recipe checkbox, the matrix and the slider.
+  website from the .toc, the checkboxes, the matrix, the sliders and the route
+  addon. All of it sits in a scroll frame as high as what is on the page.
 - `annotations\` — editor-only types (`---@meta`). Not in the `.toc`;
   `.wowluarc.json` gives the folder to WoW Lua LS as a library, and `.pkgmeta`
   leaves it out of the zip.

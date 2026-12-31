@@ -23,6 +23,44 @@ describe("the options panel", function()
         assert.equal("With Shift: up to 7 vendors per recipe", client.ns.MaxSlider.Text.text)
     end)
 
+    it("everything on the page scrolls: only the scroll frame sits on the panel itself", function()
+        local client = NewClient():login()
+        local panel = client.ns.OptionsPanel
+        local onPanel, onContent = {}, 0
+        for _, frame in ipairs(client.frames) do
+            if frame.parent == panel then onPanel[#onPanel + 1] = frame end
+            if frame.parent == client.ns.OptionsScroll.scrollChild then onContent = onContent + 1 end
+        end
+        assert.equal(1, #onPanel)
+        assert.equal(client.ns.OptionsScroll, onPanel[1])
+        assert.equal("ScrollFrame", onPanel[1].kind)
+        assert.is_true(onContent > 30, "the matrix alone has 27 buttons")
+    end)
+
+    it("the scrolled page is as wide as the window and as high as what is on it", function()
+        local client = NewClient():login()
+        local scroll = client.ns.OptionsScroll
+        local content, last = scroll.scrollChild, client.ns.DealSilverSlider
+        client.ns.OptionsPanel.OnRefresh()
+        local before = content.height
+        assert.is_true(before > 0, "not laid out yet: the height it starts with")
+        content.GetTop = function()
+            return 900
+        end
+        last.GetBottom = function()
+            return 100
+        end
+        client.ns.OptionsPanel.OnRefresh()
+        assert.equal(832, content.height, "room under the last slider for its labels")
+        -- A narrower window wraps the texts onto more lines.
+        last.GetBottom = function()
+            return 60
+        end
+        scroll.scripts.OnSizeChanged(scroll, 512, 300)
+        assert.equal(512, content.width)
+        assert.equal(872, content.height)
+    end)
+
     it("a click in the matrix sets the visibility and moves the dot", function()
         local client = NewClient():login()
         local row = client.ns.MatrixButtons.knownBy

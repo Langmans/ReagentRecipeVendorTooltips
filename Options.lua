@@ -9,6 +9,7 @@ local ADDON_NAME, ns = ...
 --     and sliders for /recipe dealpercent and dealsilver.
 -- Everything is filled from ns.db every time the panel is shown, so a change made with /recipe in
 -- the meantime shows up; a click writes straight to ns.db.
+-- The whole page scrolls: the settings window neither scrolls nor clips a page that is too high.
 -- Registered through the Settings API, which every targeted flavor has.
 
 local L = ns.L
@@ -16,18 +17,32 @@ local L = ns.L
 local panel = CreateFrame("Frame")
 ns.OptionsPanel = panel
 
+-- Everything is laid out on `content`, the scroll child. Its width follows the scroll frame, whose
+-- size the settings window decides, and its height what is on it (FitContent); this size only holds
+-- until then. UIPanelScrollFrameTemplate puts its scroll bar just outside the frame's right edge,
+-- hence the room on the right.
+local CONTENT_WIDTH, CONTENT_HEIGHT = 600, 800
+local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
+scroll:SetPoint("TOPLEFT", 0, -4)
+scroll:SetPoint("BOTTOMRIGHT", -28, 4)
+local content = CreateFrame("Frame", nil, scroll)
+content:SetWidth(CONTENT_WIDTH)
+content:SetHeight(CONTENT_HEIGHT)
+scroll:SetScrollChild(content)
+ns.OptionsScroll = scroll
+
 -- Where UICheckButtonTemplate's label starts, from the box's left edge (the box is 32 wide).
 local CHECKBOX_LABEL_X = 30
 
----Stretches a text anchored at its top left to 16 pixels from the panel's right edge, so it
+---Stretches a text anchored at its top left to 16 pixels from the content's right edge, so it
 ---wraps there.
 ---@param fontString FontString
 local function toRightEdge(fontString)
-    fontString:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
+    fontString:SetPoint("RIGHT", content, "RIGHT", -16, 0)
     fontString:SetJustifyH("LEFT")
 end
 
-local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+local title = content:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 title:SetPoint("TOPLEFT", 16, -16)
 title:SetText(L.OPTIONS_TITLE)
 
@@ -41,7 +56,7 @@ local function Metadata(key)
     return GetMetadata(ADDON_NAME, key)
 end
 
-local about = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+local about = content:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
 about:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
 about:SetText(
     ns.Format("OPTION_ABOUT", Metadata("Version") or "?", Metadata("Author") or "?", Metadata("X-License") or "?")
@@ -51,10 +66,10 @@ local below = about
 
 local URL = Metadata("X-Website")
 if URL then
-    local websiteLabel = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+    local websiteLabel = content:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     websiteLabel:SetPoint("TOPLEFT", about, "BOTTOMLEFT", 0, -12)
     websiteLabel:SetText(L.OPTION_WEBSITE)
-    local website = CreateFrame("EditBox", nil, panel, "InputBoxTemplate")
+    local website = CreateFrame("EditBox", nil, content, "InputBoxTemplate")
     -- InputBoxTemplate draws its border outside the box; the extra x keeps it clear.
     website:SetPoint("LEFT", websiteLabel, "RIGHT", 12, 0)
     website:SetSize(340, 20)
@@ -101,12 +116,12 @@ local function Place(region, x, gap)
     below, belowX = region, x
 end
 
-local description = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+local description = content:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 Place(description, 0, 20)
 toRightEdge(description)
 description:SetText(L.OPTION_DESCRIPTION)
 
-local heading = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+local heading = content:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 Place(heading, 0, 24)
 heading:SetText(L.OPTION_SETTINGS)
 
@@ -128,14 +143,14 @@ end
 ---@param note string
 ---@return CheckButton
 local function AddCheckbox(key, label, note)
-    local box = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
+    local box = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
     -- The box has a few pixels of padding; two to the left lines it up with the text above.
     Place(box, -2, 10)
     local text = LabelOf(box)
     text:SetFontObject("GameFontHighlight")
     text:SetText(label)
     -- The note goes under the box, indented to where its label starts.
-    local noteText = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+    local noteText = content:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     Place(noteText, CHECKBOX_LABEL_X, 0)
     toRightEdge(noteText)
     noteText:SetText(note)
@@ -175,13 +190,13 @@ local ROW_LABELS = {
 }
 
 -- The column titles, on a row of their own above the first setting.
-local matrixHeader = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+local matrixHeader = content:CreateFontString(nil, "ARTWORK", "GameFontNormal")
 Place(matrixHeader, 0, 16)
 matrixHeader:SetWidth(MATRIX_LABEL_WIDTH)
 matrixHeader:SetText(L.OPTION_MATRIX)
 matrixHeader:SetJustifyH("LEFT")
 for column, columnTitle in ipairs(COLUMN_TITLES) do
-    local text = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    local text = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     text:SetPoint("LEFT", matrixHeader, "LEFT", MATRIX_LABEL_WIDTH + (column - 1) * MATRIX_COLUMN_WIDTH, 0)
     text:SetWidth(MATRIX_COLUMN_WIDTH)
     text:SetText(columnTitle)
@@ -192,7 +207,7 @@ end
 ns.MatrixButtons = {}
 for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
     local key = setting.key
-    local label = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    local label = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     Place(label, 0, 8)
     label:SetWidth(MATRIX_LABEL_WIDTH)
     label:SetJustifyH("LEFT")
@@ -200,7 +215,7 @@ for _, setting in ipairs(ns.VISIBILITY_SETTINGS) do
     ---@type table<RecipeHoundVisibility, CheckButton>
     local buttons = {}
     for column, visibility in ipairs(COLUMNS) do
-        local radio = CreateFrame("CheckButton", nil, panel, "UIRadioButtonTemplate")
+        local radio = CreateFrame("CheckButton", nil, content, "UIRadioButtonTemplate")
         -- Centred under its column title.
         radio:SetPoint("CENTER", label, "LEFT", MATRIX_LABEL_WIDTH + (column - 0.5) * MATRIX_COLUMN_WIDTH, 0)
         radio:SetScript("OnClick", function()
@@ -232,7 +247,7 @@ end
 ---@return Slider
 local function AddSlider(key, low, high, step, titleKey)
     local name = ADDON_NAME .. key:gsub("^%l", string.upper) .. "Slider"
-    local slider = CreateFrame("Slider", name, panel, "OptionsSliderTemplate")
+    local slider = CreateFrame("Slider", name, content, "OptionsSliderTemplate")
     -- Room above for the title, which the template puts over the bar.
     Place(slider, 6, 32)
     slider:SetWidth(300)
@@ -269,10 +284,10 @@ ns.MaxSlider = AddSlider("max", ns.MAX_LOW, ns.MAX_HIGH, 1, "OPTION_MAX")
 -- the slider's. The addons the player does not have are in it, greyed out. The menu is filled again
 -- each time the panel shows.
 local route = ns.RouteOption()
-local routeTitle = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+local routeTitle = content:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 routeTitle:SetPoint("BOTTOMLEFT", ns.MaxSlider, "TOPRIGHT", 40, 4)
 routeTitle:SetText(route.name)
-local dropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
+local dropdown = CreateFrame("DropdownButton", nil, content, "WowStyle1DropdownTemplate")
 dropdown:SetPoint("TOPLEFT", routeTitle, "BOTTOMLEFT", 0, -4)
 dropdown:SetWidth(230)
 
@@ -316,6 +331,25 @@ ns.DealsBox = AddCheckbox("deals", L.OPTION_DEALS, L.OPTION_DEALS_NOTE)
 ns.DealPercentSlider = AddSlider("dealPercent", ns.DEAL_PERCENT_LOW, ns.DEAL_PERCENT_HIGH, 5, "OPTION_DEAL_PERCENT")
 ns.DealSilverSlider = AddSlider("dealSilver", ns.DEAL_SILVER_LOW, ns.DEAL_SILVER_HIGH, 1, "OPTION_DEAL_SILVER")
 
+-- Room under the last element, a slider, for the labels under its bar.
+local BOTTOM_ROOM = 32
+
+---Makes the scrolled page as high as what is on it: `below` is the last element by now. The game
+---knows no positions until the page has been laid out.
+local function FitContent()
+    local top, bottom = content:GetTop(), below:GetBottom()
+    if top and bottom then content:SetHeight(top - bottom + BOTTOM_ROOM) end
+end
+
+---@param _ ScrollFrame
+---@param width number
+local function onScrollSized(_, width)
+    content:SetWidth(width)
+    -- Another width wraps the texts differently.
+    FitContent()
+end
+scroll:SetScript("OnSizeChanged", onScrollSized)
+
 -- Fills every control. The settings window calls a canvas frame's OnRefresh each time it shows
 -- it; OnShow alone is not enough, since showing a frame that is already shown (the canvas was up
 -- for another addon's panel) fires no OnShow.
@@ -323,6 +357,7 @@ local function Refresh()
     for i = 1, #syncs do
         syncs[i]()
     end
+    FitContent()
 end
 panel.OnRefresh = Refresh
 panel:SetScript("OnShow", Refresh)
