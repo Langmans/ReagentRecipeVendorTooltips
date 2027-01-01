@@ -54,7 +54,7 @@ end
 
 -- WoW: Forever's .toc, and Classic Era's (NewClient's `era` option). They differ only in the data
 -- (tests/toc_spec.lua), so their metadata, for GetAddOnMetadata, is the same.
-TOC_FILES, TOC_METADATA = readToc("RecipeHound_Forever.toc")
+TOC_FILES, TOC_METADATA = readToc("RecipeHound_Camelot.toc")
 ERA_TOC_FILES = readToc("RecipeHound_Vanilla.toc")
 TOC_SAVED = TOC_METADATA.SavedVariables
 

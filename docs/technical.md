@@ -5,7 +5,7 @@ For people who want to change the addon.
 ## Files
 
 There is a `.toc` per client, which the client picks by its suffix:
-`RecipeHound_Forever.toc` (WoW: Forever, interface 16001) and
+`RecipeHound_Camelot.toc` (WoW: Forever, interface 16001) and
 `RecipeHound_Vanilla.toc` (Classic Era, 11509). They differ
 only in their interface and their data folder (`tests/toc_spec.lua` holds
 them to that). In `.toc` order; all share the addon namespace `ns`.
@@ -38,7 +38,7 @@ them to that). In `.toc` order; all share the addon namespace `ns`.
   recipes that have no vendor with a place yet; it never changes a recipe the
   other two gave. A vendor's place is ItemDB's, else the library's own; its
   faction is only in ItemDB. The library is embedded (MIT, about 0.6 MB of Lua), in
-  `RecipeHound_Forever.toc` alone. Its data is rebuilt three times a day; who
+  `RecipeHound_Camelot.toc` alone. Its data is rebuilt three times a day; who
   wants it that fresh installs it as an addon too, and LibStub takes the newest
   copy. It lists at most three vendors per recipe and no faction, so the Cooking
   data, ProfessionDB and ItemDB still add to it.

@@ -1,12 +1,12 @@
 -- The .toc per client: each client loads the one with its suffix (RecipeHound_Vanilla.toc
--- on Classic Era, RecipeHound_Forever.toc on WoW: Forever). They differ only in the
+-- on Classic Era, RecipeHound_Camelot.toc on WoW: Forever). They differ only in the
 -- Interface line and in the client's own Data files.
 
 local sh = require("tests.sh")
 
 local TOCS = {
     ["RecipeHound_Vanilla.toc"] = { "11509" },
-    ["RecipeHound_Forever.toc"] = { "16001" },
+    ["RecipeHound_Camelot.toc"] = { "16001" },
 }
 
 ---A .toc's metadata lines (Interface left out) and its files (Data files left out), and its
@@ -40,7 +40,7 @@ describe("the .toc files", function()
     end)
 
     it("load the same files with the same metadata, but for each client's own data", function()
-        local meta, files, _, forever = read("RecipeHound_Forever.toc")
+        local meta, files, _, forever = read("RecipeHound_Camelot.toc")
         local eraMeta, eraFiles, _, era = read("RecipeHound_Vanilla.toc")
         -- What only exists for WoW: Forever is no optional dependency on Classic Era.
         for _, list in ipairs({ meta, eraMeta }) do
@@ -61,12 +61,12 @@ describe("the .toc files", function()
     end)
 
     it("name the repository as the website, which the options panel shows", function()
-        local meta = read("RecipeHound_Forever.toc")
+        local meta = read("RecipeHound_Camelot.toc")
         assert.truthy(Contains(meta, "## X-Website: https://github.com/Langmans/RecipeHound"))
     end)
 
     it("load ProfessionDB and ItemDB first when installed, without needing them, and Libraries.lua", function()
-        local meta, files = read("RecipeHound_Forever.toc")
+        local meta, files = read("RecipeHound_Camelot.toc")
         local eraMeta = read("RecipeHound_Vanilla.toc")
         local deps = "## OptionalDeps: ProfessionDB, ItemDB, LibForeverProfessions, SourceSeekDB, Auctionator, "
             .. "ShortestPathForever, Pathlab, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog"
